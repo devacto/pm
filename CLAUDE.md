@@ -1,7 +1,7 @@
 # pm: AI-agent process mining
 
 The goal is to compete with Claude agents in two competitions at **ICPM 2027** (Rende, Italy, 8–12 Feb 2027):
-- **ICPM 2027 Hackathon:** a remote sprint from 1 to 31 Jan 2027 on real event data supplied by an industry partner, with final pitches at Industry Day. In the 2025 format the deliverable was a PDF deck of at most 10 slides plus a 3–5 minute pitch, and one team member had to attend in person. <https://icpmconference.org/2027/icpm-2027-hackathon-call-for-challengeproposals/>
+- **ICPM 2027 Hackathon:** a remote sprint from 1 to 31 Jan 2027 on real event data supplied by an industry partner, with final pitches at Industry Day on **Thu 11 Feb 2027** (<https://icpmconference.org/2027/important-dates/>). In the 2025 format the deliverable was a PDF deck of at most 10 slides plus a 3–5 minute pitch, and one team member had to attend in person. <https://icpmconference.org/2027/icpm-2027-hackathon-call-for-challengeproposals/>
 - **BPI Challenge 2027:** the 11th edition, on a real-life **object-centric** (OCEL) dataset of GitHub activity scraped with PyStackT. <https://bpi-workshop.github.io/>
 
 We practise on past BPI Challenges and benchmark against the reports that won.

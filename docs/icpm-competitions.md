@@ -10,7 +10,7 @@ Method note: web search + page fetches summarized by a small model. Items marked
 | 2024 (Lyngby/DTU, 14-18 Oct) | Yes, first one | 2 days, 16-17 Oct, at the conference | https://icpmconference.org/2024/industry-days/icpm-24-hackathon |
 | 2025 (Montevideo, 20-24 Oct) | Yes | 4 weeks remote in Oct + pitch on site | https://icpmconference.org/2025/icpm-2025-hackathon/ |
 | 2026 (Industry Days, Karlsruhe, 10-11 Mar 2026) | Yes, run by PI360 (non-profit), ABB data sponsor | Online 2 Feb - 11 Mar 2026, free | https://pretix.eu/PI360/icpm-2026-hack ; https://icpmconference.org/industry2026/ |
-| 2027 (Rende, Italy, 8-12 Feb 2027) | Yes, planned | Remote sprint 1-31 Jan 2027, final pitches at Industry Day in Feb | https://icpmconference.org/2027/icpm-2027-hackathon/ ; https://icpmconference.org/2027/icpm-2027-hackathon-call-for-challengeproposals/ |
+| 2027 (Rende, Italy, 8-12 Feb 2027) | Yes, planned | Remote sprint 1-31 Jan 2027, final pitches at Industry Day, Thu 11 Feb 2027 (key-dates page, checked 2026-12-09) | https://icpmconference.org/2027/icpm-2027-hackathon/ ; https://icpmconference.org/2027/icpm-2027-hackathon-call-for-challengeproposals/ |
 
 ### ICPM 2024 hackathon
 - Duration: Wed 16 Oct to Thu 17 Oct 2024. Business questions and dataset released morning of 16 Oct. Team creation closed 6 Oct.
