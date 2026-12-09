@@ -44,6 +44,9 @@ Method note: web search + page fetches summarized by a small model. Items marked
 - Data format: XES, CSV or Parquet, minimum case id/activity/timestamp; English data dictionary + 1-3 page process context + 3-8 business questions. Data may not be redistributed beyond team/hackathon period.
 - Industry chairs / contact: Asif Khaleel (Shell), Francesco Calimeri (Univ. Calabria), Paolo Ceravolo (Univ. Milan); ICPM-2027-industry@unical.it
 - NOT FOUND: which challenge(s) were selected, participant registration link, team size rules, prizes, judging criteria for 2027 (expect the 2025 criteria). Prizes: only "sponsored awards, prizes" mentioned as negotiable with chairs.
+- Checked 2026-12-09: there is still no participant call or team sign-up page. The hackathon URL redirects to the call for challenge providers.
+- Industry Days programme (https://icpmconference.org/2027/industry-track/): Wed 10 Feb, 11:45 "Hackathon" slot. Thu 11 Feb, 13:30 "Hackathon final pitches and results", then 15:00 awards and closing.
+- Conference registration (https://icpmconference.org/2027/registration/, via conferences.sparcly.ai). "Industry days only" (10–11 Feb, includes the social dinner) costs USD 445 early-bird until 10 Dec 2026, then USD 546. Full registration is USD 835 / 946. Student is USD 557 / 668. Refunds: 90% up to 30 days before the event, 50% up to 15 days before, then none.
 - Action: the hackathon starts in ~3 weeks. Email the industry chairs now to ask for registration details; check https://icpmconference.org/2027/ and the Industry Days page. Likely at least one team member must attend in Rende (as in 2024/2025; UNVERIFIED for 2027).
 
 ## 2. ICPM 2027
