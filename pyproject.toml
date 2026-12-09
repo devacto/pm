@@ -1,0 +1,25 @@
+[project]
+name = "pm"
+version = "0.1.0"
+description = "AI-agent process mining toolkit: BPI Challenge corpus, benchmarks, and skills toward the ICPM 2027 hackathon"
+authors = [
+    { name = "Victor Wibisono", email = "victor@wibisono.ai" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1.2",
+    "pm4py>=2.7.23.16",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+    "r4pm>=0.7.1",
+    "requests>=2.34.2",
+    "tqdm>=4.70.1",
+]
+
+[project.scripts]
+pm-fetch = "pm.fetch:main"
+pm-profile = "pm.profile:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"

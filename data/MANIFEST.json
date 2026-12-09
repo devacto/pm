@@ -1,0 +1,346 @@
+[
+  {
+    "url": "https://data.4tu.nl/file/5ea5bb88-feaa-4e6f-a743-6460a755e05b/897d8238-e471-4dec-957c-2c6b1462f082",
+    "path": "data/raw/bpic2011/real-life-event-logs-hospital-log/DATA.xml",
+    "status": "downloaded",
+    "size_bytes": 6412,
+    "sha256": "68d2b6e45a2062ba724c6d4813194a3ba6cee8d7515ec3a06e14629d00d118c9",
+    "year": 2011
+  },
+  {
+    "url": "https://data.4tu.nl/file/5ea5bb88-feaa-4e6f-a743-6460a755e05b/6f9640f9-0f1e-44d2-9495-ef9d1bd82218",
+    "path": "data/raw/bpic2011/real-life-event-logs-hospital-log/Hospital_log.xes.gz",
+    "status": "downloaded",
+    "size_bytes": 2384410,
+    "sha256": "afeec2ad34d7d084441c8b19c9b6bda20e716b66aee6a162247b3f203f59ce96",
+    "year": 2011
+  },
+  {
+    "url": "https://data.4tu.nl/file/533f66a4-8911-4ac7-8612-1235d65d1f37/3276db7f-8bee-4f2b-88ee-92dbffb5a893",
+    "path": "data/raw/bpic2012/bpi-challenge-2012/BPI_Challenge_2012.xes.gz",
+    "status": "downloaded",
+    "size_bytes": 3342406,
+    "sha256": "5cd9cc16b9bcb20bd4aae45666a5d87479ddbf47e6371618b6ad217174cecdf3",
+    "year": 2012
+  },
+  {
+    "url": "https://data.4tu.nl/file/533f66a4-8911-4ac7-8612-1235d65d1f37/4dae98ff-557e-41d0-adfe-f176fbfa9ebc",
+    "path": "data/raw/bpic2012/bpi-challenge-2012/DATA.xml",
+    "status": "downloaded",
+    "size_bytes": 6394,
+    "sha256": "1f539a257941744840984bbe0afa195878020db1305bcd5189bbbfc21305eb26",
+    "year": 2012
+  },
+  {
+    "url": "https://data.4tu.nl/file/1987a2a6-9f5b-4b14-8d26-ab7056b17929/8b99119d-9525-452e-bc8f-236ac76fa9c9",
+    "path": "data/raw/bpic2013/bpi-challenge-2013-closed-problems/BPI_Challenge_2013_closed_problems.xes.gz",
+    "status": "downloaded",
+    "size_bytes": 186515,
+    "sha256": "6d2a6c64666621dd258765cabe38c013b5a8c59cc42b55d4191ddf57b6da072f",
+    "year": 2013
+  },
+  {
+    "url": "https://data.4tu.nl/file/1987a2a6-9f5b-4b14-8d26-ab7056b17929/847f91ad-0d2e-4b54-af6f-5b618ebf5446",
+    "path": "data/raw/bpic2013/bpi-challenge-2013-closed-problems/DATA.xml",
+    "status": "downloaded",
+    "size_bytes": 7221,
+    "sha256": "e0d75d523a744ebe24ff6a1d1f1811d769b5dae1fb890cdcb3b7b7b480aa4602",
+    "year": 2013
+  },
+  {
+    "url": "https://data.4tu.nl/file/0fc5c579-e544-4fab-9143-fab1f5192432/aa51ffbb-25fd-4b5a-b0b8-9aba659b7e8c",
+    "path": "data/raw/bpic2013/bpi-challenge-2013-incidents/BPI_Challenge_2013_incidents.xes.gz",
+    "status": "downloaded",
+    "size_bytes": 1322247,
+    "sha256": "6ec2136c607648608655802486df97a866f351668751b7ecbca51e1f8715d522",
+    "year": 2013
+  },
+  {
+    "url": "https://data.4tu.nl/file/0fc5c579-e544-4fab-9143-fab1f5192432/4f915e5e-c6b0-4f77-8e26-a95bd56f169f",
+    "path": "data/raw/bpic2013/bpi-challenge-2013-incidents/DATA.xml",
+    "status": "downloaded",
+    "size_bytes": 7214,
+    "sha256": "2cd3c5bdb0d95c8248cc10bb00516504914577511c754b88a06283dbf1fc45a4",
+    "year": 2013
+  },
+  {
+    "url": "https://data.4tu.nl/file/7aafbf5b-97ae-48ba-bd0a-4d973a68cd35/0647ad1a-fa73-4376-bdb4-1b253576c3a1",
+    "path": "data/raw/bpic2013/bpi-challenge-2013-open-problems/BPI_Challenge_2013_open_problems.xes.gz",
+    "status": "downloaded",
+    "size_bytes": 68697,
+    "sha256": "71cedbecdef25255af32f73719e75f43f4cf183f1e8c08e03687b684f3174190",
+    "year": 2013
+  },
+  {
+    "url": "https://data.4tu.nl/file/7aafbf5b-97ae-48ba-bd0a-4d973a68cd35/a99fee88-7c2e-4f40-826a-26038779efd4",
+    "path": "data/raw/bpic2013/bpi-challenge-2013-open-problems/DATA.xml",
+    "status": "downloaded",
+    "size_bytes": 7213,
+    "sha256": "6617f1e65e84b740e2b52a2db47dd3bf28073ea96e63df7ed33affdd6cb09a9d",
+    "year": 2013
+  },
+  {
+    "url": "https://data.4tu.nl/file/657fb1d6-b4c2-4adc-ba48-ed25bf313025/bd6cfa31-44f8-4542-9bad-f1f70c894728",
+    "path": "data/raw/bpic2014/bpi-challenge-2014-activity-log-for-incidents/Detail_Incident_Activity.csv",
+    "status": "downloaded",
+    "size_bytes": 39172687,
+    "sha256": "abbc3afeda3557853d5dd4a7e9a6ec7e1f8b0815d65e6ab5438d454412fb457c",
+    "year": 2014
+  },
+  {
+    "url": "https://data.4tu.nl/file/e9c00fe9-c87a-450e-8bd6-d5e06a6b309a/9d7cd406-9826-4adf-8418-c751b475f556",
+    "path": "data/raw/bpic2014/bpi-challenge-2014-change-details/Detail_Change.csv",
+    "status": "downloaded",
+    "size_bytes": 6668750,
+    "sha256": "451d3c6b9d21f7cd0937b627efad4836d2516a19fd53258dbb97af00dd7c5d14",
+    "year": 2014
+  },
+  {
+    "url": "https://data.4tu.nl/file/a752c1b5-9732-4bbc-8949-bf24581f9034/740deeae-5014-48bf-8c86-4a4c3e0355a9",
+    "path": "data/raw/bpic2014/bpi-challenge-2014-incident-details/Detail_Incident.csv",
+    "status": "downloaded",
+    "size_bytes": 14306331,
+    "sha256": "621ad800120ffa2f022c9b93d13aec3adc86da7cae4938150c0859d59ef29de3",
+    "year": 2014
+  },
+  {
+    "url": "https://data.4tu.nl/file/f1f0a188-f31a-45af-a7c8-29727b318adf/e5872002-415b-4a37-9377-c82cccae902d",
+    "path": "data/raw/bpic2014/bpi-challenge-2014-interaction-details/Detail_Interaction.csv",
+    "status": "downloaded",
+    "size_bytes": 21873186,
+    "sha256": "0b44812296c75e510f6327303ccecb89c5000da133b7bd41e8bb018b2bffee9e",
+    "year": 2014
+  },
+  {
+    "url": "https://data.4tu.nl/file/6f35269e-4ce7-4bc4-9abb-b3cea04cad00/2c8d5827-3e08-471d-98e2-6ffdec92f958",
+    "path": "data/raw/bpic2015/bpi-challenge-2015-municipality-1/BPIC15_1.xes",
+    "status": "downloaded",
+    "size_bytes": 41227060,
+    "sha256": "7591f70d4a4d536ead76a56c2fa493fbe22bf2ec7e06c8ddd29da79bd666e516",
+    "year": 2015
+  },
+  {
+    "url": "https://data.4tu.nl/file/372d0cad-3fb1-4627-8ea9-51a09923d331/d653a8ec-4cd1-4029-8b61-6cfde4f4a666",
+    "path": "data/raw/bpic2015/bpi-challenge-2015-municipality-2/BPIC15_2.xes",
+    "status": "downloaded",
+    "size_bytes": 34423078,
+    "sha256": "fd7704bd3c473afe04cf003ea3220a24d6dcd521fa6c639fb8475dd0826201a6",
+    "year": 2015
+  },
+  {
+    "url": "https://data.4tu.nl/file/d6741425-5f62-4a59-92c5-08bae64b4611/21b574ab-02ba-4dfb-badc-bb46ce0edc44",
+    "path": "data/raw/bpic2015/bpi-challenge-2015-municipality-3/BPIC15_3.xes",
+    "status": "downloaded",
+    "size_bytes": 46768886,
+    "sha256": "920985874a9ccba1f86aba138e796a4ce9a37f06f90d311fcb4c27dfca7dd6b7",
+    "year": 2015
+  },
+  {
+    "url": "https://data.4tu.nl/file/34216d8a-f054-46d4-bf03-d9352f90967e/68923819-b085-43be-abe2-e084a0f1381f",
+    "path": "data/raw/bpic2015/bpi-challenge-2015-municipality-4/BPIC15_4.xes",
+    "status": "downloaded",
+    "size_bytes": 36998010,
+    "sha256": "f508c083b972821de17d47a335f0905d108f1b9654a4db0aed9dc8c4ef8f0494",
+    "year": 2015
+  },
+  {
+    "url": "https://data.4tu.nl/file/32b70553-0765-4808-b155-aa5319802c8a/d39e1365-e4b8-4cb8-83d3-0b01cbf6f8c2",
+    "path": "data/raw/bpic2015/bpi-challenge-2015-municipality-5/BPIC15_5.xes",
+    "status": "downloaded",
+    "size_bytes": 46039768,
+    "sha256": "48ca302b19b5aa4964cd85b67a306e484655159ab2b55cf3c487ee7eb66d51ed",
+    "year": 2015
+  },
+  {
+    "url": "https://data.4tu.nl/file/1c51b037-bf30-4c1a-9c50-25d1617a4899/25b4cc15-4e86-42de-aa1b-1897833ffd53",
+    "path": "data/raw/bpic2016/bpi-challenge-2016-collection-5-csv-logs/BPI2016_Clicks_Logged_In.csv.zip",
+    "status": "cached",
+    "size_bytes": 154909381,
+    "sha256": "4f616e286e56cee69eb466b528fd2451910ecddbbbd0c804053f17cab5f551af",
+    "year": 2016
+  },
+  {
+    "url": "https://data.4tu.nl/file/28ce6bee-7cd3-4cd8-bccd-f9226cc15f41/3444a221-4537-45ef-86e9-7fa272282ee9",
+    "path": "data/raw/bpic2016/bpi-challenge-2016-collection-5-csv-logs/BPI2016_Clicks_NOT_Logged_In.csv.zip",
+    "status": "cached",
+    "size_bytes": 164119318,
+    "sha256": "5071db243579a92d457f2a08b78b04da316d32662502750fa1a223b35f5e820d",
+    "year": 2016
+  },
+  {
+    "url": "https://data.4tu.nl/file/0a087f36-da3a-49ec-b3d9-38a32e9617ed/46e85564-f795-4199-b179-22b9097f20fc",
+    "path": "data/raw/bpic2016/bpi-challenge-2016-collection-5-csv-logs/BPI2016_Complaints.csv",
+    "status": "downloaded",
+    "size_bytes": 57706,
+    "sha256": "9a4d4a13e85f5db69c07ac905f1973c81b336cfb8a7e465ef9a8e6b8d2542fa0",
+    "year": 2016
+  },
+  {
+    "url": "https://data.4tu.nl/file/bfb2b689-28d4-47ce-9265-998d91b81657/63ce07c6-4693-4dac-9ad7-63488e2957ec",
+    "path": "data/raw/bpic2016/bpi-challenge-2016-collection-5-csv-logs/BPI2016_Questions.csv",
+    "status": "cached",
+    "size_bytes": 32226830,
+    "sha256": "b746f72c8c2bd931464fb1aad7687c76f92133bff41a2ba7eeb738bc54a46ffc",
+    "year": 2016
+  },
+  {
+    "url": "https://data.4tu.nl/file/debf31e0-493e-4848-82f6-10e6630c9b0f/472e83b5-a065-41b7-8551-863a197a3028",
+    "path": "data/raw/bpic2016/bpi-challenge-2016-collection-5-csv-logs/BPI2016_Werkmap_Messages.csv",
+    "status": "downloaded",
+    "size_bytes": 4673269,
+    "sha256": "6a24147a0e06a47cae663fc93937d30a304a8e04d223ca6e9cbe45c3cc0fc5e6",
+    "year": 2016
+  },
+  {
+    "url": "https://data.4tu.nl/file/34c3f44b-3101-4ea9-8281-e38905c68b8d/f3aec4f7-d52c-4217-82f4-57d719a8298c",
+    "path": "data/raw/bpic2017/bpi-challenge-2017-application-log/BPI Challenge 2017.xes.gz",
+    "status": "cached",
+    "size_bytes": 29658747,
+    "sha256": "183c5e5189282779c811c78c33ff936351b3dd201165d612211fc220936f8249",
+    "year": 2017
+  },
+  {
+    "url": "https://data.4tu.nl/file/34c3f44b-3101-4ea9-8281-e38905c68b8d/23d04d82-76d6-4ca4-97ed-508e6fffc119",
+    "path": "data/raw/bpic2017/bpi-challenge-2017-application-log/DATA.xml",
+    "status": "cached",
+    "size_bytes": 7581,
+    "sha256": "f56bbabf3f16aa1b12f6e6a0bc423e41d2bf7f8f4222581de64996aeddd68c2e",
+    "year": 2017
+  },
+  {
+    "url": "https://data.4tu.nl/file/6889ca3f-97cf-459a-b630-3b0b0d8664b5/5d5b9f89-7fa6-4c92-b6ac-04f854bdf92e",
+    "path": "data/raw/bpic2017/bpi-challenge-2017-ocel-object-centric-version-d/BPIC17.zip",
+    "status": "downloaded",
+    "size_bytes": 56581170,
+    "sha256": "42a087966035fc3ad290cd4f46d57ab21bc2edf01c86c0ad85a1f312140f022f",
+    "year": 2017
+  },
+  {
+    "url": "https://data.4tu.nl/file/6889ca3f-97cf-459a-b630-3b0b0d8664b5/ca8c50fe-3f87-413b-83c5-987a464312fa",
+    "path": "data/raw/bpic2017/bpi-challenge-2017-ocel-object-centric-version-d/README.txt",
+    "status": "downloaded",
+    "size_bytes": 2450,
+    "sha256": "d0fc4ea7c263b55a06d533750fa32eae390c0242c1f04ddda88e442e98654115",
+    "year": 2017
+  },
+  {
+    "url": "https://data.4tu.nl/file/cc497753-1175-41f6-a107-425787c54266/9d3ba048-b811-46c0-af62-63d72769a453",
+    "path": "data/raw/bpic2017/bpi-challenge-2017-offer-log/BPI Challenge 2017 - Offer log.xes.gz",
+    "status": "cached",
+    "size_bytes": 5010479,
+    "sha256": "eebd1f25ce53c28a4331fa411d679a504efda28382ff40bb16d90c183c88eb91",
+    "year": 2017
+  },
+  {
+    "url": "https://data.4tu.nl/file/cc497753-1175-41f6-a107-425787c54266/23265e43-316e-4e3b-867c-ecc262a0a990",
+    "path": "data/raw/bpic2017/bpi-challenge-2017-offer-log/DATA.xml",
+    "status": "cached",
+    "size_bytes": 7645,
+    "sha256": "e04365064f81432b5778bb0c7a6f809bb65e554dcb37ec15a0f0a6f143f79591",
+    "year": 2017
+  },
+  {
+    "url": "https://data.4tu.nl/file/443451fd-d38a-4464-88b4-0fc641552632/cd4fd2b8-6c95-47ae-aad9-dc1a085db364",
+    "path": "data/raw/bpic2018/bpi-challenge-2018-application-log/BPI Challenge 2018.xes.gz",
+    "status": "cached",
+    "size_bytes": 158270992,
+    "sha256": "7055a5310de67abb888cee26f537cde519e1ed905b0b468a314b6c319c2b30a9",
+    "year": 2018
+  },
+  {
+    "url": "https://data.4tu.nl/file/443451fd-d38a-4464-88b4-0fc641552632/6b81389c-b26a-4a05-ac4b-67fa4b77ab51",
+    "path": "data/raw/bpic2018/bpi-challenge-2018-application-log/DATA.xml",
+    "status": "downloaded",
+    "size_bytes": 7590,
+    "sha256": "26335c2e22748088554971e7322f6d8095866d27dca292abe7fde8959220a280",
+    "year": 2018
+  },
+  {
+    "url": "https://data.4tu.nl/file/35ed7122-966a-484e-a0e1-749b64e3366d/864493d1-3a58-47f6-ad6f-27f95f995828",
+    "path": "data/raw/bpic2019/bpi-challenge-2019/BPI_Challenge_2019.xes",
+    "status": "downloaded",
+    "size_bytes": 728558522,
+    "sha256": "af63bc687fc4152f2123b05c3af7772b37ef3fce2d3f67f812666c9e356baae7",
+    "year": 2019
+  },
+  {
+    "url": "https://data.4tu.nl/file/6a0a26d2-82d0-4018-b1cd-89afb0e8627f/6eeb0328-f991-48c7-95f2-35033504036e",
+    "path": "data/raw/bpic2020/bpi-challenge-2020-domestic-declarations/DomesticDeclarations.xes.gz",
+    "status": "cached",
+    "size_bytes": 933930,
+    "sha256": "0bc3312acf0b9ee5ae6f4ebe9df204005ef11665d62f2d21dd04995161d7532b",
+    "year": 2020
+  },
+  {
+    "url": "https://data.4tu.nl/file/6a0a26d2-82d0-4018-b1cd-89afb0e8627f/e3c9b5c4-7c30-4418-bd49-4d0f69f55ae4",
+    "path": "data/raw/bpic2020/bpi-challenge-2020-domestic-declarations/README.txt",
+    "status": "cached",
+    "size_bytes": 1616,
+    "sha256": "1cd883bbb879375ffdf34c2616a7184e01dc57d55d4dac2e0d48a230c14eb31f",
+    "year": 2020
+  },
+  {
+    "url": "https://data.4tu.nl/file/91fd1fa8-4df4-4b1a-9a3f-0116c412378f/d45ee7dc-952c-4885-b950-4579a91ef426",
+    "path": "data/raw/bpic2020/bpi-challenge-2020-international-declarations/InternationalDeclarations.xes.gz",
+    "status": "cached",
+    "size_bytes": 1581144,
+    "sha256": "b527c8d06255f4312c6ce8f36f7f4110243d84fd6ca48583cd9b80896c601494",
+    "year": 2020
+  },
+  {
+    "url": "https://data.4tu.nl/file/91fd1fa8-4df4-4b1a-9a3f-0116c412378f/32f35ec9-8cd5-4de7-9921-6c2acaf34751",
+    "path": "data/raw/bpic2020/bpi-challenge-2020-international-declarations/README.txt",
+    "status": "cached",
+    "size_bytes": 1616,
+    "sha256": "1cd883bbb879375ffdf34c2616a7184e01dc57d55d4dac2e0d48a230c14eb31f",
+    "year": 2020
+  },
+  {
+    "url": "https://data.4tu.nl/file/fb84cf2d-166f-4de2-87be-62ee317077e5/612068f6-14d0-4a82-b118-1b51db52e73a",
+    "path": "data/raw/bpic2020/bpi-challenge-2020-prepaid-travel-costs/PrepaidTravelCost.xes.gz",
+    "status": "cached",
+    "size_bytes": 370047,
+    "sha256": "d2b0f458fe33b808d7134fd464c051364280e2a56c1ee2136419947f103f26f7",
+    "year": 2020
+  },
+  {
+    "url": "https://data.4tu.nl/file/fb84cf2d-166f-4de2-87be-62ee317077e5/aa7a0b97-4509-4419-abc5-c47710331b1f",
+    "path": "data/raw/bpic2020/bpi-challenge-2020-prepaid-travel-costs/README.txt",
+    "status": "downloaded",
+    "size_bytes": 1616,
+    "sha256": "1cd883bbb879375ffdf34c2616a7184e01dc57d55d4dac2e0d48a230c14eb31f",
+    "year": 2020
+  },
+  {
+    "url": "https://data.4tu.nl/file/a6f651a7-5ce0-4bc6-8be1-a7747effa1cc/46e8be01-a707-477e-bf73-7dc18cdd67f5",
+    "path": "data/raw/bpic2020/bpi-challenge-2020-request-for-payment/README.txt",
+    "status": "cached",
+    "size_bytes": 1616,
+    "sha256": "1cd883bbb879375ffdf34c2616a7184e01dc57d55d4dac2e0d48a230c14eb31f",
+    "year": 2020
+  },
+  {
+    "url": "https://data.4tu.nl/file/a6f651a7-5ce0-4bc6-8be1-a7747effa1cc/7b1f2e56-e4a8-43ee-9a09-6e64f45a1a98",
+    "path": "data/raw/bpic2020/bpi-challenge-2020-request-for-payment/RequestForPayment.xes.gz",
+    "status": "cached",
+    "size_bytes": 696896,
+    "sha256": "028e2d645153190200b2ea998747efa02cf1beb6f83db62598963cf391f114b1",
+    "year": 2020
+  },
+  {
+    "url": "https://data.4tu.nl/file/db35afac-2133-40f3-a565-2dc77a9329a3/12b48cc1-18a8-4089-ae01-7078fc5e8f90",
+    "path": "data/raw/bpic2020/bpi-challenge-2020-travel-permit-data/PermitLog.xes.gz",
+    "status": "cached",
+    "size_bytes": 1938192,
+    "sha256": "9e23befe5394c13caff4428c00a6cee08647b1749f270a78cd05d99f861c5a8b",
+    "year": 2020
+  },
+  {
+    "url": "https://data.4tu.nl/file/db35afac-2133-40f3-a565-2dc77a9329a3/a4c83555-5cc3-4ec0-baa0-ba8b3a4dc221",
+    "path": "data/raw/bpic2020/bpi-challenge-2020-travel-permit-data/README.txt",
+    "status": "cached",
+    "size_bytes": 1616,
+    "sha256": "1cd883bbb879375ffdf34c2616a7184e01dc57d55d4dac2e0d48a230c14eb31f",
+    "year": 2020
+  }
+]

@@ -1,0 +1,720 @@
+[
+  {
+    "url": "https://web.archive.org/web/20220214113430id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2011%3Avarvaressos.zip",
+    "path": "benchmarks/reports/bpic2011/other/varvaressos-semantic-process-mining-ranked-3rd-published-as-zip.pdf",
+    "status": "error",
+    "error": "response is not a PDF",
+    "year": 2011
+  },
+  {
+    "url": "https://web.archive.org/web/20220123094024id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2011:caron.pdf",
+    "path": "benchmarks/reports/bpic2011/winner/single-caron-beyond-x-raying-a-case-flow-adopting-different-focu.pdf",
+    "status": "downloaded",
+    "size_bytes": 1621124,
+    "sha256": "d6a63bb15591e45309e3878f71b5e87935e5b151d9c013b80cd98fa2f40915d8",
+    "year": 2011
+  },
+  {
+    "url": "https://web.archive.org/web/20220125075924id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2011:bose.pdf",
+    "path": "benchmarks/reports/bpic2011/winner/single-two-categories-announced-ranking-published-for-3-submissi.pdf",
+    "status": "downloaded",
+    "size_bytes": 1684117,
+    "sha256": "80570a6a9344982a4146f02f96bfc16e004323a51ca8e3707f643742bf092ca4",
+    "year": 2011
+  },
+  {
+    "url": "https://web.archive.org/web/20221006191643id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:adriansyah.pdf",
+    "path": "benchmarks/reports/bpic2012/other/adriansyah-title-not-retrieved-download-incomplete.pdf",
+    "status": "downloaded",
+    "size_bytes": 4002540,
+    "sha256": "06e3cf71f715afc2632b0ad03ec1d3a93f7e1dffa4186f0e16105aed4c03b171",
+    "year": 2012
+  },
+  {
+    "url": "https://web.archive.org/web/20221006191610id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:bose.pdf",
+    "path": "benchmarks/reports/bpic2012/other/bose-process-mining-applied-to-the-bpi-challenge-2012-divide-and.pdf",
+    "status": "downloaded",
+    "size_bytes": 1575007,
+    "sha256": "ddb31038932b511b9c6d5889254fe5034835676182a43043ade3396159481c96",
+    "year": 2012
+  },
+  {
+    "url": "https://web.archive.org/web/20221006190954id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:kang.pdf",
+    "path": "benchmarks/reports/bpic2012/other/kang-analyzing-application-process-for-a-personal-loan-or-overdr.pdf",
+    "status": "downloaded",
+    "size_bytes": 2729920,
+    "sha256": "b8bb2b635ae4d9474baa7d7ccd64b702cf6b1bf1081fd56dcefa0828aef67aab",
+    "year": 2012
+  },
+  {
+    "url": "https://web.archive.org/web/20221006190848id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:molka.pdf",
+    "path": "benchmarks/reports/bpic2012/other/molka-title-not-retrieved-download-incomplete.pdf",
+    "status": "downloaded",
+    "size_bytes": 3678347,
+    "sha256": "36cd214928474aca1543136fdd50427226c55297219ee43eb9b762a078fec8ba",
+    "year": 2012
+  },
+  {
+    "url": "https://web.archive.org/web/20221006191010id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:verbeek.pdf",
+    "path": "benchmarks/reports/bpic2012/other/technology-title-not-retrieved-download-incomplete.pdf",
+    "status": "downloaded",
+    "size_bytes": 1916085,
+    "sha256": "bd990d990310ee68d3800ba2e177b83ebd8bd1395ae031c01810ad2137430c5c",
+    "year": 2012
+  },
+  {
+    "url": "https://web.archive.org/web/20221006201829id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:bautista.pdf",
+    "path": "benchmarks/reports/bpic2012/winner/single-two-report-categories-one-winner-announced-bautista-proce.pdf",
+    "status": "downloaded",
+    "size_bytes": 1571063,
+    "sha256": "9d80d8299e8e748c8f80b00e8187d212babe3697cc8921bc8b00c8df5fd2b798",
+    "year": 2012
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper1.pdf",
+    "path": "benchmarks/reports/bpic2013/other/arias-volvo-incident-and-problem-management-behavior-analysis.pdf",
+    "status": "downloaded",
+    "size_bytes": 1840744,
+    "sha256": "9b08c06e190f99745a129a039cce535f7c05ada7bc72e83ab314fa93d6c2d1b8",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper2.pdf",
+    "path": "benchmarks/reports/bpic2013/other/bautista-process-mining-in-information-technology-incident-manag.pdf",
+    "status": "downloaded",
+    "size_bytes": 1030282,
+    "sha256": "d49c8086593309c9e5bb05546154d9821b4e834428158f8c4fe5185e27284e1a",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper3.pdf",
+    "path": "benchmarks/reports/bpic2013/other/broucke-volvo-it-belgium-vinst.pdf",
+    "status": "downloaded",
+    "size_bytes": 1542214,
+    "sha256": "04e7c9b917597622fa241443b815790a1d0e95b4482428c685fde229f8a955e4",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper9.pdf",
+    "path": "benchmarks/reports/bpic2013/other/capgemini-professional-use-of-process-mining-for-analyzing-busin.pdf",
+    "status": "downloaded",
+    "size_bytes": 247794,
+    "sha256": "560e493d9918d9fbb8b33a7da03fce20676b184c412b88b341b84c96e300cb2a",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper6.pdf",
+    "path": "benchmarks/reports/bpic2013/other/changegroup-analyzing-volvo-it-belgium-s-incident-and-problem-ma.pdf",
+    "status": "downloaded",
+    "size_bytes": 2139874,
+    "sha256": "1245170be3dac6ba3dd111da28d991e71650ef9742b9b6fc13075bd495408d03",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper4.pdf",
+    "path": "benchmarks/reports/bpic2013/other/dudok-mining-an-incident-management-process.pdf",
+    "status": "downloaded",
+    "size_bytes": 797910,
+    "sha256": "67390f3e81f3f88a8310ca746cbb182ff4d440d5e1ad0b8714b02e29066f1c97",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper5.pdf",
+    "path": "benchmarks/reports/bpic2013/other/geffen-accelerate-dmaic-using-process-mining.pdf",
+    "status": "downloaded",
+    "size_bytes": 211347,
+    "sha256": "f650ae347a407691a53aff27c12d786d3353804c6e57ec426a2fb108424c8093",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper7.pdf",
+    "path": "benchmarks/reports/bpic2013/other/hevia-analyzing-volvo-information-with-process-mining.pdf",
+    "status": "downloaded",
+    "size_bytes": 2812835,
+    "sha256": "a7fa1c6f5ce4351ab54e75c172e2a9ac3c215d3dfde4df76198bc196bc453a31",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/summary.pdf",
+    "path": "benchmarks/reports/bpic2013/other/organizers-summary-of-the-bpi-challenge-2013-jury-comments.pdf",
+    "status": "downloaded",
+    "size_bytes": 3025181,
+    "sha256": "55bcbfdd0f4963ac99c16ee9fa6fa50811242901b94ad2fb6215a9cef3b56444",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper10.pdf",
+    "path": "benchmarks/reports/bpic2013/other/paszkiewicz-analysis-of-the-volvo-it-incident-and-problem-handli.pdf",
+    "status": "downloaded",
+    "size_bytes": 2654649,
+    "sha256": "cd4633e90575d37ccd71adabafbc9493b7f43041d34d86a61962d8045a0911ba",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper11.pdf",
+    "path": "benchmarks/reports/bpic2013/other/radhakrishnan-process-improvement-focused-analysis-of-vinst-it-s.pdf",
+    "status": "downloaded",
+    "size_bytes": 2515552,
+    "sha256": "9122acabaa388e546c01df2e8c0f3c61b2779f8378b0bd7d2e29975242f3a7b9",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper12.pdf",
+    "path": "benchmarks/reports/bpic2013/other/spiegel-applied-process-mining-techniques-for-incident-and-probl.pdf",
+    "status": "downloaded",
+    "size_bytes": 530569,
+    "sha256": "5880899fb49dcc8275b1727c4e8cd92d1c4967fc7ae19d3211dafb9e39bb9ebb",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper2.pdf",
+    "path": "benchmarks/reports/bpic2013/winner/single-bautista-process-mining-in-information-technology-inciden.pdf",
+    "status": "downloaded",
+    "size_bytes": 1030282,
+    "sha256": "d49c8086593309c9e5bb05546154d9821b4e834428158f8c4fe5185e27284e1a",
+    "year": 2013
+  },
+  {
+    "url": "http://ceur-ws.org/Vol-1052/paper8.pdf",
+    "path": "benchmarks/reports/bpic2013/winner/single-kang-process-mining-based-understanding-and-analysis-of-v.pdf",
+    "status": "downloaded",
+    "size_bytes": 2865094,
+    "sha256": "35a25d2a2131763ac54170fc5f9c143e950a50825380e6faad1e809c874377f7",
+    "year": 2013
+  },
+  {
+    "url": "https://web.archive.org/web/20220121110509id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_9.pdf",
+    "path": "benchmarks/reports/bpic2014/other/advisory-applied-data-mining-and-process-mining-techniques-for-a.pdf",
+    "status": "downloaded",
+    "size_bytes": 1575079,
+    "sha256": "8268cb463f769d089f3a1e3dca7d167fba8a8e3ae5a5695cf998793e6fa45100",
+    "year": 2014
+  },
+  {
+    "url": "https://web.archive.org/web/20220121105714id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_11.pdf",
+    "path": "benchmarks/reports/bpic2014/other/arias-rabobank-incident-and-change-process-analysis.pdf",
+    "status": "downloaded",
+    "size_bytes": 2440561,
+    "sha256": "867e8a6f2e746da55815bf546c16909cd2f608e72627339a2b91ef5cf746cbaf",
+    "year": 2014
+  },
+  {
+    "url": "https://web.archive.org/web/20220121110107id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_14.pdf",
+    "path": "benchmarks/reports/bpic2014/other/buffett-using-sequence-classification-to-label-behavior-from-seq.pdf",
+    "status": "downloaded",
+    "size_bytes": 969937,
+    "sha256": "ae3557f8ca38238a59d341a0a41832d053d03bcc5fce12d0a606c1d584d2b21e",
+    "year": 2014
+  },
+  {
+    "url": "https://web.archive.org/web/20220121110300id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_2.pdf",
+    "path": "benchmarks/reports/bpic2014/other/changegroup-bpic-challenge-2014-john-hansen.pdf",
+    "status": "downloaded",
+    "size_bytes": 2301698,
+    "sha256": "fcb3414aeaff62d2d742cb2294d020ed318157df31ead7e696cbd51efec9785e",
+    "year": 2014
+  },
+  {
+    "url": "https://web.archive.org/web/20220121111722id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_15.pdf",
+    "path": "benchmarks/reports/bpic2014/other/hong-linking-and-analyzing-rabobank-group-ict-s-itil-subprocesse.pdf",
+    "status": "downloaded",
+    "size_bytes": 1048576,
+    "sha256": "7cbb0968ce39ea8659ad4f35294dc0b6ebf3cc00ec7ce8b9c14dcf233a565e6e",
+    "year": 2014
+  },
+  {
+    "url": "https://web.archive.org/web/20220121112740id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_4.pdf",
+    "path": "benchmarks/reports/bpic2014/other/thaler-itil-process-and-impact-analysis-at-rabobank-ict.pdf",
+    "status": "downloaded",
+    "size_bytes": 1118380,
+    "sha256": "f38b7781e5e2952dfbd7cf146a6834d71d32bf85eb855b4f9c85a7a2b0a90b53",
+    "year": 2014
+  },
+  {
+    "url": "https://web.archive.org/web/20220126104313id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_7.pdf",
+    "path": "benchmarks/reports/bpic2014/winner/main-dees-a-predictive-model-for-the-impact-of-changes-on-the-wo.pdf",
+    "status": "downloaded",
+    "size_bytes": 2467475,
+    "sha256": "cc8c07549b22eb4103f2096a90da71dccb15aa3c9b8440a9987aad5a64a2ed7a",
+    "year": 2014
+  },
+  {
+    "url": "https://web.archive.org/web/20220121110422id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_6.pdf",
+    "path": "benchmarks/reports/bpic2014/winner/main-professional-researcher-challenge-buhler-service-desk-and-i.pdf",
+    "status": "downloaded",
+    "size_bytes": 1884447,
+    "sha256": "0dd11f874462c5b38b1390f715a68f8a4190a0f8e5c7278575135ef9f29b8147",
+    "year": 2014
+  },
+  {
+    "url": "https://web.archive.org/web/20220121110656id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_8.pdf",
+    "path": "benchmarks/reports/bpic2014/winner/main-suchy-predictive-model-for-supporting-itil-business-change.pdf",
+    "status": "downloaded",
+    "size_bytes": 1374648,
+    "sha256": "7d0ff35757a48b78ebe0e6b5813b32d04557f366d59c2bd21c5d43a9b1a536af",
+    "year": 2014
+  },
+  {
+    "url": "https://web.archive.org/web/20220121110409id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_5.pdf",
+    "path": "benchmarks/reports/bpic2014/winner/student-competition-cacciola-rabobank-a-process-mining-case-stud.pdf",
+    "status": "downloaded",
+    "size_bytes": 7266998,
+    "sha256": "f7737d83047eecdfeb52d11272e521f556611fe03901091fd0230412eba3e881",
+    "year": 2014
+  },
+  {
+    "url": "https://web.archive.org/web/20220121105732id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_10.pdf",
+    "path": "benchmarks/reports/bpic2014/winner/student-richetti-bpic-2014-insights-from-the-analysis-of-raboban.pdf",
+    "status": "downloaded",
+    "size_bytes": 1545916,
+    "sha256": "b4ed4cb1896239a9ef8993ce098fa661d71399e42e20da7ead81fb941afc61a5",
+    "year": 2014
+  },
+  {
+    "url": "https://web.archive.org/web/20221125201302id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_8.pdf",
+    "path": "benchmarks/reports/bpic2015/other/buffett-using-sequential-pattern-mining-and-social-network-analy.pdf",
+    "status": "downloaded",
+    "size_bytes": 1904857,
+    "sha256": "a24bb465d9e1555e048a9244e66e115a790cedf86d626c89510ea095de426cb0",
+    "year": 2015
+  },
+  {
+    "url": "https://web.archive.org/web/20221125201306id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_1.pdf",
+    "path": "benchmarks/reports/bpic2015/other/dixit-handling-of-building-permit-applications-in-the-netherland.pdf",
+    "status": "downloaded",
+    "size_bytes": 5645649,
+    "sha256": "f469c4506156ef8f6031ac98b12b0e2182492823ca4867d00bcc77dbdacbd106",
+    "year": 2015
+  },
+  {
+    "url": "https://web.archive.org/web/20221125201249id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_10.pdf",
+    "path": "benchmarks/reports/bpic2015/other/martens-social-performance-review-of-5-dutch-municipalities-futu.pdf",
+    "status": "downloaded",
+    "size_bytes": 1122216,
+    "sha256": "4bb16566132c0ff7b948faa9c73f1ae224e7b7487fef4e78e6612099f9bf46db",
+    "year": 2015
+  },
+  {
+    "url": "https://web.archive.org/web/20221125201301id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_6.pdf",
+    "path": "benchmarks/reports/bpic2015/other/martin-an-exploration-and-analysis-of-the-building-permit-applic.pdf",
+    "status": "downloaded",
+    "size_bytes": 1146676,
+    "sha256": "bd60c951dbc9486aa25e6b750114e6f5c84d8f987d0bd8efbdf6e87c6fd51f05",
+    "year": 2015
+  },
+  {
+    "url": "https://web.archive.org/web/20221125201408id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_4.pdf",
+    "path": "benchmarks/reports/bpic2015/other/suchy-process-mining-techniques-in-complex-administrative-proces.pdf",
+    "status": "downloaded",
+    "size_bytes": 2831832,
+    "sha256": "889febc3b8f2de8b89b63f1156213b05be2765a15838269aa3839a0f03668405",
+    "year": 2015
+  },
+  {
+    "url": "https://web.archive.org/web/20221125201310id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_9.pdf",
+    "path": "benchmarks/reports/bpic2015/other/univ-process-mining-of-five-dutch-municipalities-building-permit.pdf",
+    "status": "downloaded",
+    "size_bytes": 1996992,
+    "sha256": "9766e434a2c804bd1746274e93e699c2f6ac430e9f24433d2755a5b55a9139c2",
+    "year": 2015
+  },
+  {
+    "url": "https://web.archive.org/web/20221125201259id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_5.pdf",
+    "path": "benchmarks/reports/bpic2015/winner/overall-blevi-discovery-and-analysis-of-the-dutch-permitting-pro.pdf",
+    "status": "downloaded",
+    "size_bytes": 1845283,
+    "sha256": "e2aa33457e8eb4ebcd647e531103eda67bbaa16f86ee2501f8095335a758ae5f",
+    "year": 2015
+  },
+  {
+    "url": "https://web.archive.org/web/20221125201242id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_11.pdf",
+    "path": "benchmarks/reports/bpic2015/winner/overall-professional-researcher-ham-benchmarking-of-five-dutch-m.pdf",
+    "status": "downloaded",
+    "size_bytes": 1128586,
+    "sha256": "ea78cfe4be7a7cc4d9cb8df42c396a05f429273eea70b5da0d8d40d51cef3796",
+    "year": 2015
+  },
+  {
+    "url": "https://web.archive.org/web/20221125201257id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_3.pdf",
+    "path": "benchmarks/reports/bpic2015/winner/student-teinemaa-bpic-2015-diagnostics-of-building-permit-applic.pdf",
+    "status": "downloaded",
+    "size_bytes": 3911779,
+    "sha256": "0d930b3c549de6143ac40f2ae98e29eed24bd518815e391ea9bb1e85937d435b",
+    "year": 2015
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_7.pdf",
+    "path": "benchmarks/reports/bpic2016/other/assy-bpi-challenge-2016-usage-analytics-using-process-mining-key.pdf",
+    "status": "cached",
+    "size_bytes": 1970282,
+    "sha256": "7c0a89735e6eb3d1f36d2deceab7a80d83202f2d81ea7829a6a4b70fac63e665",
+    "year": 2016
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_1.pdf",
+    "path": "benchmarks/reports/bpic2016/other/dadashnia-identification-of-distinct-usage-patterns-and-predicti.pdf",
+    "status": "cached",
+    "size_bytes": 1391142,
+    "sha256": "6954eadd8b0a2992454e31e3f0d7c19002beffc1683e375314e02c5406f5270c",
+    "year": 2016
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_4.pdf",
+    "path": "benchmarks/reports/bpic2016/other/ham-marking-up-the-right-tree-understanding-the-customer-process.pdf",
+    "status": "cached",
+    "size_bytes": 1509482,
+    "sha256": "704b9ff92f3f582fe36cfc27ad92fd09e32daaef0f4bec3adc02d82ffbdfb38d",
+    "year": 2016
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_3.pdf",
+    "path": "benchmarks/reports/bpic2016/other/jalali-exploring-different-aspects-of-users-behaviours-in-the-du.pdf",
+    "status": "cached",
+    "size_bytes": 3371722,
+    "sha256": "bfdcb6c597321f52fd6196b4bc87311d6ddde8991dd7cae16567272ffb4bc6a1",
+    "year": 2016
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_5.pdf",
+    "path": "benchmarks/reports/bpic2016/other/janssenswillen-analyzing-customer-interactions-at-the-dutch-empl.pdf",
+    "status": "cached",
+    "size_bytes": 2103443,
+    "sha256": "462d3e8c7ceb40d43bea9f09b664ddfc500dbfcc23f31e3d95a4a2d67c1c54c4",
+    "year": 2016
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_15.pdf",
+    "path": "benchmarks/reports/bpic2017/other/badakhshan-process-mining-in-the-financial-industry-a-case-study.pdf",
+    "status": "cached",
+    "size_bytes": 911205,
+    "sha256": "c400acf6142bf5fc7419f96116af9761c7a6db008264273abd17e073fa44bb46",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_41.pdf",
+    "path": "benchmarks/reports/bpic2017/other/dadashnia-exploring-the-potentials-of-artificial-intelligence-te.pdf",
+    "status": "cached",
+    "size_bytes": 1785638,
+    "sha256": "b50c94bc2b86e3b82928a503481b01b2dc044a201862937d896f8a5edbf6af65",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_26.pdf",
+    "path": "benchmarks/reports/bpic2017/other/day-insights-into-the-consumer-loan-application-process-of-a-dut.pdf",
+    "status": "cached",
+    "size_bytes": 1270166,
+    "sha256": "f4e76576ab58684af33066cbafec711256d7c1cbb6acb82ead93c8699f23abe5",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_20.pdf",
+    "path": "benchmarks/reports/bpic2017/other/jeong-bpic-2017-analysis-of-loan-process.pdf",
+    "status": "cached",
+    "size_bytes": 1148573,
+    "sha256": "af6943de13627d740d09ba0b9c949a43b17d19e256cf7f5172bdc00e4e5c4be3",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_29.pdf",
+    "path": "benchmarks/reports/bpic2017/other/jeong-process-mining-applied-to-the-bpi-challenge-2017-analyze-n.pdf",
+    "status": "cached",
+    "size_bytes": 2047690,
+    "sha256": "da4242b188d882ffe62af8706034a2ce60206e29d27719134734524321a20149",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_30.pdf",
+    "path": "benchmarks/reports/bpic2017/other/kwon-application-of-process-mining-in-a-consumer-loan-company-pr.pdf",
+    "status": "cached",
+    "size_bytes": 879598,
+    "sha256": "6280b4f35e1b884c1c513fe4c8fcbf0a40a84c9c70da8c76a02bd5dbe0efbdeb",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_27.pdf",
+    "path": "benchmarks/reports/bpic2017/other/oh-seventh-international-business-process-intelligence-challenge.pdf",
+    "status": "cached",
+    "size_bytes": 1035045,
+    "sha256": "a12ea8a3f22a9ff91a10be2fe80f87845b3ac186f37fed5ee322338785136501",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_24.pdf",
+    "path": "benchmarks/reports/bpic2017/other/park-analyzing-loan-process-with-pocess-mining-techniques.pdf",
+    "status": "cached",
+    "size_bytes": 576156,
+    "sha256": "99bdca8c28c57d6a9591af3b46058a649feea47395f66d65502ab18dc9c8bdf2",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_39.pdf",
+    "path": "benchmarks/reports/bpic2017/other/professional-improving-speed-and-effectiveness-of-loan-processes.pdf",
+    "status": "cached",
+    "size_bytes": 7746818,
+    "sha256": "5850c37140576dd710e114c6b69a7c0f06401d63267058ced152fc633a46bd26",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_3.pdf",
+    "path": "benchmarks/reports/bpic2017/other/professional-mining-event-log-data-to-improve-a-loan-application.pdf",
+    "status": "cached",
+    "size_bytes": 4060917,
+    "sha256": "f4f3e0dfa23f2c5009e53277a7094440d20ac5c22404479ab4c6394d50890f4d",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_31.pdf",
+    "path": "benchmarks/reports/bpic2017/other/ryu-analysis-of-loan-process-using-various-process-mining-techni.pdf",
+    "status": "cached",
+    "size_bytes": 2503302,
+    "sha256": "6b39a58beb9f041d199b98ddd418d4478091d046e5a1f69a203d2e4b80d3fef6",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_25.pdf",
+    "path": "benchmarks/reports/bpic2017/other/sani-business-understanding-using-process-mining.pdf",
+    "status": "cached",
+    "size_bytes": 631164,
+    "sha256": "a843b413a085a1d6a63d8c4492fd80a76f2155f1f29e8cb7d804ab8856486cb8",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_28.pdf",
+    "path": "benchmarks/reports/bpic2017/other/sant-anna-using-process-mining-techniques-to-support-improvement.pdf",
+    "status": "cached",
+    "size_bytes": 1699447,
+    "sha256": "95991b9385d15a3d89c2c0bb14f0711fd2c6043c9e25884aa15372b3cd5251b8",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_19.pdf",
+    "path": "benchmarks/reports/bpic2017/other/scheithauer-suggestions-for-improving-a-bank-s-loan-application.pdf",
+    "status": "cached",
+    "size_bytes": 1286079,
+    "sha256": "c283d983bdcaff3b88e7b9c6c805d97c3acb550495355309f6b45819b82183c0",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_38.pdf",
+    "path": "benchmarks/reports/bpic2017/other/student-analysis-of-loan-application-process-using-process-minin.pdf",
+    "status": "cached",
+    "size_bytes": 746701,
+    "sha256": "8b04043a086046b3bfe658f272af353bd1026946b3811081d847fddc51885ab4",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_35.pdf",
+    "path": "benchmarks/reports/bpic2017/other/student-applying-process-mining-for-loan-approvals-in-a-banking.pdf",
+    "status": "cached",
+    "size_bytes": 2849721,
+    "sha256": "c4976cbede7c82f1d2c40ebaa58c9f8a4a5e5b8209d0a83b4de10486e2c52265",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_36.pdf",
+    "path": "benchmarks/reports/bpic2017/other/student-process-mining-research-in-banking-operations.pdf",
+    "status": "cached",
+    "size_bytes": 737975,
+    "sha256": "c2c5962554a62e7fc1ee7e3f12407697f7a12d03f6523ad57b834a88df43d28a",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_22.pdf",
+    "path": "benchmarks/reports/bpic2017/other/student-process-variability-analysis-over-offers-variant-detecti.pdf",
+    "status": "cached",
+    "size_bytes": 691857,
+    "sha256": "7caccd64ca3a85f2976db9ad16f51c080ee0eea318e4e9b50d63524835c64153",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_23.pdf",
+    "path": "benchmarks/reports/bpic2017/other/varas-process-mining-of-a-loan-approval-process-in-a-financial-i.pdf",
+    "status": "cached",
+    "size_bytes": 1383605,
+    "sha256": "840279b9283c020d97c740889a843b2255aad35457e34c8b844d153009958a65",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_33.pdf",
+    "path": "benchmarks/reports/bpic2017/other/wangikar-driving-higher-operations-effectiveness-in-banking-proc.pdf",
+    "status": "cached",
+    "size_bytes": 1242827,
+    "sha256": "d345a38d850b9f107c818bd4d94deec01119c2f9fa49255df0f42572904a051e",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_winner_academic.pdf",
+    "path": "benchmarks/reports/bpic2017/winner/academic-rodrigues-stairway-to-value-mining-the-loan-application.pdf",
+    "status": "cached",
+    "size_bytes": 2429260,
+    "sha256": "e0bdfbb6aeb55febda6ca3280310dd8f0741c7fc8240e54415a6e5307b3b90c5",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_winner_professional.pdf",
+    "path": "benchmarks/reports/bpic2017/winner/professional-blevi-process-mining-on-the-loan-application-proces.pdf",
+    "status": "cached",
+    "size_bytes": 954802,
+    "sha256": "9f5652d8b75df46d8de316bc5fbe3c15c419d72e709f14aa10574df82371a530",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2017/bpi2017_winner_student.pdf",
+    "path": "benchmarks/reports/bpic2017/winner/student-povalyaeva-bpic-2017-density-analysis-of-the-interaction.pdf",
+    "status": "cached",
+    "size_bytes": 2989483,
+    "sha256": "e8123cd736a50a72bc4a64722287bb628912dbd590a6b6af83fc2fb05a6e69c1",
+    "year": 2017
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2018/bpi2018_paper_10.pdf",
+    "path": "benchmarks/reports/bpic2018/winner/academic-pauwels-detecting-and-explaining-drifts-in-yearly-grant.pdf",
+    "status": "cached",
+    "size_bytes": 2060207,
+    "sha256": "c8bd6ba98813a5c316aa869016d77b4bf1da06f4225f304cf2182c53411cc544",
+    "year": 2018
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2018/bpi2018_paper_20.pdf",
+    "path": "benchmarks/reports/bpic2018/winner/professional-wangikar-faster-payments-to-farmers-analysis-of-the.pdf",
+    "status": "cached",
+    "size_bytes": 2770788,
+    "sha256": "2beec827df6f62c18bb24c261a80f9bade8c1632134b1f5e95cf8769764d3ba7",
+    "year": 2018
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2018/bpi2018_paper_15.pdf",
+    "path": "benchmarks/reports/bpic2018/winner/student-brils-analysis-and-prediction-of-undesired-outcomes.pdf",
+    "status": "cached",
+    "size_bytes": 644094,
+    "sha256": "f2ac7a970a3e55fb84e0e8ec7195cc10a3e1e03a2316a3c7116dc0181188d866",
+    "year": 2018
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-6.pdf",
+    "path": "benchmarks/reports/bpic2019/other/adaloudis-hierarchical-process-deviation-analysis-using-evolutio.pdf",
+    "status": "cached",
+    "size_bytes": 1596280,
+    "sha256": "da8c57c9d60ae65e246fbe4464fe6d4b6c131122ec1715b6ab9860f6bca5359e",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-1.pdf",
+    "path": "benchmarks/reports/bpic2019/other/augusto-bpi-challenge-2019-report-a-purchase-to-pay-process-anal.pdf",
+    "status": "cached",
+    "size_bytes": 2514017,
+    "sha256": "1afc2aaeee6ff44f5b8a61b28d6730d7fa9ab0b44d0799c8aa5da10e2b0eec2b",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-4.pdf",
+    "path": "benchmarks/reports/bpic2019/other/badakhshan-process-mining-in-the-coatings-and-paints-industry-th.pdf",
+    "status": "cached",
+    "size_bytes": 1234863,
+    "sha256": "a7d5957979e1fc4b1377dcf6f93fc90318b5049eefa7e976380f793597b43a4c",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-3.pdf",
+    "path": "benchmarks/reports/bpic2019/other/dyk-dissecting-the-purchase-to-pay-process-an-exercise-in-proces.pdf",
+    "status": "cached",
+    "size_bytes": 2377023,
+    "sha256": "fcbebc1487bb627c2e6b85eff5b7ab3796d5422e28f6a97b35da0cbcc8c9394c",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-5.pdf",
+    "path": "benchmarks/reports/bpic2019/other/guschl-process-mining-for-optimization-of-a-p2p-process-of-a-com.pdf",
+    "status": "cached",
+    "size_bytes": 616686,
+    "sha256": "630c913cc8267166a944943a06dc32230af9ed646d94511d2e6ed7fbc6b41b81",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-7.pdf",
+    "path": "benchmarks/reports/bpic2019/other/gutermuth-efficient-and-compliant-purchase-order-handling-a-cont.pdf",
+    "status": "cached",
+    "size_bytes": 2029424,
+    "sha256": "b3adabccbe82c8840ed571728b7063f88172856a50d472776f5d2c4b0e825241",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-2.pdf",
+    "path": "benchmarks/reports/bpic2019/other/huser-bpi-challenge-2019.pdf",
+    "status": "cached",
+    "size_bytes": 3919530,
+    "sha256": "797f456f07d79abe9838f94a46efb36723403990f9235a75b2584c7074587edf",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-3.pdf",
+    "path": "benchmarks/reports/bpic2019/other/kim-business-process-intelligence-challenge-2019-process-discove.pdf",
+    "status": "cached",
+    "size_bytes": 1886466,
+    "sha256": "71b83ed59ff41e42a480550cfd92c53900b3cee4c10f71b44cce18a26722fd28",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-9.pdf",
+    "path": "benchmarks/reports/bpic2019/other/kisjes-title-not-read.pdf",
+    "status": "cached",
+    "size_bytes": 3398529,
+    "sha256": "2a1e27262cfaad07e0d23221839da48c9b2a3428941581fd3b9c20b25d63d1be",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-1.pdf",
+    "path": "benchmarks/reports/bpic2019/other/non-student-business-process-intelligence-challenge-2019-a-contr.pdf",
+    "status": "cached",
+    "size_bytes": 761479,
+    "sha256": "4e7d45e30470244b00dfbf70ed97991ac19648f42a226737e565d55b260c0bf7",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-5.pdf",
+    "path": "benchmarks/reports/bpic2019/other/non-student-procurement-data-in-context-analysis-of-the-procurem.pdf",
+    "status": "cached",
+    "size_bytes": 6722306,
+    "sha256": "5ad38730c048b916f717515f6026d1ea12ade4fc7866f55406310496a8e611fe",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-8.pdf",
+    "path": "benchmarks/reports/bpic2019/other/porter-balancing-efficiency-and-risk-in-procure-to-pay-safely-re.pdf",
+    "status": "cached",
+    "size_bytes": 3622509,
+    "sha256": "0fa7dcb33bd521cac5372abb3bb79500206b144b7c6ad763ab877789e810a886",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-2.pdf",
+    "path": "benchmarks/reports/bpic2019/other/rzad-investigating-purchase-to-pay-process-using-process-mining.pdf",
+    "status": "cached",
+    "size_bytes": 1665847,
+    "sha256": "798df9ec1be3d4f79b7789e9bf76788445efb32bbc6228655741c07ee445b233",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-6.pdf",
+    "path": "benchmarks/reports/bpic2019/winner/non-student-overall-diba-compliance-and-performance-analysis-of.pdf",
+    "status": "cached",
+    "size_bytes": 953919,
+    "sha256": "c3174640b2acbaffe196f23817b1d6ebbfd551f5d5020c8ec6fbd4e39e213428",
+    "year": 2019
+  },
+  {
+    "url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-4.pdf",
+    "path": "benchmarks/reports/bpic2019/winner/student-wickern-analysis-and-prediction-of-purchasing-compliance.pdf",
+    "status": "cached",
+    "size_bytes": 1571147,
+    "sha256": "5348799a021ef968628995b41a9102371f408d2cc2586bb200e1ce660a8a9885",
+    "year": 2019
+  },
+  {
+    "url": "https://www.dfki.de/fileadmin/user_upload/import/11192_ICPM_2020_paper_99.pdf",
+    "path": "benchmarks/reports/bpic2020/other/klein-business-process-intelligence-challenge-2020-analysis-and.pdf",
+    "status": "error",
+    "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.dfki.de/fileadmin/user_upload/import/11192_ICPM_2020_paper_99.pdf",
+    "year": 2020
+  }
+]

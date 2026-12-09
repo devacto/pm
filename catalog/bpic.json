@@ -1,0 +1,1730 @@
+{
+  "about": "BPI Challenge datasets and benchmark reports. Built by scripts/build_catalog.py; fetched by `uv run pm-fetch`.",
+  "years": [
+    {
+      "year": 2011,
+      "title": "BPI Challenge 2011 (1st BPIC, BPI Workshop at BPM 2011, Clermont-Ferrand)",
+      "domain": "Dutch academic hospital, Gynaecology department (diagnosis and treatment of patients)",
+      "challenge_page": "https://web.archive.org/web/20221205065217/https://www.win.tue.nl/bpi/doku.php?id=2011:challenge",
+      "questions": [
+        "No specific process-owner questions on the page; open-ended: analyse the log either in depth on one aspect (control-flow, social network, performance, predictive models...) or broadly across aspects (judged on completeness and usefulness for business improvement). A mystery judge (process owner) was on the jury."
+      ],
+      "datasets": [
+        {
+          "name": "Real-life event logs - Hospital log",
+          "doi": "10.4121/uuid:d9769f3d-0ab0-4fb8-803b-0d1120ffcf54",
+          "doi_new_form": "10.4121/uuid:d9769f3d-0ab0-4fb8-803b-0d1120ffcf54",
+          "landing": "https://data.4tu.nl/datasets/5ea5bb88-feaa-4e6f-a743-6460a755e05b/1",
+          "uuid": "5ea5bb88-feaa-4e6f-a743-6460a755e05b",
+          "files": [
+            {
+              "name": "DATA.xml",
+              "url": "https://data.4tu.nl/file/5ea5bb88-feaa-4e6f-a743-6460a755e05b/897d8238-e471-4dec-957c-2c6b1462f082",
+              "size_bytes": 6412
+            },
+            {
+              "name": "Hospital_log.xes.gz",
+              "url": "https://data.4tu.nl/file/5ea5bb88-feaa-4e6f-a743-6460a755e05b/6f9640f9-0f1e-44d2-9495-ef9d1bd82218",
+              "size_bytes": 2384410
+            }
+          ],
+          "extra_files_on_old_challenge_page": [
+            {
+              "name": "hospital_log.mxml.gz",
+              "approx_size": "3.4 MB",
+              "note": "listed on challenge page, not on 4TU API"
+            },
+            {
+              "name": "hospital_log.csv.zip",
+              "approx_size": "1.9 MB",
+              "note": "listed on challenge page, not on 4TU API"
+            },
+            {
+              "name": "hospital_log.xes.gz",
+              "approx_size": "2.3 MB"
+            }
+          ],
+          "stats": "~150,000 events, >1100 cases",
+          "slug": "real-life-event-logs-hospital-log"
+        }
+      ],
+      "winners": [
+        {
+          "category": "single (two categories announced, ranking published for 3 submissions)",
+          "place": "winner",
+          "team": "Eindhoven University of Technology",
+          "authors": [
+            "J.C. Bose",
+            "W.M.P. van der Aalst"
+          ],
+          "title": "Analysis of Patient Treatment Procedures",
+          "pdf_url": "https://web.archive.org/web/20220125075924id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2011:bose.pdf",
+          "pdf_verified": true,
+          "source": "https://web.archive.org/web/20221205065217/https://www.win.tue.nl/bpi/doku.php?id=2011:challenge (Results: \"jury unanimously ranked them in the following order\", Bose first). Page does not use the word winner.",
+          "slug": "single-two-categories-announced-ranking-published-for-3-submissi"
+        },
+        {
+          "category": "single",
+          "place": "runner-up (2nd)",
+          "team": "KU Leuven",
+          "authors": [
+            "F. Caron",
+            "J. Vanthienen",
+            "J. De Weerdt",
+            "B. Baesens"
+          ],
+          "title": "Beyond X-Raying a Case-Flow: Adopting Different Focuses on Care-Flow Mining",
+          "pdf_url": "https://web.archive.org/web/20220123094024id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2011:caron.pdf",
+          "pdf_verified": true,
+          "source": "same page, rank 2 (affiliation inferred, not stated on page)",
+          "slug": "single-caron-beyond-x-raying-a-case-flow-adopting-different-focu"
+        }
+      ],
+      "other_reports": [
+        {
+          "authors": "G. Varvaressos",
+          "title": "Semantic Process Mining (ranked 3rd; published as .zip)",
+          "pdf_url": "https://web.archive.org/web/20220214113430id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2011%3Avarvaressos.zip",
+          "pdf_verified": true,
+          "verified_note": "zip, not pdf",
+          "slug": "varvaressos-semantic-process-mining-ranked-3rd-published-as-zip"
+        }
+      ],
+      "notes": "Only 3 submissions. Original win.tue.nl hosts are dead (HTTP 500); all links are Wayback copies. Sponsors: Pallas Athena, Futura Process Intelligence, Fluxicon."
+    },
+    {
+      "year": 2012,
+      "title": "BPI Challenge 2012 (2nd BPIC, BPI Workshop at BPM 2012, Tallinn)",
+      "domain": "Dutch financial institute: personal loan / overdraft application process (13,087 cases, 262,200 events; three intertwined sub-processes A_, O_, W_)",
+      "challenge_page": "https://web.archive.org/web/20220811062842/https://www.win.tue.nl/bpi/doku.php?id=2012:challenge",
+      "questions": [
+        "Estimators for the total cycle time",
+        "Which resources generate the highest activation rate of applications",
+        "What does the process model look like",
+        "Which decisions have great influence on the process flow and where are they",
+        "Two report categories: in-depth on one aspect, or broad completeness-oriented report"
+      ],
+      "datasets": [
+        {
+          "name": "BPI Challenge 2012",
+          "doi": "10.4121/uuid:3926db30-f712-4394-aebc-75976070e91f",
+          "doi_new_form": "10.4121/uuid:3926db30-f712-4394-aebc-75976070e91f",
+          "landing": "https://data.4tu.nl/datasets/533f66a4-8911-4ac7-8612-1235d65d1f37/1",
+          "uuid": "533f66a4-8911-4ac7-8612-1235d65d1f37",
+          "files": [
+            {
+              "name": "BPI_Challenge_2012.xes.gz",
+              "url": "https://data.4tu.nl/file/533f66a4-8911-4ac7-8612-1235d65d1f37/3276db7f-8bee-4f2b-88ee-92dbffb5a893",
+              "size_bytes": 3342406
+            },
+            {
+              "name": "DATA.xml",
+              "url": "https://data.4tu.nl/file/533f66a4-8911-4ac7-8612-1235d65d1f37/4dae98ff-557e-41d0-adfe-f176fbfa9ebc",
+              "size_bytes": 6394
+            }
+          ],
+          "extra_files_on_old_challenge_page": [
+            {
+              "name": "financial_log.mxml.gz",
+              "approx_size": "5.3 MB",
+              "note": "MXML, not on 4TU API"
+            }
+          ],
+          "slug": "bpi-challenge-2012"
+        }
+      ],
+      "winners": [
+        {
+          "category": "single (two report categories, one winner announced)",
+          "place": "winner",
+          "team": "CKM Advisors, New York, USA",
+          "authors": [
+            "A.D. Bautista",
+            "L. Wangikar",
+            "S.M. Kumail Akbar"
+          ],
+          "title": "Process Mining-Driven Optimization of a Consumer Loan Approvals Process: The BPIC 2012 Challenge",
+          "pdf_url": "https://web.archive.org/web/20221006201829id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:bautista.pdf",
+          "pdf_verified": true,
+          "source": "https://web.archive.org/web/20220811062842/https://www.win.tue.nl/bpi/doku.php?id=2012:challenge (\"The winner of this year's challenge is ... CKM Advisors\"), with jury quote",
+          "slug": "single-two-report-categories-one-winner-announced-bautista-proce"
+        }
+      ],
+      "other_reports": [
+        {
+          "authors": "A. Adriansyah, J.C.A.M. Buijs (Eindhoven University of Technology)",
+          "title": "title not retrieved (download incomplete)",
+          "pdf_url": "https://web.archive.org/web/20221006191643id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:adriansyah.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:adriansyah.pdf",
+          "slug": "adriansyah-title-not-retrieved-download-incomplete"
+        },
+        {
+          "authors": "R.P. Jagadeesh Chandra Bose, W.M.P. van der Aalst (Eindhoven University of Technology)",
+          "title": "Process Mining Applied to the BPI Challenge 2012: Divide and Conquer While Discerning Resources",
+          "pdf_url": "https://web.archive.org/web/20221006191610id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:bose.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:bose.pdf",
+          "slug": "bose-process-mining-applied-to-the-bpi-challenge-2012-divide-and"
+        },
+        {
+          "authors": "C.J. Kang, C.K. Shin, E.S. Lee, J.H. Kim, M.A. An (Myongji University, South Korea)",
+          "title": "Analyzing Application Process for a Personal Loan or Overdraft of Dutch Financial Institute with Process Mining Techniques",
+          "pdf_url": "https://web.archive.org/web/20221006190954id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:kang.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:kang.pdf",
+          "slug": "kang-analyzing-application-process-for-a-personal-loan-or-overdr"
+        },
+        {
+          "authors": "T. Molka, W. Gilani, X.J. Zeng (SAP Research, Ireland)",
+          "title": "title not retrieved (download incomplete)",
+          "pdf_url": "https://web.archive.org/web/20221006190848id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:molka.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:molka.pdf",
+          "slug": "molka-title-not-retrieved-download-incomplete"
+        },
+        {
+          "authors": "H.M.W. Verbeek (Eindhoven University of Technology)",
+          "title": "title not retrieved (download incomplete)",
+          "pdf_url": "https://web.archive.org/web/20221006191010id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:verbeek.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:verbeek.pdf",
+          "slug": "technology-title-not-retrieved-download-incomplete"
+        }
+      ],
+      "notes": "Six submissions, listed alphabetically; only a winner was named. Sponsors Perceptive Software and Fluxicon. Titles of Adriansyah/Buijs, Molka et al., Verbeek could not be extracted (partial PDF download); known from memory but unverified: Adriansyah & Buijs \"Mining Process Performance from Event Logs: The BPI Challenge 2012 Case Study\". Original win.tue.nl hosts dead."
+    },
+    {
+      "year": 2013,
+      "title": "BPI Challenge 2013 (3rd BPIC, BPI Workshop at BPM 2013, Beijing)",
+      "domain": "Volvo IT Belgium: VINST incident and problem management (ITIL-style)",
+      "challenge_page": "https://web.archive.org/web/20221202070909/https://www.win.tue.nl/bpi/doku.php?id=2013:challenge",
+      "questions": [
+        "Push to Front (incidents only): is there evidence that cases are pushed to the 2nd and 3rd line too often or too soon?",
+        "Ping Pong Behavior: how often do cases ping-pong between teams, and which teams are more/less involved?",
+        "Wait User abuse: is the \"wait user\" substatus abused to hide problems with total resolution time?",
+        "Process Conformity per Organisation: where do the two IT organisations differ and why?"
+      ],
+      "datasets": [
+        {
+          "name": "BPI Challenge 2013, incidents",
+          "doi": "10.4121/uuid:500573e6-accc-4b0c-9576-aa5468b10cee",
+          "doi_new_form": "10.4121/uuid:500573e6-accc-4b0c-9576-aa5468b10cee",
+          "landing": "https://data.4tu.nl/datasets/0fc5c579-e544-4fab-9143-fab1f5192432/1",
+          "uuid": "0fc5c579-e544-4fab-9143-fab1f5192432",
+          "files": [
+            {
+              "name": "BPI_Challenge_2013_incidents.xes.gz",
+              "url": "https://data.4tu.nl/file/0fc5c579-e544-4fab-9143-fab1f5192432/aa51ffbb-25fd-4b5a-b0b8-9aba659b7e8c",
+              "size_bytes": 1322247
+            },
+            {
+              "name": "DATA.xml",
+              "url": "https://data.4tu.nl/file/0fc5c579-e544-4fab-9143-fab1f5192432/4f915e5e-c6b0-4f77-8e26-a95bd56f169f",
+              "size_bytes": 7214
+            }
+          ],
+          "slug": "bpi-challenge-2013-incidents"
+        },
+        {
+          "name": "BPI Challenge 2013, open problems",
+          "doi": "10.4121/uuid:3537c19d-6c64-4b1d-815d-915ab0e479da",
+          "doi_new_form": "10.4121/uuid:3537c19d-6c64-4b1d-815d-915ab0e479da",
+          "landing": "https://data.4tu.nl/datasets/7aafbf5b-97ae-48ba-bd0a-4d973a68cd35/1",
+          "uuid": "7aafbf5b-97ae-48ba-bd0a-4d973a68cd35",
+          "files": [
+            {
+              "name": "BPI_Challenge_2013_open_problems.xes.gz",
+              "url": "https://data.4tu.nl/file/7aafbf5b-97ae-48ba-bd0a-4d973a68cd35/0647ad1a-fa73-4376-bdb4-1b253576c3a1",
+              "size_bytes": 68697
+            },
+            {
+              "name": "DATA.xml",
+              "url": "https://data.4tu.nl/file/7aafbf5b-97ae-48ba-bd0a-4d973a68cd35/a99fee88-7c2e-4f40-826a-26038779efd4",
+              "size_bytes": 7213
+            }
+          ],
+          "slug": "bpi-challenge-2013-open-problems"
+        },
+        {
+          "name": "BPI Challenge 2013, closed problems",
+          "doi": "10.4121/uuid:c2c3b154-ab26-4b31-a0e8-8f2350ddac11",
+          "doi_new_form": "10.4121/uuid:c2c3b154-ab26-4b31-a0e8-8f2350ddac11",
+          "landing": "https://data.4tu.nl/datasets/1987a2a6-9f5b-4b14-8d26-ab7056b17929/1",
+          "uuid": "1987a2a6-9f5b-4b14-8d26-ab7056b17929",
+          "files": [
+            {
+              "name": "BPI_Challenge_2013_closed_problems.xes.gz",
+              "url": "https://data.4tu.nl/file/1987a2a6-9f5b-4b14-8d26-ab7056b17929/8b99119d-9525-452e-bc8f-236ac76fa9c9",
+              "size_bytes": 186515
+            },
+            {
+              "name": "DATA.xml",
+              "url": "https://data.4tu.nl/file/1987a2a6-9f5b-4b14-8d26-ab7056b17929/847f91ad-0d2e-4b54-af6f-5b618ebf5446",
+              "size_bytes": 7221
+            }
+          ],
+          "slug": "bpi-challenge-2013-closed-problems"
+        }
+      ],
+      "supporting_files_on_old_site": [
+        {
+          "name": "csv_files.zip (source CSVs)",
+          "url": "https://web.archive.org/web/20210414220615id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2013:csv_files.zip",
+          "verified": true,
+          "note": "Wayback; zip"
+        },
+        {
+          "name": "files_bpi_challenge_2013.zip (all files)",
+          "url": "https://web.archive.org/web/20210414235253id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2013:files_bpi_challenge_2013.zip",
+          "verified": true
+        },
+        {
+          "name": "vinst_data_set.pdf (dataset description + process owner questions)",
+          "url": "https://web.archive.org/web/20220313115219id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2013:vinst_data_set.pdf",
+          "verified": true
+        },
+        {
+          "name": "vinst_manual.pdf (VINST manual)",
+          "url": "https://web.archive.org/web/20220313115224id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2013:vinst_manual.pdf",
+          "verified": true
+        }
+      ],
+      "winners": [
+        {
+          "category": "single",
+          "place": "winner",
+          "team": "Myongji University, Korea",
+          "authors": [
+            "C.J. Kang",
+            "Y.S. Kang",
+            "Y.S. Lee",
+            "S. Noh",
+            "H.C. Kim",
+            "W.C. Lim",
+            "J. Kim",
+            "R. Hong"
+          ],
+          "title": "Process Mining-based Understanding and Analysis of Volvo IT's Incident and Problem Management Processes",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper8.pdf",
+          "pdf_verified": true,
+          "source": "https://fluxicon.com/blog/2013/08/winner-of-bpi-challenge-2013-announced/ ; CEUR proceedings http://ceur-ws.org/Vol-1052/",
+          "slug": "single-kang-process-mining-based-understanding-and-analysis-of-v"
+        },
+        {
+          "category": "single",
+          "place": "other (second in Fluxicon list; ordering not stated as ranking)",
+          "team": "CKM Advisors, USA",
+          "authors": [
+            "A. Bautista",
+            "S. Akbar",
+            "A. Alvarez",
+            "T. Metzger",
+            "M. Reaves"
+          ],
+          "title": "Process Mining in Information Technology Incident Management: A Case Study at Volvo Belgium",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper2.pdf",
+          "pdf_verified": true,
+          "source": "Fluxicon list after winner; no official runner-up statement found. The CEUR summary (http://ceur-ws.org/Vol-1052/summary.pdf, verified) has jury comments per submission but not checked for ranking.",
+          "slug": "single-bautista-process-mining-in-information-technology-inciden"
+        }
+      ],
+      "other_reports": [
+        {
+          "authors": "M. Arias, E. Rojas (Pontificia Universidad Catolica de Chile)",
+          "title": "Volvo Incident and Problem Management Behavior Analysis",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper1.pdf",
+          "pdf_verified": true,
+          "slug": "arias-volvo-incident-and-problem-management-behavior-analysis"
+        },
+        {
+          "authors": "A. Bautista, S. Akbar, A. Alvarez, T. Metzger, M. Reaves (CKM Advisors)",
+          "title": "Process Mining in Information Technology Incident Management: A Case Study at Volvo Belgium",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper2.pdf",
+          "pdf_verified": true,
+          "slug": "bautista-process-mining-in-information-technology-incident-manag"
+        },
+        {
+          "authors": "S. vanden Broucke, J. Vanthienen, B. Baesens (KU Leuven / Southampton)",
+          "title": "Volvo IT Belgium VINST",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper3.pdf",
+          "pdf_verified": true,
+          "slug": "broucke-volvo-it-belgium-vinst"
+        },
+        {
+          "authors": "E. Dudok, P. van den Brand (Perceptive Software)",
+          "title": "Mining an Incident Management Process",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper4.pdf",
+          "pdf_verified": true,
+          "slug": "dudok-mining-an-incident-management-process"
+        },
+        {
+          "authors": "F. van Geffen, R. Niks (Rabobank / O&I Management Consultants)",
+          "title": "Accelerate DMAIC using Process Mining",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper5.pdf",
+          "pdf_verified": true,
+          "slug": "geffen-accelerate-dmaic-using-process-mining"
+        },
+        {
+          "authors": "J. Hansen (ChangeGroup, Denmark)",
+          "title": "Analyzing Volvo IT Belgium's Incident and Problem Management Data Using Automated Business Process Discovery",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper6.pdf",
+          "pdf_verified": true,
+          "slug": "changegroup-analyzing-volvo-it-belgium-s-incident-and-problem-ma"
+        },
+        {
+          "authors": "J. Hevia, C. Saint-Pierre (Pontificia Universidad Catolica de Chile)",
+          "title": "Analyzing Volvo Information with Process Mining",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper7.pdf",
+          "pdf_verified": true,
+          "slug": "hevia-analyzing-volvo-information-with-process-mining"
+        },
+        {
+          "authors": "J. Martens (Capgemini)",
+          "title": "Professional Use of Process Mining for Analyzing Business Processes",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper9.pdf",
+          "pdf_verified": true,
+          "slug": "capgemini-professional-use-of-process-mining-for-analyzing-busin"
+        },
+        {
+          "authors": "Z. Paszkiewicz, W. Picard (Poznan University of Economics)",
+          "title": "Analysis of the Volvo IT Incident and Problem Handling Processes using Process Mining and Social Network Analysis",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper10.pdf",
+          "pdf_verified": true,
+          "slug": "paszkiewicz-analysis-of-the-volvo-it-incident-and-problem-handli"
+        },
+        {
+          "authors": "S. Radhakrishnan, G. Anantha (SolutioNXT)",
+          "title": "Process Improvement Focused Analysis of VINST IT Support Logs",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper11.pdf",
+          "pdf_verified": true,
+          "slug": "radhakrishnan-process-improvement-focused-analysis-of-vinst-it-s"
+        },
+        {
+          "authors": "P. Van den Spiegel, L. Dieltjens, L. Blevi (KPMG Advisory, Belgium)",
+          "title": "Applied Process Mining Techniques for Incident and Problem Management",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/paper12.pdf",
+          "pdf_verified": true,
+          "slug": "spiegel-applied-process-mining-techniques-for-incident-and-probl"
+        },
+        {
+          "authors": "Organizers",
+          "title": "Summary of the BPI Challenge 2013 (jury comments)",
+          "pdf_url": "http://ceur-ws.org/Vol-1052/summary.pdf",
+          "pdf_verified": true,
+          "slug": "organizers-summary-of-the-bpi-challenge-2013-jury-comments"
+        }
+      ],
+      "notes": "12 submissions; the challenge page itself does not name the winner (points to CEUR). 4TU hosts only the 3 XES logs; CSVs and PDFs only on the dead win.tue.nl site (Wayback copies). CEUR host is live."
+    },
+    {
+      "year": 2014,
+      "title": "BPI Challenge 2014 (4th BPIC, BPI Workshop at BPM 2014, Haifa)",
+      "domain": "Rabobank Group ICT: ITIL Interaction, Incident and Change management (HP Service Manager extracts)",
+      "challenge_page": "https://web.archive.org/web/20220811060242/https://www.win.tue.nl/bpi/doku.php?id=2014:challenge",
+      "questions": [
+        "Identification of impact patterns: correlation between implementing a change and Service Desk / IT Operations workload (closed interactions / incidents) per service component",
+        "Parameters per impact pattern: average period to return to steady state; average increase/decrease of closed interactions in the new steady state",
+        "Change in average steps to resolution: are service levels the same or better after changes",
+        "Creativity challenge: surprising new insights; ultimate goal a draft predictive model usable in a BI environment",
+        "New in 2014: separate Student competition (with mentors) besides the main challenge"
+      ],
+      "datasets": [
+        {
+          "name": "BPI Challenge 2014 (collection)",
+          "doi": "10.4121/uuid:c3e5d162-0cfd-4bb0-bd82-af5268819c35",
+          "doi_new_form": "collection dff0e630-9c91-4b8e-806d-ec9a3a0f2206",
+          "landing": "https://data.4tu.nl/collections/_/5065469/1",
+          "files": [],
+          "slug": "bpi-challenge-2014-collection"
+        },
+        {
+          "name": "BPI Challenge 2014: Change details",
+          "doi": "10.4121/uuid:d5ccb355-ca67-480f-8739-289b9b593aaf",
+          "doi_new_form": "10.4121/uuid:d5ccb355-ca67-480f-8739-289b9b593aaf",
+          "landing": "https://data.4tu.nl/datasets/e9c00fe9-c87a-450e-8bd6-d5e06a6b309a/1",
+          "uuid": "e9c00fe9-c87a-450e-8bd6-d5e06a6b309a",
+          "files": [
+            {
+              "name": "Detail_Change.csv",
+              "url": "https://data.4tu.nl/file/e9c00fe9-c87a-450e-8bd6-d5e06a6b309a/9d7cd406-9826-4adf-8418-c751b475f556",
+              "size_bytes": 6668750
+            }
+          ],
+          "slug": "bpi-challenge-2014-change-details"
+        },
+        {
+          "name": "BPI Challenge 2014: Incident details",
+          "doi": "10.4121/uuid:3cfa2260-f5c5-44be-afe1-b70d35288d6d",
+          "doi_new_form": "10.4121/uuid:3cfa2260-f5c5-44be-afe1-b70d35288d6d",
+          "landing": "https://data.4tu.nl/datasets/a752c1b5-9732-4bbc-8949-bf24581f9034/1",
+          "uuid": "a752c1b5-9732-4bbc-8949-bf24581f9034",
+          "files": [
+            {
+              "name": "Detail_Incident.csv",
+              "url": "https://data.4tu.nl/file/a752c1b5-9732-4bbc-8949-bf24581f9034/740deeae-5014-48bf-8c86-4a4c3e0355a9",
+              "size_bytes": 14306331
+            }
+          ],
+          "slug": "bpi-challenge-2014-incident-details"
+        },
+        {
+          "name": "BPI Challenge 2014: Interaction details",
+          "doi": "10.4121/uuid:3d5ae0ce-198c-4b5c-b0f9-60d3035d07bf",
+          "doi_new_form": "10.4121/uuid:3d5ae0ce-198c-4b5c-b0f9-60d3035d07bf",
+          "landing": "https://data.4tu.nl/datasets/f1f0a188-f31a-45af-a7c8-29727b318adf/1",
+          "uuid": "f1f0a188-f31a-45af-a7c8-29727b318adf",
+          "files": [
+            {
+              "name": "Detail_Interaction.csv",
+              "url": "https://data.4tu.nl/file/f1f0a188-f31a-45af-a7c8-29727b318adf/e5872002-415b-4a37-9377-c82cccae902d",
+              "size_bytes": 21873186
+            }
+          ],
+          "slug": "bpi-challenge-2014-interaction-details"
+        },
+        {
+          "name": "BPI Challenge 2014: Activity log for incidents",
+          "doi": "10.4121/uuid:86977bac-f874-49cf-8337-80f26bf5d2ef",
+          "doi_new_form": "10.4121/uuid:86977bac-f874-49cf-8337-80f26bf5d2ef",
+          "landing": "https://data.4tu.nl/datasets/657fb1d6-b4c2-4adc-ba48-ed25bf313025/1",
+          "uuid": "657fb1d6-b4c2-4adc-ba48-ed25bf313025",
+          "files": [
+            {
+              "name": "Detail_Incident_Activity.csv",
+              "url": "https://data.4tu.nl/file/657fb1d6-b4c2-4adc-ba48-ed25bf313025/bd6cfa31-44f8-4542-9bad-f1f70c894728",
+              "size_bytes": 39172687
+            }
+          ],
+          "slug": "bpi-challenge-2014-activity-log-for-incidents"
+        }
+      ],
+      "supporting_files_on_old_site": [
+        {
+          "name": "quick_reference_bpi_challenge_2014.pdf (column/relationship guide)",
+          "url": "https://web.archive.org/web/20220121110845id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:quick_reference_bpi_challenge_2014.pdf",
+          "verified": true
+        },
+        {
+          "name": "audio-webinar Q&A pdf",
+          "url": "https://web.archive.org/web/20220121111332id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:audio-webinar_about_bpi_challenge_2014_15-05-14_17_30.pdf",
+          "verified": true
+        },
+        {
+          "name": "Fluxicon Disco project",
+          "url": "http://coda.fluxicon.com/assets/downloads/BPI-2014.dsc",
+          "verified": false
+        }
+      ],
+      "winners": [
+        {
+          "category": "Main (professional/researcher) challenge",
+          "place": "winner",
+          "team": "CKM Advisors, USA",
+          "authors": [
+            "Pierre Buhler",
+            "Rob O'Callaghan",
+            "Soline Aubry",
+            "Danielle Dejoy",
+            "Emily Kuo",
+            "Natalie Shoup",
+            "Inayat Khosla",
+            "Mark Ginsburg",
+            "Nicholas Hartman",
+            "Nicholas Mcbride"
+          ],
+          "title": "Service Desk and Incident Impact Patterns Following ITIL Change Implementation",
+          "pdf_url": "https://web.archive.org/web/20220121110422id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_6.pdf",
+          "pdf_verified": true,
+          "source": "https://fluxicon.com/blog/2014/10/bpi-challenge-results-2014/",
+          "slug": "main-professional-researcher-challenge-buhler-service-desk-and-i"
+        },
+        {
+          "category": "Student competition",
+          "place": "winner",
+          "team": "University of Calabria, Italy / QUT, Australia",
+          "authors": [
+            "Gabriele Cacciola",
+            "Raffaele Conforti",
+            "Hoang Nguyen"
+          ],
+          "title": "Rabobank: A Process Mining Case Study BPI Challenge 2014 Report",
+          "pdf_url": "https://web.archive.org/web/20220121110409id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_5.pdf",
+          "pdf_verified": true,
+          "source": "https://fluxicon.com/blog/2014/10/bpi-challenge-results-2014/",
+          "slug": "student-competition-cacciola-rabobank-a-process-mining-case-stud"
+        },
+        {
+          "category": "Main",
+          "place": "runner-up (2nd in jury scoring order)",
+          "team": "GRADIENT ECM, Slovakia",
+          "authors": [
+            "Jan Suchy",
+            "Milan Suchy"
+          ],
+          "title": "Predictive Model for supporting ITIL Business Change Management Processes",
+          "pdf_url": "https://web.archive.org/web/20220121110656id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_8.pdf",
+          "pdf_verified": true,
+          "source": "https://fluxicon.com/blog/2014/10/bpi-challenge-results-2014/ (listed \"in order of scoring by the jury\")",
+          "slug": "main-suchy-predictive-model-for-supporting-itil-business-change"
+        },
+        {
+          "category": "Main",
+          "place": "3rd in jury scoring order",
+          "team": "UWV and Consultrend, NL",
+          "authors": [
+            "Marcus Dees",
+            "Femke van den End"
+          ],
+          "title": "A Predictive Model for the Impact of Changes on the Workload of Rabobank Group ICT's Service Desk and IT Operations",
+          "pdf_url": "https://web.archive.org/web/20220126104313id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_7.pdf",
+          "pdf_verified": true,
+          "source": "https://fluxicon.com/blog/2014/10/bpi-challenge-results-2014/",
+          "slug": "main-dees-a-predictive-model-for-the-impact-of-changes-on-the-wo"
+        },
+        {
+          "category": "Student",
+          "place": "runner-up (2nd in scoring order)",
+          "team": "UNIRIO, Brazil",
+          "authors": [
+            "Pedro Richetti",
+            "Bruna Brandao",
+            "Guilherme Lopes"
+          ],
+          "title": "BPIC 2014: Insights from the Analysis of Rabobank Service Desk Processes",
+          "pdf_url": "https://web.archive.org/web/20220121105732id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_10.pdf",
+          "pdf_verified": true,
+          "source": "https://fluxicon.com/blog/2014/10/bpi-challenge-results-2014/",
+          "slug": "student-richetti-bpic-2014-insights-from-the-analysis-of-raboban"
+        }
+      ],
+      "other_reports": [
+        {
+          "authors": "Scott Buffett, Bruno Emond, Cyril Goutte (NRC Canada)",
+          "title": "Using Sequence Classification to Label Behavior from Sequential Event Logs",
+          "pdf_url": "https://web.archive.org/web/20220121110107id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_14.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_14.pdf",
+          "slug": "buffett-using-sequence-classification-to-label-behavior-from-seq"
+        },
+        {
+          "authors": "Peter Van den Spiegel et al. (KPMG Advisory, Belgium)",
+          "title": "Applied data mining and process mining techniques for analyzing the impact of a change on the workload of the Service Desk and IT Operations",
+          "pdf_url": "https://web.archive.org/web/20220121110509id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_9.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_9.pdf",
+          "slug": "advisory-applied-data-mining-and-process-mining-techniques-for-a"
+        },
+        {
+          "authors": "John Hansen (ChangeGroup, Denmark)",
+          "title": "BPIC Challenge 2014 - John Hansen",
+          "pdf_url": "https://web.archive.org/web/20220121110300id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_2.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_2.pdf",
+          "slug": "changegroup-bpic-challenge-2014-john-hansen"
+        },
+        {
+          "authors": "Tom Thaler, Soenke Knoch, Nico Krivograd, Peter Fettke, Peter Loos (DFKI, Germany)",
+          "title": "ITIL Process and Impact Analysis at Rabobank ICT",
+          "pdf_url": "https://web.archive.org/web/20220121112740id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_4.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_4.pdf",
+          "slug": "thaler-itil-process-and-impact-analysis-at-rabobank-ict"
+        },
+        {
+          "authors": "Michael Arias, Mauricio Arriagada, Eric Rojas, Cecilia Saint-Pierre, Marcos Sepulveda (PUC Chile)",
+          "title": "Rabobank: Incident and change process analysis",
+          "pdf_url": "https://web.archive.org/web/20220121105714id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_11.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_11.pdf",
+          "slug": "arias-rabobank-incident-and-change-process-analysis"
+        },
+        {
+          "authors": "Seung Won Hong, Ji Yun Hwang, Dan Bi Kim, Hyeoung Seok Choi, Seo Jin Choi, Suk Hyun Hong (Myongji University, Korea)",
+          "title": "Linking and Analyzing Rabobank Group ICT's ITIL Subprocesses based on the Synergetic Capabilities of Process Mining and Data Mining",
+          "pdf_url": "https://web.archive.org/web/20220121111722id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_15.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_15.pdf",
+          "slug": "hong-linking-and-analyzing-rabobank-group-ict-s-itil-subprocesse"
+        }
+      ],
+      "notes": "13 submissions, 11 published. Main winner explicitly stated by Fluxicon post (title of winning paper from the TU/e page, where it is #1 in scoring order). Student category winners explicit. Other places are inferred from the jury scoring order stated on the pages. Fluxicon stated CEUR proceedings would follow (not checked)."
+    },
+    {
+      "year": 2015,
+      "title": "BPI Challenge 2015 (5th BPIC, BPI Workshop at BPM 2015, Innsbruck)",
+      "domain": "Five Dutch municipalities: building permit application process (about 4 years of data, Dutch and English activity labels)",
+      "challenge_page": "https://web.archive.org/web/20220811054927/https://www.win.tue.nl/bpi/doku.php?id=2015:challenge",
+      "questions": [
+        "What are the roles of people in the various stages and how do they differ across municipalities?",
+        "Possible improvement points in the organizational structure of each municipality",
+        "Two municipalities physically moved into the same location: did this change the process, and how?",
+        "Some procedures outsourced from 2018: effect on organizational structures?",
+        "Differences in throughput times between municipalities and how to explain them",
+        "Differences in control flow between municipalities"
+      ],
+      "datasets": [
+        {
+          "name": "BPI Challenge 2015 (collection)",
+          "doi": "10.4121/uuid:31a308ef-c844-48da-948c-305d167a0ec1",
+          "doi_new_form": "collection f929dc43-b588-404b-8d2c-be4903622913",
+          "landing": "https://data.4tu.nl/collections/_/5065424/1",
+          "files": [],
+          "slug": "bpi-challenge-2015-collection"
+        },
+        {
+          "name": "BPI Challenge 2015 Municipality 1",
+          "doi": "10.4121/uuid:a0addfda-2044-4541-a450-fdcc9fe16d17",
+          "doi_new_form": "10.4121/uuid:a0addfda-2044-4541-a450-fdcc9fe16d17",
+          "landing": "https://data.4tu.nl/datasets/6f35269e-4ce7-4bc4-9abb-b3cea04cad00/1",
+          "uuid": "6f35269e-4ce7-4bc4-9abb-b3cea04cad00",
+          "files": [
+            {
+              "name": "BPIC15_1.xes",
+              "url": "https://data.4tu.nl/file/6f35269e-4ce7-4bc4-9abb-b3cea04cad00/2c8d5827-3e08-471d-98e2-6ffdec92f958",
+              "size_bytes": 41227060
+            },
+            {
+              "name": "DATA1.xml",
+              "url": "https://data.4tu.nl/file/6f35269e-4ce7-4bc4-9abb-b3cea04cad00/15585464-400a-4347-954f-88ced62d9100",
+              "size_bytes": 41227060,
+              "skip": true,
+              "skip_reason": "duplicate of BPIC15_1.xes (4TU packaging quirk)"
+            }
+          ],
+          "slug": "bpi-challenge-2015-municipality-1"
+        },
+        {
+          "name": "BPI Challenge 2015 Municipality 2",
+          "doi": "10.4121/uuid:63a8435a-077d-4ece-97cd-2c76d394d99c",
+          "doi_new_form": "10.4121/uuid:63a8435a-077d-4ece-97cd-2c76d394d99c",
+          "landing": "https://data.4tu.nl/datasets/372d0cad-3fb1-4627-8ea9-51a09923d331/1",
+          "uuid": "372d0cad-3fb1-4627-8ea9-51a09923d331",
+          "files": [
+            {
+              "name": "BPIC15_2.xes",
+              "url": "https://data.4tu.nl/file/372d0cad-3fb1-4627-8ea9-51a09923d331/d653a8ec-4cd1-4029-8b61-6cfde4f4a666",
+              "size_bytes": 34423078
+            },
+            {
+              "name": "DATA1.xml",
+              "url": "https://data.4tu.nl/file/372d0cad-3fb1-4627-8ea9-51a09923d331/5840e3ea-75a6-48c5-b7fb-931f779a2392",
+              "size_bytes": 34423078,
+              "skip": true,
+              "skip_reason": "duplicate of BPIC15_2.xes (4TU packaging quirk)"
+            }
+          ],
+          "slug": "bpi-challenge-2015-municipality-2"
+        },
+        {
+          "name": "BPI Challenge 2015 Municipality 3",
+          "doi": "10.4121/uuid:ed445cdd-27d5-4d77-a1f7-59fe7360cfbe",
+          "doi_new_form": "10.4121/uuid:ed445cdd-27d5-4d77-a1f7-59fe7360cfbe",
+          "landing": "https://data.4tu.nl/datasets/d6741425-5f62-4a59-92c5-08bae64b4611/1",
+          "uuid": "d6741425-5f62-4a59-92c5-08bae64b4611",
+          "files": [
+            {
+              "name": "BPIC15_3.xes",
+              "url": "https://data.4tu.nl/file/d6741425-5f62-4a59-92c5-08bae64b4611/21b574ab-02ba-4dfb-badc-bb46ce0edc44",
+              "size_bytes": 46768886
+            },
+            {
+              "name": "DATA1.xml",
+              "url": "https://data.4tu.nl/file/d6741425-5f62-4a59-92c5-08bae64b4611/69dd5b25-5d67-401d-98de-f1949b6d59f0",
+              "size_bytes": 46768886,
+              "skip": true,
+              "skip_reason": "duplicate of BPIC15_3.xes (4TU packaging quirk)"
+            }
+          ],
+          "slug": "bpi-challenge-2015-municipality-3"
+        },
+        {
+          "name": "BPI Challenge 2015 Municipality 4",
+          "doi": "10.4121/uuid:679b11cf-47cd-459e-a6de-9ca614e25985",
+          "doi_new_form": "10.4121/uuid:679b11cf-47cd-459e-a6de-9ca614e25985",
+          "landing": "https://data.4tu.nl/datasets/34216d8a-f054-46d4-bf03-d9352f90967e/1",
+          "uuid": "34216d8a-f054-46d4-bf03-d9352f90967e",
+          "files": [
+            {
+              "name": "BPIC15_4.xes",
+              "url": "https://data.4tu.nl/file/34216d8a-f054-46d4-bf03-d9352f90967e/68923819-b085-43be-abe2-e084a0f1381f",
+              "size_bytes": 36998010
+            },
+            {
+              "name": "DATA1.xml",
+              "url": "https://data.4tu.nl/file/34216d8a-f054-46d4-bf03-d9352f90967e/49592bd2-6eb6-4f4a-a885-88b921ebb0d3",
+              "size_bytes": 36998010,
+              "skip": true,
+              "skip_reason": "duplicate of BPIC15_4.xes (4TU packaging quirk)"
+            }
+          ],
+          "slug": "bpi-challenge-2015-municipality-4"
+        },
+        {
+          "name": "BPI Challenge 2015 Municipality 5",
+          "doi": "10.4121/uuid:b32c6fe5-f212-4286-9774-58dd53511cf8",
+          "doi_new_form": "10.4121/uuid:b32c6fe5-f212-4286-9774-58dd53511cf8",
+          "landing": "https://data.4tu.nl/datasets/32b70553-0765-4808-b155-aa5319802c8a/1",
+          "uuid": "32b70553-0765-4808-b155-aa5319802c8a",
+          "files": [
+            {
+              "name": "BPIC15_5.xes",
+              "url": "https://data.4tu.nl/file/32b70553-0765-4808-b155-aa5319802c8a/d39e1365-e4b8-4cb8-83d3-0b01cbf6f8c2",
+              "size_bytes": 46039768
+            },
+            {
+              "name": "DATA1.xml",
+              "url": "https://data.4tu.nl/file/32b70553-0765-4808-b155-aa5319802c8a/dc41ef51-11de-4fb8-aa04-74c06d5c236e",
+              "size_bytes": 46039768,
+              "skip": true,
+              "skip_reason": "duplicate of BPIC15_5.xes (4TU packaging quirk)"
+            }
+          ],
+          "slug": "bpi-challenge-2015-municipality-5"
+        }
+      ],
+      "winners": [
+        {
+          "category": "Overall (professional/researcher)",
+          "place": "winner",
+          "team": "Meijer & Van der Ham Management Consultants, NL",
+          "authors": [
+            "Ube van der Ham"
+          ],
+          "title": "Benchmarking of Five Dutch Municipalities with Process Mining Techniques Reveals Opportunities for Improvement",
+          "pdf_url": "https://web.archive.org/web/20221125201242id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_11.pdf",
+          "pdf_verified": true,
+          "source": "https://fluxicon.com/blog/2015/09/bpi-challenge-2015-winners-and-submissions/",
+          "slug": "overall-professional-researcher-ham-benchmarking-of-five-dutch-m"
+        },
+        {
+          "category": "Student",
+          "place": "winner",
+          "team": "University of Tartu, Estonia",
+          "authors": [
+            "Irene Teinemaa",
+            "Anna Leontjeva",
+            "Karl-Oskar Masing"
+          ],
+          "title": "BPIC 2015: Diagnostics of Building Permit Application Process in Dutch Municipalities",
+          "pdf_url": "https://web.archive.org/web/20221125201257id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_3.pdf",
+          "pdf_verified": true,
+          "source": "https://fluxicon.com/blog/2015/09/bpi-challenge-2015-winners-and-submissions/",
+          "slug": "student-teinemaa-bpic-2015-diagnostics-of-building-permit-applic"
+        },
+        {
+          "category": "Overall",
+          "place": "runner-up (\"a close second place\" per blog author)",
+          "team": "KPMG",
+          "authors": [
+            "Liese Blevi",
+            "Peter Van den Spiegel"
+          ],
+          "title": "Discovery and analysis of the Dutch permitting process",
+          "pdf_url": "https://web.archive.org/web/20221125201259id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_5.pdf",
+          "pdf_verified": true,
+          "source": "https://fluxicon.com/blog/2015/09/bpi-challenge-2015-winners-and-submissions/",
+          "slug": "overall-blevi-discovery-and-analysis-of-the-dutch-permitting-pro"
+        }
+      ],
+      "other_reports": [
+        {
+          "authors": "Scott Buffett, Bruno Emond (NRC Canada)",
+          "title": "Using Sequential Pattern Mining and Social Network Analysis to Identify Similarities, Differences and Evolving Behaviour in Event Logs",
+          "pdf_url": "https://web.archive.org/web/20221125201302id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_8.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_8.pdf",
+          "slug": "buffett-using-sequential-pattern-mining-and-social-network-analy"
+        },
+        {
+          "authors": "Prabhakar M. Dixit, Bart F.A. Hompes, Niek Tax, Sebastiaan J. van Zelst (TU/e)",
+          "title": "Handling of Building Permit Applications in The Netherlands: A Multi-Dimensional Analysis",
+          "pdf_url": "https://web.archive.org/web/20221125201306id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_1.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_1.pdf",
+          "slug": "dixit-handling-of-building-permit-applications-in-the-netherland"
+        },
+        {
+          "authors": "Niels Martin, Gert Janssenswillen, Toon Jouck, Marijke Swennen, Mehrnush Hosseinpour, Farahnaz Masoumigoudarzi (Hasselt Univ.)",
+          "title": "An Exploration and Analysis of The Building Permit Application Process in Five Dutch Municipalities",
+          "pdf_url": "https://web.archive.org/web/20221125201301id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_6.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_6.pdf",
+          "slug": "martin-an-exploration-and-analysis-of-the-building-permit-applic"
+        },
+        {
+          "authors": "Josef Martens, Paul Verheul",
+          "title": "Social Performance Review of 5 Dutch Municipalities: Future Fit Cases for Outsourcing?",
+          "pdf_url": "https://web.archive.org/web/20221125201249id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_10.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_10.pdf",
+          "slug": "martens-social-performance-review-of-5-dutch-municipalities-futu"
+        },
+        {
+          "authors": "Jan Suchy, Milan Suchy",
+          "title": "Process Mining techniques in complex Administrative Processes",
+          "pdf_url": "https://web.archive.org/web/20221125201408id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_4.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_4.pdf",
+          "slug": "suchy-process-mining-techniques-in-complex-administrative-proces"
+        },
+        {
+          "authors": "Hyeong Seok Choi et al. (Myongji Univ.)",
+          "title": "Process Mining of Five Dutch Municipalities' Building Permit Application Process: The Value Added in E-Government",
+          "pdf_url": "https://web.archive.org/web/20221125201310id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_9.pdf",
+          "pdf_verified": true,
+          "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+          "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2015:bpic2015_paper_9.pdf",
+          "slug": "univ-process-mining-of-five-dutch-municipalities-building-permit"
+        }
+      ],
+      "notes": "Note: the 2015 4TU files named DATA1.xml have the same size as the .xes (likely a 4TU packaging quirk; size as reported by API). Challenge page itself only links to the Fluxicon post for winners. 9 submissions listed."
+    },
+    {
+      "year": 2016,
+      "title": "6th BPI Challenge 2016 (UWV customer journey)",
+      "domain": "UWV (Dutch Employee Insurance Agency); werk.nl click data, Werkmap messages, call center, complaints; WW unemployment process; 8 months",
+      "challenge_page": "https://ais.win.tue.nl/bpi/2016/challenge.html",
+      "workshop_page": "https://ais.win.tue.nl/bpi/2016/",
+      "questions": [
+        "Page lists no numbered questions; six UWV themes: (1) website and Werkmap usage patterns, (2) changes in usage over time, (3) transitions to costlier channels, (4) behaviour after contacting UWV, (5) behaviour leading to complaints, (6) open-ended insights. Overall aim: customer journeys, channel usage, channel transitions, customer profiles."
+      ],
+      "datasets": [
+        {
+          "name": "BPI Challenge 2016 (collection, 5 CSV logs)",
+          "doi": "10.4121/uuid:360795c8-1dd6-4a5b-a443-185001076eab",
+          "landing": "https://data.4tu.nl/collections/_/5065538/1",
+          "files": [
+            {
+              "name": "BPI2016_Clicks_NOT_Logged_In.csv",
+              "url": "https://data.4tu.nl/file/28ce6bee-7cd3-4cd8-bccd-f9226cc15f41/9dd5d865-5edf-4387-bd27-64f11ef19f9a",
+              "size_bytes": 1165378429,
+              "skip": true,
+              "skip_reason": "uncompressed copy of a zipped file"
+            },
+            {
+              "name": "BPI2016_Clicks_NOT_Logged_In.csv.zip",
+              "url": "https://data.4tu.nl/file/28ce6bee-7cd3-4cd8-bccd-f9226cc15f41/3444a221-4537-45ef-86e9-7fa272282ee9",
+              "size_bytes": 164119318
+            },
+            {
+              "name": "BPI2016_Clicks_Logged_In.csv",
+              "url": "https://data.4tu.nl/file/1c51b037-bf30-4c1a-9c50-25d1617a4899/65710417-8249-40db-a47a-dfa4d25bfad4",
+              "size_bytes": 1137498004,
+              "skip": true,
+              "skip_reason": "uncompressed copy of a zipped file"
+            },
+            {
+              "name": "BPI2016_Clicks_Logged_In.csv.zip",
+              "url": "https://data.4tu.nl/file/1c51b037-bf30-4c1a-9c50-25d1617a4899/25b4cc15-4e86-42de-aa1b-1897833ffd53",
+              "size_bytes": 154909381
+            },
+            {
+              "name": "BPI2016_Questions.csv",
+              "url": "https://data.4tu.nl/file/bfb2b689-28d4-47ce-9265-998d91b81657/63ce07c6-4693-4dac-9ad7-63488e2957ec",
+              "size_bytes": 32226830
+            },
+            {
+              "name": "BPI2016_Werkmap_Messages.csv",
+              "url": "https://data.4tu.nl/file/debf31e0-493e-4848-82f6-10e6630c9b0f/472e83b5-a065-41b7-8551-863a197a3028",
+              "size_bytes": 4673269
+            },
+            {
+              "name": "BPI2016_Complaints.csv",
+              "url": "https://data.4tu.nl/file/0a087f36-da3a-49ec-b3d9-38a32e9617ed/46e85564-f795-4199-b179-22b9097f20fc",
+              "size_bytes": 57706
+            }
+          ],
+          "component_dois": {
+            "Clicks NOT Logged In": "10.4121/uuid:9b99a146-51b5-48df-aa70-288a76c82ec4 (https://data.4tu.nl/datasets/28ce6bee-7cd3-4cd8-bccd-f9226cc15f41/1)",
+            "Clicks Logged In": "10.4121/uuid:01345ac4-7d1d-426e-92b8-24933a079412 (https://data.4tu.nl/datasets/1c51b037-bf30-4c1a-9c50-25d1617a4899/1)",
+            "Questions": "10.4121/uuid:2b02709f-9a84-4538-a76a-eb002eacf8d1 (https://data.4tu.nl/datasets/bfb2b689-28d4-47ce-9265-998d91b81657/1)",
+            "Werkmap Messages": "10.4121/uuid:c3f3ba2d-e81e-4274-87c7-882fa1dbab0d (https://data.4tu.nl/datasets/debf31e0-493e-4848-82f6-10e6630c9b0f/1)",
+            "Complaints": "10.4121/uuid:e30ba0c8-0039-4835-a493-6e3aa2301d3f (https://data.4tu.nl/datasets/0a087f36-da3a-49ec-b3d9-38a32e9617ed/1)"
+          },
+          "slug": "bpi-challenge-2016-collection-5-csv-logs"
+        }
+      ],
+      "winners": [],
+      "other_reports": [
+        {
+          "authors": "Sharam Dadashnia, Tim Niesen, Philip Hake, Peter Fettke, Nijat Mehdiyev, Joerg Evermann",
+          "title": "Identification of Distinct Usage Patterns and Prediction of Customer Behavior",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_1.pdf",
+          "pdf_verified": true,
+          "slug": "dadashnia-identification-of-distinct-usage-patterns-and-predicti"
+        },
+        {
+          "authors": "Amin Jalali",
+          "title": "Exploring different aspects of users behaviours in the Dutch autonomous administrative authority through process cubes",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_3.pdf",
+          "pdf_verified": true,
+          "slug": "jalali-exploring-different-aspects-of-users-behaviours-in-the-du"
+        },
+        {
+          "authors": "Ube van der Ham",
+          "title": "Marking up the right tree: understanding the customer process at UWV",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_4.pdf",
+          "pdf_verified": true,
+          "slug": "ham-marking-up-the-right-tree-understanding-the-customer-process"
+        },
+        {
+          "authors": "Gert Janssenswillen, Mathijs Creemers, Toon Jouck, Niels Martin, Marijke Swennen",
+          "title": "Analyzing customer interactions at the Dutch Employee Insurance Agency",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_5.pdf",
+          "pdf_verified": true,
+          "slug": "janssenswillen-analyzing-customer-interactions-at-the-dutch-empl"
+        },
+        {
+          "authors": "Nour Assy, Farideh Heidari",
+          "title": "BPI Challenge 2016: Usage Analytics using Process Mining - Key Finding for the Dutch Employee Insurance Agency",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_7.pdf",
+          "pdf_verified": true,
+          "slug": "assy-bpi-challenge-2016-usage-analytics-using-process-mining-key"
+        }
+      ],
+      "notes": "WINNERS NOT FOUND. Challenge page (current) and workshop page only say winners announced at BPI 2016 workshop, Rio de Janeiro, 19 Sep 2016; schedule shows 'Presentation by Winner 1' and 'Winner 2' (so probably two winners) but names no one. Minit sponsored the flight for the winner. Paper numbers 2 and 6 are missing from the listing. PDF links verified by HEAD (200, application/pdf) - note same files also at www.win.tue.nl (301 to ais.win.tue.nl). Do NOT infer a winner from the report list. Possible follow-up: Springer LNBIP BPI 2016 workshop preface, Wayback copy of the 2016 challenge page around Sept 2016, Fluxicon blog."
+    },
+    {
+      "year": 2017,
+      "title": "7th BPI Challenge 2017 (loan applications, Dutch financial institute)",
+      "domain": "Dutch financial institute (same company as BPIC 2012), consumer loan application process, 2016 applications up to 2 Feb 2017; 1,202,267 events, 31,509 applications, 42,995 offers. Sponsors: Minit, Celonis",
+      "challenge_page": "https://ais.win.tue.nl/bpi/2017/challenge.html",
+      "questions": [
+        "What are the throughput times per part of the process, especially waiting on internal processing versus waiting on applicant input?",
+        "How does the frequency of incompleteness (completion requests) affect the final outcome? Hypothesis: more requests make applicants less likely to accept the offer.",
+        "How many customers ask for more than one offer, does it matter whether offers come in one conversation or several, and how does conversion compare between single- and multiple-offer applicants?",
+        "Any other interesting trends or dependencies."
+      ],
+      "datasets": [
+        {
+          "name": "BPI Challenge 2017 (application log)",
+          "doi": "10.4121/uuid:5f3067df-f10b-45da-b98b-86ae4c7a310b",
+          "landing": "https://data.4tu.nl/datasets/34c3f44b-3101-4ea9-8281-e38905c68b8d/1",
+          "files": [
+            {
+              "name": "BPI Challenge 2017.xes.gz",
+              "url": "https://data.4tu.nl/file/34c3f44b-3101-4ea9-8281-e38905c68b8d/f3aec4f7-d52c-4217-82f4-57d719a8298c",
+              "size_bytes": 29658747
+            },
+            {
+              "name": "DATA.xml",
+              "url": "https://data.4tu.nl/file/34c3f44b-3101-4ea9-8281-e38905c68b8d/23d04d82-76d6-4ca4-97ed-508e6fffc119",
+              "size_bytes": 7581
+            },
+            {
+              "name": "BPI Challenge 2017.xes.gz",
+              "url": "https://ais.win.tue.nl/bpi/2017/BPI%20Challenge%202017.xes.gz",
+              "size_bytes": null,
+              "skip": true,
+              "skip_reason": "mirror or non-4TU link; mirror"
+            }
+          ],
+          "slug": "bpi-challenge-2017-application-log"
+        },
+        {
+          "name": "BPI Challenge 2017 - Offer log",
+          "doi": "10.4121/12705737.v2 (v1 old DOI: 10.4121/uuid:7e326e7e-8b93-4701-8860-71213edf0fbe)",
+          "landing": "https://data.4tu.nl/datasets/cc497753-1175-41f6-a107-425787c54266/2",
+          "files": [
+            {
+              "name": "BPI Challenge 2017 - Offer log.xes.gz",
+              "url": "https://data.4tu.nl/file/cc497753-1175-41f6-a107-425787c54266/9d3ba048-b811-46c0-af62-63d72769a453",
+              "size_bytes": 5010479
+            },
+            {
+              "name": "DATA.xml",
+              "url": "https://data.4tu.nl/file/cc497753-1175-41f6-a107-425787c54266/23265e43-316e-4e3b-867c-ecc262a0a990",
+              "size_bytes": 7645
+            },
+            {
+              "name": "Offer log mirror",
+              "url": "https://ais.win.tue.nl/bpi/2017/BPI%20Challenge%202017%20-%20Offer%20log.xes.gz",
+              "size_bytes": null,
+              "skip": true,
+              "skip_reason": "mirror or non-4TU link; mirror"
+            }
+          ],
+          "slug": "bpi-challenge-2017-offer-log"
+        },
+        {
+          "name": "BPI Challenge 2017 (OCEL) - object-centric version, derived 2023",
+          "doi": "10.4121/6889ca3f-97cf-459a-b630-3b0b0d8664b5.v1",
+          "landing": "https://data.4tu.nl/datasets/6889ca3f-97cf-459a-b630-3b0b0d8664b5/1",
+          "license": "CC BY 4.0",
+          "purpose": "object-centric practice data for BPI Challenge 2027",
+          "files": [
+            {
+              "name": "BPIC17.zip",
+              "url": "https://data.4tu.nl/file/6889ca3f-97cf-459a-b630-3b0b0d8664b5/5d5b9f89-7fa6-4c92-b6ac-04f854bdf92e",
+              "size_bytes": 56581170
+            },
+            {
+              "name": "README.txt",
+              "url": "https://data.4tu.nl/file/6889ca3f-97cf-459a-b630-3b0b0d8664b5/ca8c50fe-3f87-413b-83c5-987a464312fa",
+              "size_bytes": 2450
+            }
+          ],
+          "slug": "bpi-challenge-2017-ocel-object-centric-version-d"
+        }
+      ],
+      "winners": [
+        {
+          "category": "Student",
+          "place": "winner",
+          "team": "Moscow Higher School of Economics",
+          "authors": [
+            "Elizaveta Povalyaeva",
+            "Ismail Khamitov",
+            "Artyom Fomenko"
+          ],
+          "title": "BPIC 2017: Density Analysis of the Interaction With Client",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_winner_student.pdf",
+          "pdf_verified": true,
+          "source": "https://ais.win.tue.nl/bpi/2017/challenge.html",
+          "slug": "student-povalyaeva-bpic-2017-density-analysis-of-the-interaction"
+        },
+        {
+          "category": "Professional",
+          "place": "winner",
+          "team": "KPMG Technology Advisory (Belgium)",
+          "authors": [
+            "Liese Blevi",
+            "Julie Robbrecht",
+            "Lucie Delporte"
+          ],
+          "title": "Process mining on the loan application process of a Dutch Financial Institute",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_winner_professional.pdf",
+          "pdf_verified": true,
+          "source": "https://ais.win.tue.nl/bpi/2017/challenge.html",
+          "slug": "professional-blevi-process-mining-on-the-loan-application-proces"
+        },
+        {
+          "category": "Academic",
+          "place": "winner",
+          "team": "Pontificia Universidade (PUC-Rio per author list; page text says 'Pontifícia Universidade')",
+          "authors": [
+            "Ariane Rodrigues",
+            "Cassio Almeida",
+            "Daniel Saraiva",
+            "Felipe Moreira",
+            "Georges Spyrides",
+            "Guilherme Varela",
+            "Gustavo Krieger",
+            "Igor Peres",
+            "Leila Dantas",
+            "Mauricio Lana",
+            "Odair Alves",
+            "Rafael Franca",
+            "Ricardo Neira",
+            "Sonia Gonzalez",
+            "William Fernandes",
+            "Simone Barbosa",
+            "Marcus Poggi",
+            "Helio Lopes"
+          ],
+          "title": "STAIRWAY TO VALUE: Mining the loan application process",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_winner_academic.pdf",
+          "pdf_verified": true,
+          "source": "https://ais.win.tue.nl/bpi/2017/challenge.html",
+          "slug": "academic-rodrigues-stairway-to-value-mining-the-loan-application"
+        }
+      ],
+      "other_reports": [
+        {
+          "authors": "Peyman Badakhshan, Joao C. Maciel, Bastian Wurm [student]",
+          "title": "Process Mining in the Financial Industry: A Case Study",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_15.pdf",
+          "pdf_verified": true,
+          "slug": "badakhshan-process-mining-in-the-financial-industry-a-case-study"
+        },
+        {
+          "authors": "Dongyeon Jeong, Jungeun Lim, Youngmok Bae [student]",
+          "title": "BPIC 2017 - Analysis of Loan Process",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_20.pdf",
+          "pdf_verified": true,
+          "slug": "jeong-bpic-2017-analysis-of-loan-process"
+        },
+        {
+          "authors": "Alfredo Bolt [student]",
+          "title": "Process Variability Analysis over Offers: Variant Detection and Suggestions.",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_22.pdf",
+          "pdf_verified": true,
+          "slug": "student-process-variability-analysis-over-offers-variant-detecti"
+        },
+        {
+          "authors": "Eduardo Varas, Carlos Angel Iglesias [student]",
+          "title": "Process Mining of a Loan Approval Process in a Financial Institution",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_23.pdf",
+          "pdf_verified": true,
+          "slug": "varas-process-mining-of-a-loan-approval-process-in-a-financial-i"
+        },
+        {
+          "authors": "Kyounghoon Park, Heeje Lee, Hyemin Jung [student]",
+          "title": "Analyzing Loan Process with Pocess Mining Techniques",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_24.pdf",
+          "pdf_verified": true,
+          "slug": "park-analyzing-loan-process-with-pocess-mining-techniques"
+        },
+        {
+          "authors": "Mohammadreza Fani Sani, Hadi Hadi Sotudeh [student]",
+          "title": "Business Understanding Using Process Mining",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_25.pdf",
+          "pdf_verified": true,
+          "slug": "sani-business-understanding-using-process-mining"
+        },
+        {
+          "authors": "Chang Hyup Oh, Min Gyu Choi, Mohammad Zahedy [student]",
+          "title": "Seventh International Business Process Intelligence Challenge (BPIC'17)",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_27.pdf",
+          "pdf_verified": true,
+          "slug": "oh-seventh-international-business-process-intelligence-challenge"
+        },
+        {
+          "authors": "Marcella T. Sant'Anna, Jessica A. Leite [student]",
+          "title": "Using Process Mining Techniques to Support Improvement in a Financial Institution Process",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_28.pdf",
+          "pdf_verified": true,
+          "slug": "sant-anna-using-process-mining-techniques-to-support-improvement"
+        },
+        {
+          "authors": "Yoonseon Jeong, Hyeji Jang, Wongil Kim [student]",
+          "title": "Process Mining Applied to the BPI Challenge 2017: Analyze Netherland bank case using Disco and ProM",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_29.pdf",
+          "pdf_verified": true,
+          "slug": "jeong-process-mining-applied-to-the-bpi-challenge-2017-analyze-n"
+        },
+        {
+          "authors": "Minji Kwon, Minchul Lee, Hokyum Kim [student]",
+          "title": "Application of Process Mining in a Consumer Loan Company Process",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_30.pdf",
+          "pdf_verified": true,
+          "slug": "kwon-application-of-process-mining-in-a-consumer-loan-company-pr"
+        },
+        {
+          "authors": "Andres Carvallo et al. [student]",
+          "title": "Applying Process Mining for Loan Approvals in a Banking Institution",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_35.pdf",
+          "pdf_verified": true,
+          "slug": "student-applying-process-mining-for-loan-approvals-in-a-banking"
+        },
+        {
+          "authors": "Diego Espinoza et al. [student]",
+          "title": "Process Mining: Research in Banking Operations",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_36.pdf",
+          "pdf_verified": true,
+          "slug": "student-process-mining-research-in-banking-operations"
+        },
+        {
+          "authors": "Raimundo Carmona et al. [student]",
+          "title": "Analysis of Loan Application Process Using Process Mining",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_38.pdf",
+          "pdf_verified": true,
+          "slug": "student-analysis-of-loan-application-process-using-process-minin"
+        },
+        {
+          "authors": "Frank Berger [professional]",
+          "title": "Mining Event Log Data to Improve a Loan Application Process",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_3.pdf",
+          "pdf_verified": true,
+          "slug": "professional-mining-event-log-data-to-improve-a-loan-application"
+        },
+        {
+          "authors": "Gregor Scheithauer, Roman Henne, Arled Kerciku, Robert Waldenmaier, Ulrich Riedel [professional]",
+          "title": "Suggestions for improving a bank's loan application process based on a process mining analysis",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_19.pdf",
+          "pdf_verified": true,
+          "slug": "scheithauer-suggestions-for-improving-a-bank-s-loan-application"
+        },
+        {
+          "authors": "Chris Day, Stephen Smith [professional]",
+          "title": "Insights into the Consumer Loan Application process of a Dutch bank",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_26.pdf",
+          "pdf_verified": true,
+          "slug": "day-insights-into-the-consumer-loan-application-process-of-a-dut"
+        },
+        {
+          "authors": "Lalit Wangikar, Amit Chandra, Dikshant Yadav, Neel Biswas, Rajat Kumar, Saif Alam [professional]",
+          "title": "Driving Higher Operations Effectiveness in Banking: Process Mining and Data Science",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_33.pdf",
+          "pdf_verified": true,
+          "slug": "wangikar-driving-higher-operations-effectiveness-in-banking-proc"
+        },
+        {
+          "authors": "Ube van der Ham [professional]",
+          "title": "Improving speed and effectiveness of loan processes in a bank",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_39.pdf",
+          "pdf_verified": true,
+          "slug": "professional-improving-speed-and-effectiveness-of-loan-processes"
+        },
+        {
+          "authors": "Dohyeon Ryu, Jitaek Lim, Dawoon Jeong, Minseok Song [academic]",
+          "title": "Analysis of Loan Process Using Various Process Mining Techniques The BPIC 2017",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_31.pdf",
+          "pdf_verified": true,
+          "slug": "ryu-analysis-of-loan-process-using-various-process-mining-techni"
+        },
+        {
+          "authors": "Sharam Dadashnia, Peter Fettke, Philip Hake, Sabine Klein, Johannes Lahann, Peter Loos, Nijat Mehdiyev, Tim Niesen, Jana-Rebecca Rehse, Manuel Zapp [academic]",
+          "title": "Exploring the Potentials of Artificial Intelligence Techniques for Business Process Analysis",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2017/bpi2017_paper_41.pdf",
+          "pdf_verified": true,
+          "slug": "dadashnia-exploring-the-potentials-of-artificial-intelligence-te"
+        }
+      ],
+      "notes": "23 reports total (14 student, 6 professional, 3 academic). Winners page lists no runner-ups. Winner PDFs also listed within category lists. A HSE news item (https://perm.hse.ru/en/news/209818622.html) corroborates the student win (not fetched in detail). 4TU application-log DOI is the old uuid-style DOI; 4TU also has 'BPI Challenge 2017 (OCEL)' 10.4121/6889ca3f-97cf-459a-b630-3b0b0d8664b5.v1 (derived, 2023) and an event graph version."
+    },
+    {
+      "year": 2018,
+      "title": "8th BPI Challenge 2018 (EU direct payments to German farmers)",
+      "domain": "data experts GmbH (Neubrandenburg, Germany); EU Agricultural Guarantee Fund direct payment applications; 2,514,266 events, 43,809 applications, 3 years. Sponsors: Celonis, NWO DeLiBiDa, Minit",
+      "challenge_page": "https://ais.win.tue.nl/bpi/2018/challenge.html",
+      "questions": [
+        "Undesired outcomes: detect cases that lead to a reduction/reclaim (undesired outcome) as early as possible, ideally before a decision is made; may use data from previous years.",
+        "Prediction of penalties (risk assessment): can a better sample of the same size (about 5%) be drawn with better recall in uncovering severe cases?",
+        "Differences between departments: how can the differences be characterized and is there a relation to outcomes?",
+        "Differences across years: how can these differences be characterized as a particular instantiation of concept drift?"
+      ],
+      "datasets": [
+        {
+          "name": "BPI Challenge 2018 (application log)",
+          "doi": "10.4121/uuid:3301445f-95e8-4ff0-98a4-901f1f204972",
+          "landing": "https://data.4tu.nl/datasets/443451fd-d38a-4464-88b4-0fc641552632/1",
+          "files": [
+            {
+              "name": "BPI Challenge 2018.xes.gz",
+              "url": "https://data.4tu.nl/file/443451fd-d38a-4464-88b4-0fc641552632/cd4fd2b8-6c95-47ae-aad9-dc1a085db364",
+              "size_bytes": 158270992
+            },
+            {
+              "name": "DATA.xml",
+              "url": "https://data.4tu.nl/file/443451fd-d38a-4464-88b4-0fc641552632/6b81389c-b26a-4a05-ac4b-67fa4b77ab51",
+              "size_bytes": 7590
+            },
+            {
+              "name": "BPI Challenge 2018.xes.gz",
+              "url": "https://ais.win.tue.nl/bpi/2018/BPI%20Challenge%202018.xes.gz",
+              "size_bytes": null,
+              "skip": true,
+              "skip_reason": "mirror or non-4TU link; mirror"
+            },
+            {
+              "name": "document_logs.zip",
+              "url": "https://www.dropbox.com/s/9awslbvm9uz9mnu/document_logs.zip?dl=0",
+              "size_bytes": null,
+              "skip": true,
+              "skip_reason": "mirror or non-4TU link; third-party host, unverified"
+            }
+          ],
+          "slug": "bpi-challenge-2018-application-log"
+        }
+      ],
+      "winners": [
+        {
+          "category": "Student",
+          "place": "winner",
+          "team": "Honors Academy, Eindhoven University of Technology",
+          "authors": [
+            "Jarno Brils",
+            "Nina van den Elsen",
+            "Jan de Priester",
+            "Tom Slooff"
+          ],
+          "title": "Analysis and Prediction of Undesired Outcomes",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2018/bpi2018_paper_15.pdf",
+          "pdf_verified": true,
+          "source": "https://ais.win.tue.nl/bpi/2018/challenge.html",
+          "slug": "student-brils-analysis-and-prediction-of-undesired-outcomes"
+        },
+        {
+          "category": "Academic",
+          "place": "winner",
+          "team": "University of Antwerp",
+          "authors": [
+            "Stephen Pauwels",
+            "Toon Calders"
+          ],
+          "title": "Detecting and Explaining Drifts in Yearly Grant Applications",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2018/bpi2018_paper_10.pdf",
+          "pdf_verified": true,
+          "source": "https://ais.win.tue.nl/bpi/2018/challenge.html",
+          "slug": "academic-pauwels-detecting-and-explaining-drifts-in-yearly-grant"
+        },
+        {
+          "category": "Professional",
+          "place": "winner",
+          "team": "Cognitio Analytics",
+          "authors": [
+            "Lalit Wangikar",
+            "Sumit Dhuwalia",
+            "Abhilasha Yadav",
+            "Bhavy Dikshit",
+            "Dikshant Yadav"
+          ],
+          "title": "Faster Payments to Farmers: Analysis of the Direct Payments Process of EU's Agricultural Guarantee Fund",
+          "pdf_url": "https://ais.win.tue.nl/bpi/2018/bpi2018_paper_20.pdf",
+          "pdf_verified": true,
+          "source": "https://ais.win.tue.nl/bpi/2018/challenge.html",
+          "slug": "professional-wangikar-faster-payments-to-farmers-analysis-of-the"
+        }
+      ],
+      "other_reports": [],
+      "notes": "Page lists only the three winning reports; no list of other submissions and no runner-ups found. Paper numbers (10,15,20) hint at at least 20 submissions. Page says nine document types but lists eight. 4TU also has 'Event Graph' derived items; no 4TU OCEL for 2018 found. Winner PDFs: HEAD 200 application/pdf."
+    },
+    {
+      "year": 2019,
+      "title": "9th BPI Challenge 2019 (purchase order handling, ICPM 2019 Aachen)",
+      "domain": "Large multinational coatings and paints company (NL); purchase-to-pay for 60 subsidiaries, POs from 2018; 1,595,923 events, 251,734 items, 76,349 documents. Process owner asked compliance questions",
+      "challenge_page": "https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/",
+      "tfpm_page": "https://www.tf-pm.org/competitions-awards/bpi-challenge/2019",
+      "questions": [
+        "Is there a collection of process models which together properly describe the process (at least 4 models for the four item categories; preferably assigned per item based on item properties)?",
+        "What is the throughput of the invoicing process (goods receipt - invoice receipt - payment)? How to match multiple goods receipts/invoices within a line item?",
+        "Which purchase documents stand out; where are deviations from the discovered processes and how severe are they (incl. invoice value deviations)? Which customers/vendors cause much rework because invoices are wrong?"
+      ],
+      "datasets": [
+        {
+          "name": "BPI Challenge 2019",
+          "doi": "10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+          "landing": "https://data.4tu.nl/datasets/35ed7122-966a-484e-a0e1-749b64e3366d/1",
+          "files": [
+            {
+              "name": "BPI_Challenge_2019.xes",
+              "url": "https://data.4tu.nl/file/35ed7122-966a-484e-a0e1-749b64e3366d/864493d1-3a58-47f6-ad6f-27f95f995828",
+              "size_bytes": 728558522
+            }
+          ],
+          "slug": "bpi-challenge-2019"
+        }
+      ],
+      "winners": [
+        {
+          "category": "Student",
+          "place": "winner",
+          "team": "Rhine-Waal University of Applied Sciences (HSRW)",
+          "authors": [
+            "Vincent F. A. Meyer zu Wickern",
+            "Mounisha Juluru",
+            "Anshu Roy",
+            "Viet-Hung Vu",
+            "Thi-Thu-Hang Nguyen"
+          ],
+          "title": "Analysis and prediction of purchasing compliance using process mining",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-4.pdf",
+          "pdf_verified": true,
+          "source": "https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/ ; title confirmed from PDF first page; also https://www.tf-pm.org/competitions-awards/bpi-challenge/2019 and HSRW press https://www.hochschule-rhein-waal.de/en/about-us/press/news/details/studierendenteam-der-hochschule-rhein-waal-gewinnt-business",
+          "slug": "student-wickern-analysis-and-prediction-of-purchasing-compliance"
+        },
+        {
+          "category": "Non-student (overall)",
+          "place": "winner",
+          "team": "Hasso Plattner Institute, University of Potsdam",
+          "authors": [
+            "Kiarash Diba",
+            "Simon Remy",
+            "Luise Pufahl"
+          ],
+          "title": "Compliance and Performance Analysis of Procurement Processes Using Process Mining (tf-pm page titles it 'BPI Challenge 2019: Performance and Compliance Analysis of Procurement Processes Using Process Mining')",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-6.pdf",
+          "pdf_verified": true,
+          "source": "https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/ ; title/authors confirmed from PDF first page. Note tf-pm page swaps the two PDF URLs; ICPM page and PDF contents agree with this mapping",
+          "slug": "non-student-overall-diba-compliance-and-performance-analysis-of"
+        }
+      ],
+      "other_reports": [
+        {
+          "authors": "Lorenzo Botti [non-student]",
+          "title": "Business Process Intelligence Challenge 2019 - a contribute",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-1.pdf",
+          "pdf_verified": true,
+          "slug": "non-student-business-process-intelligence-challenge-2019-a-contr"
+        },
+        {
+          "authors": "Aleksandra Rzad, Joanna Wojnecka, Maciej Rutkowski, Mateusz Gulinski (PwC) [non-student]",
+          "title": "Investigating Purchase-to-Pay process using Process Mining in a multinational corporation",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-2.pdf",
+          "pdf_verified": true,
+          "slug": "rzad-investigating-purchase-to-pay-process-using-process-mining"
+        },
+        {
+          "authors": "C.J. van Dyk, Himalini Aklecha, Tom Kennes, Elham Ramezani (KPMG NL) [non-student]",
+          "title": "Dissecting the Purchase-to-Pay Process: An exercise in Process Mining",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-3.pdf",
+          "pdf_verified": true,
+          "slug": "dyk-dissecting-the-purchase-to-pay-process-an-exercise-in-proces"
+        },
+        {
+          "authors": "Peyman Badakhshan, Sam Gosling, Jerome Geyer-Klingeberg, Janina Nakladal, Johannes Schukat, Jennifer Gsenger (Celonis) [non-student]",
+          "title": "Process Mining in the Coatings and Paints Industry: The Purchase Order Handling Process",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-4.pdf",
+          "pdf_verified": true,
+          "slug": "badakhshan-process-mining-in-the-coatings-and-paints-industry-th"
+        },
+        {
+          "authors": "Urszula Jessen (akquinet cubit) [non-student]",
+          "title": "Procurement data in context: Analysis of the Procurement Process in the area of coatings and paints",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-5.pdf",
+          "pdf_verified": true,
+          "slug": "non-student-procurement-data-in-context-analysis-of-the-procurem"
+        },
+        {
+          "authors": "Oliver Gutermuth, Johannes Lahann, Jana-Rebecca Rehse, Martin Scheid, Steffen Schuhmann, Sebastian Stephan, Peter Fettke (DFKI/IWi) [non-student]",
+          "title": "Efficient and Compliant Purchase Order Handling: A Contribution to BPI Challenge 2019",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-7.pdf",
+          "pdf_verified": true,
+          "slug": "gutermuth-efficient-and-compliant-purchase-order-handling-a-cont"
+        },
+        {
+          "authors": "Adrien Porter, David Masse, Nuss Visatemongkolchai, Jithendra Seneviratne, Tanvee Deokule, Nicholas Hartman (CKM Analytix) [non-student]",
+          "title": "Balancing Efficiency and Risk in Procure to Pay: Safely Realizing Cost Savings Using Process Mining Techniques",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-8.pdf",
+          "pdf_verified": true,
+          "slug": "porter-balancing-efficiency-and-risk-in-procure-to-pay-safely-re"
+        },
+        {
+          "authors": "Albert Kisjes, Jordy Bekker [non-student]",
+          "title": "(title not read)",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-9.pdf",
+          "pdf_verified": true,
+          "slug": "kisjes-title-not-read"
+        },
+        {
+          "authors": "Adriano Augusto, Volodymyr Leno, Daniel Reissner (Univ. Melbourne) [student]",
+          "title": "BPI Challenge 2019 Report: a Purchase-to-Pay Process Analysis",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-1.pdf",
+          "pdf_verified": true,
+          "slug": "augusto-bpi-challenge-2019-report-a-purchase-to-pay-process-anal"
+        },
+        {
+          "authors": "Dominik Huser, Philipp Heisenberger (RWTH Aachen) [student]",
+          "title": "BPI Challenge 2019",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-2.pdf",
+          "pdf_verified": true,
+          "slug": "huser-bpi-challenge-2019"
+        },
+        {
+          "authors": "Jongchan Kim, Jonghyeon Ko, Suhwan Lee (UNIST) [student]",
+          "title": "Business Process Intelligence Challenge 2019: Process discovery and deviation analysis of purchase order handling process",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-3.pdf",
+          "pdf_verified": true,
+          "slug": "kim-business-process-intelligence-challenge-2019-process-discove"
+        },
+        {
+          "authors": "Florian Guschl, Christopher Tzakov, Peter Lingner, Albert Fichtenau, KiraMarie Liebig (Innsbruck) [student]",
+          "title": "Process Mining for optimization of a P2P process of a company in the coatings and paints industry",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-5.pdf",
+          "pdf_verified": true,
+          "slug": "guschl-process-mining-for-optimization-of-a-p2p-process-of-a-com"
+        },
+        {
+          "authors": "Max Adaloudis, Veronika Cucorova, Koen van der Leij, Koen Minartz (TU/e) [student]",
+          "title": "Hierarchical process deviation analysis using evolutionary model discovery",
+          "pdf_url": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-6.pdf",
+          "pdf_verified": true,
+          "slug": "adaloudis-hierarchical-process-deviation-analysis-using-evolutio"
+        }
+      ],
+      "notes": "Prize: 1000 EUR cheque per winning team (ICPM page). No runner-ups named. Reports downloaded and first pages read to confirm title/authors (Submission-9 is a valid PDF but text not extractable). 4TU also has 'BPI Challenge 2019 (OCEL)' 10.4121/46a7e15b-10c7-4ab2-988d-ee67d8ea515a.v1. HTTP urls redirect to https. 4TU DOI 10.4121/uuid:d06aff4b-... is old style."
+    },
+    {
+      "year": 2020,
+      "title": "10th BPI Challenge 2020 (TU/e travel expense reimbursement, ICPM 2020 Padova, online)",
+      "domain": "Eindhoven University of Technology (TU/e) travel permits and expense declarations (2017 pilot two departments, 2018 whole university); 5 logs",
+      "challenge_page": "https://icpmconference.org/2020/bpi-challenge/",
+      "tfpm_page": "https://www.tf-pm.org/competitions-awards/bpi-challenge/2020",
+      "questions": [
+        "What is the throughput of a travel declaration from submission (or closing) to paying?",
+        "Is there a difference in throughput between national and international trips?",
+        "Differences between clusters of declarations (cost centers/departments/projects)?",
+        "Throughput per process step (submission, judgement by responsible roles)?",
+        "Where are the bottlenecks in the process of a travel declaration? of a travel permit?",
+        "How many declarations get rejected in the various steps and how many are never approved?",
+        "Detailed: how many declarations booked on projects; how many corrections; any double payments; declarations without an approved permit (or no permit at all); submitted by traveler vs mandated person; first rejected for being submitted >2 months after trip end (differences between departments); not approved by budget holders within 7 days and rerouted; employees who submitted a request for payment instead of a declaration."
+      ],
+      "datasets": [
+        {
+          "name": "BPI Challenge 2020 (collection of 5 logs)",
+          "doi": "10.4121/uuid:52fb97d4-4588-43c9-9d04-3604d4613b51",
+          "landing": "https://data.4tu.nl/collections/_/5065541/1",
+          "files": [],
+          "note": "Collection links the five article records that follow; files are in those records. ICPM mirror links (.xes_.gz) at icpmconference.org/2020/wp-content/uploads/sites/4/2020/03/<Name>.xes_.gz",
+          "slug": "bpi-challenge-2020-collection-of-5-logs"
+        },
+        {
+          "name": "BPI Challenge 2020: Domestic Declarations",
+          "doi": "10.4121/uuid:3f422315-ed9d-4882-891f-e180b5b4feb5",
+          "landing": "https://data.4tu.nl/datasets/6a0a26d2-82d0-4018-b1cd-89afb0e8627f/1",
+          "files": [
+            {
+              "name": "DomesticDeclarations.xes.gz",
+              "url": "https://data.4tu.nl/file/6a0a26d2-82d0-4018-b1cd-89afb0e8627f/6eeb0328-f991-48c7-95f2-35033504036e",
+              "size_bytes": 933930
+            },
+            {
+              "name": "README.txt",
+              "url": "https://data.4tu.nl/file/6a0a26d2-82d0-4018-b1cd-89afb0e8627f/e3c9b5c4-7c30-4418-bd49-4d0f69f55ae4",
+              "size_bytes": 1616
+            }
+          ],
+          "slug": "bpi-challenge-2020-domestic-declarations"
+        },
+        {
+          "name": "BPI Challenge 2020: International Declarations",
+          "doi": "10.4121/uuid:2bbf8f6a-fc50-48eb-aa9e-c4ea5ef7e8c5",
+          "landing": "https://data.4tu.nl/datasets/91fd1fa8-4df4-4b1a-9a3f-0116c412378f/1",
+          "files": [
+            {
+              "name": "InternationalDeclarations.xes.gz",
+              "url": "https://data.4tu.nl/file/91fd1fa8-4df4-4b1a-9a3f-0116c412378f/d45ee7dc-952c-4885-b950-4579a91ef426",
+              "size_bytes": 1581144
+            },
+            {
+              "name": "README.txt",
+              "url": "https://data.4tu.nl/file/91fd1fa8-4df4-4b1a-9a3f-0116c412378f/32f35ec9-8cd5-4de7-9921-6c2acaf34751",
+              "size_bytes": 1616
+            }
+          ],
+          "slug": "bpi-challenge-2020-international-declarations"
+        },
+        {
+          "name": "BPI Challenge 2020: Prepaid Travel Costs",
+          "doi": "10.4121/uuid:5d2fe5e1-f91f-4a3b-ad9b-9e4126870165",
+          "landing": "https://data.4tu.nl/datasets/fb84cf2d-166f-4de2-87be-62ee317077e5/1",
+          "files": [
+            {
+              "name": "PrepaidTravelCost.xes.gz",
+              "url": "https://data.4tu.nl/file/fb84cf2d-166f-4de2-87be-62ee317077e5/612068f6-14d0-4a82-b118-1b51db52e73a",
+              "size_bytes": 370047
+            },
+            {
+              "name": "README.txt",
+              "url": "https://data.4tu.nl/file/fb84cf2d-166f-4de2-87be-62ee317077e5/aa7a0b97-4509-4419-abc5-c47710331b1f",
+              "size_bytes": 1616
+            }
+          ],
+          "slug": "bpi-challenge-2020-prepaid-travel-costs"
+        },
+        {
+          "name": "BPI Challenge 2020: Request For Payment",
+          "doi": "10.4121/uuid:895b26fb-6f25-46eb-9e48-0dca26fcd030",
+          "landing": "https://data.4tu.nl/datasets/a6f651a7-5ce0-4bc6-8be1-a7747effa1cc/1",
+          "files": [
+            {
+              "name": "RequestForPayment.xes.gz",
+              "url": "https://data.4tu.nl/file/a6f651a7-5ce0-4bc6-8be1-a7747effa1cc/7b1f2e56-e4a8-43ee-9a09-6e64f45a1a98",
+              "size_bytes": 696896
+            },
+            {
+              "name": "README.txt",
+              "url": "https://data.4tu.nl/file/a6f651a7-5ce0-4bc6-8be1-a7747effa1cc/46e8be01-a707-477e-bf73-7dc18cdd67f5",
+              "size_bytes": 1616
+            }
+          ],
+          "slug": "bpi-challenge-2020-request-for-payment"
+        },
+        {
+          "name": "BPI Challenge 2020: Travel Permit Data",
+          "doi": "10.4121/uuid:ea03d361-a7cd-4f5e-83d8-5fbdf0362550",
+          "landing": "https://data.4tu.nl/datasets/db35afac-2133-40f3-a565-2dc77a9329a3/1",
+          "files": [
+            {
+              "name": "PermitLog.xes.gz",
+              "url": "https://data.4tu.nl/file/db35afac-2133-40f3-a565-2dc77a9329a3/12b48cc1-18a8-4089-ae01-7078fc5e8f90",
+              "size_bytes": 1938192
+            },
+            {
+              "name": "README.txt",
+              "url": "https://data.4tu.nl/file/db35afac-2133-40f3-a565-2dc77a9329a3/a4c83555-5cc3-4ec0-baa0-ba8b3a4dc221",
+              "size_bytes": 1616
+            }
+          ],
+          "slug": "bpi-challenge-2020-travel-permit-data"
+        }
+      ],
+      "description_pdfs": [
+        {
+          "name": "Explanation-TRX-records-EN.pdf (attribute explanation)",
+          "url": "http://icpmconference.org/2020/wp-content/uploads/sites/4/2020/05/Explanation-TRX-records-EN.pdf",
+          "verified": true
+        }
+      ],
+      "winners": [
+        {
+          "category": "BPI Challenge Award (non-student)",
+          "place": "winner",
+          "team": "Hasso Plattner Institute / Univ. Potsdam et al. (affiliation not stated on source; Pufahl and Weber are known authors)",
+          "authors": [
+            "Richard Hobeck",
+            "Luise Pufahl",
+            "Paul Binetruy",
+            "Wepan Chada",
+            "Mykola Digtiar",
+            "Kim Julian Gulle",
+            "Marta Slarzynska",
+            "Fabian Stiehle",
+            "Ingo Weber"
+          ],
+          "title": "Performance, Variant, and Conformance Analysis of an Academic Travel Reimbursement Process",
+          "pdf_url": null,
+          "pdf_verified": false,
+          "source": "https://icpmconference.org/2020/awards/ (also https://icpmconference.org/2020/?p=7233)",
+          "slug": "bpi-challenge-award-non-student-hobeck-performance-variant-and-c"
+        },
+        {
+          "category": "BPI Student Challenge Award",
+          "place": "winner",
+          "team": "(affiliation not stated)",
+          "authors": [
+            "Stijn Kas",
+            "Ruben Post",
+            "Sebastiaan Wiewel"
+          ],
+          "title": "Automated Machine Learning in a Process Mining Context",
+          "pdf_url": null,
+          "pdf_verified": false,
+          "source": "https://icpmconference.org/2020/awards/ (also https://icpmconference.org/2020/?p=7233)",
+          "slug": "bpi-student-challenge-award-kas-automated-machine-learning-in-a"
+        }
+      ],
+      "other_reports": [
+        {
+          "authors": "Sabine Klein, Johannes Lahann, Lea Mayer, Dominic Alexander Neu, Peter Pfeiffer, Adrian Rebmann, Martin Scheid, Brian Willems, Peter Fettke (DFKI/Saarland)",
+          "title": "Business Process Intelligence Challenge 2020: Analysis and evaluation of a travel process (title from search result, not verified against the paper)",
+          "pdf_url": "https://www.dfki.de/fileadmin/user_upload/import/11192_ICPM_2020_paper_99.pdf",
+          "pdf_verified": false,
+          "note": "URL returns HTML not PDF; metadata record at https://doi.org/10.22028/D291-34120 (Saarland)",
+          "slug": "klein-business-process-intelligence-challenge-2020-analysis-and"
+        }
+      ],
+      "notes": "No public listing of submitted reports found on the ICPM 2020 BPIC page (it lists none). Winner PDFs not found. Earlier search snippet had the award roles swapped; the awards page itself (fetched) gives BPI Challenge Award = Hobeck et al., BPI Student Challenge Award = Kas et al. Gert Janssenswillen et al. 'Best Academic Demo Tool Award' is unrelated to the BPIC. 4TU article for 'Request For Payment' also listed under old numeric id 12706886 etc. Challenge page headers inconsistent on dates (4-9 or 5-9 Oct 2020)."
+    }
+  ],
+  "generated": "2026-12-09",
+  "link_verification_note": "win.tue.nl/bpi no longer serves files (HTTP 500/404); Wayback raw (id_) copies verified by range GET content-type. ceur-ws.org links verified live with HEAD. 4TU download_urls come straight from the 4TU API but were not fetched.",
+  "post_2020": {
+    "found_any": false,
+    "summary": "No BPI Challenge found for 2021-2025. ICPM 2021 awards-and-contests category lists only Process Discovery Contest and PhD dissertation award; ICPM 2022-2025 sites expose only a Process Discovery Contest link and no /bpi-challenge/ page (404). tf-pm.org BPI Challenge page lists latest edition 2020. ICPM 2027 workshops page (https://icpmconference.org/2027/workshops/) states 'we will have the BPI challenge return by using a real-life object-centric dataset' - implying a gap, return planned for 2027. 2026 not independently confirmed (icpmconference.org/2026/bpi-challenge/ redirected to the 2019 page - a catch-all redirect, not evidence of a 2026 challenge). Caveat: absence evidence only; Wayback not checked.",
+    "sources": [
+      "https://icpmconference.org/2021/category/awards-and-contests/",
+      "https://icpmconference.org/2027/workshops/",
+      "https://www.tf-pm.org/competitions-awards/bpi-challenge"
+    ]
+  },
+  "api_notes": "data.4tu.nl/v2/articles?search_for= GET returns [] ; POST /v2/articles/search with {search_for,page_size} works but is flaky. Old uuid DOIs resolve via doi.org to numeric ids (data.4tu.nl/articles/_/<id>/1); API https://data.4tu.nl/v2/articles/<numeric id or uuid> works and https://data.4tu.nl/v2/collections/<numeric id>/articles lists collection members. Challenge pages moved from www.win.tue.nl/bpi to ais.win.tue.nl/bpi (301)."
+}
