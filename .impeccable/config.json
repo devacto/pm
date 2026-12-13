@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-13T10:31:13.962Z",
+        "reason": "project house type, pinned in .claude/skills/pm-paper/SKILL.md (Type row) and required by CLAUDE.md for reports and pages; not confirmed by the user in this session"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-13T10:31:13.975Z",
+        "reason": "project house type, pinned in .claude/skills/pm-paper/SKILL.md (Type row) and required by CLAUDE.md for reports and pages; not confirmed by the user in this session"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-13T10:31:13.988Z",
+        "reason": "project house type, pinned in .claude/skills/pm-paper/SKILL.md (Type row) and required by CLAUDE.md for reports and pages; not confirmed by the user in this session"
+      }
+    ]
+  }
+}

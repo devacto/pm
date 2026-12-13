@@ -18,3 +18,5 @@ command-centre/.env.deploy
 command-centre/app/node_modules/
 
 command-centre/.team.lock/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
