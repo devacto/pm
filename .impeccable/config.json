@@ -1,7 +1,9 @@
 {
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "command-centre/archive/**"
+    ],
     "ignoreValues": [
       {
         "rule": "overused-font",
