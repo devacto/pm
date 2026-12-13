@@ -18,6 +18,7 @@ We practise on past BPI Challenges and benchmark against the reports that won.
 | `benchmarks/reports/bpic<year>/{winner,other}/` | Benchmark report PDFs (git-ignored). `MANIFEST.json` is committed |
 | `src/pm/` | Python package: `fetch.py` (`uv run pm-fetch`), `profile.py` (`uv run pm-profile`) |
 | `scripts/` | Catalog build and render helpers (stdlib only) |
+| `command-centre/` | Private team website: research per challenge (`content/`, git-ignored), page builder, Google sign-in Lambda, AWS template. See its README |
 | `docs/style/` | Full writing and diagram style analyses |
 | `.claude/skills/` | `pm-paper` (report and deck voice), `pm-diagrams` (process-mining figures), `diagram-design` (vendored, MIT) |
 
@@ -28,4 +29,5 @@ We practise on past BPI Challenges and benchmark against the reports that won.
 - Reports and decks follow the `pm-paper` skill. Diagrams follow `pm-diagrams`. Every web page and HTML report is built with the `impeccable` skill.
 - Benchmark every analysis against the winning reports for that year: which business questions they answered, with what evidence, and how we compare.
 - Known data quirks: BPIC 2019 has timestamps back to 1948, so filter to the PO period. The BPIC 2016 clickstream CSVs are zipped (~1.1 GB each unzipped). BPIC 2018 per-document logs exist only on an unverified Dropbox link, so they are skipped.
+- The repo is public and the command centre is private: research files, saved pages, team emails and secrets never go in git.
 - Learnings from past problems live in `docs/solutions/` (written by ce-compound). Read the relevant one before touching data acquisition, log conversion or the style system.

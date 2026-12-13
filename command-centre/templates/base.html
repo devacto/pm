@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% block title %}pm command centre{% endblock %}</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/site.css?v={{ asset_version }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+{% block header %}
+<header class="top">
+  <a class="mark" href="/"{% if current is none %} aria-current="page"{% endif %}>pm command centre</a>
+  <nav class="years" aria-label="Challenges by year">
+    {% for year in nav_years %}
+    <a href="/bpic/{{ year }}/"{% if current == year %} aria-current="page"{% endif %}>{{ year }}</a>
+    {% endfor %}
+  </nav>
+  <div class="util">
+    <a href="/data/"{% if current == 'data' %} aria-current="page"{% endif %}>Data</a>
+    <span class="who" title="Signed in">__USER_EMAIL__</span>
+    <form method="post" action="/auth/logout"><button type="submit" class="quiet">Sign out</button></form>
+  </div>
+</header>
+{% endblock %}
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+{% block footer %}
+<footer class="foot">
+  <p>Built {{ built }} from <code>catalog/bpic.json</code> and the team's research files. Private to the team.</p>
+</footer>
+{% endblock %}
+</body>
+</html>

@@ -60,24 +60,35 @@
      }
     }
    ],
-   "winners": [],
-   "other_reports": [
+   "winners": [
     {
+     "category": "Researchers and professionals",
+     "place": "winner",
+     "team": "Meijer & Van der Ham Management Consultants, Netherlands",
+     "authors": "Ube van der Ham",
+     "title": "Marking up the right tree: understanding the customer process at UWV",
+     "pdf_url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_4.pdf",
+     "pdf_verified": true,
+     "source": "https://web.archive.org/web/20190723111103/https://www.win.tue.nl/ieeetfpm/doku.php?id=news:2016_09_30_bpic (names both winners, no categories; category inferred from https://web.tecnico.ulisboa.pt/diogo.ferreira/papers/lopes19survey.pdf). See command-centre/content/bpic2016.json",
+     "slug": "ham-marking-up-the-right-tree-understanding-the-customer-process"
+    },
+    {
+     "category": "Student",
+     "place": "winner",
+     "team": "IWi at DFKI, Saarbrücken, Germany; Memorial University of Newfoundland, Canada",
      "authors": "Sharam Dadashnia, Tim Niesen, Philip Hake, Peter Fettke, Nijat Mehdiyev, Joerg Evermann",
      "title": "Identification of Distinct Usage Patterns and Prediction of Customer Behavior",
      "pdf_url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_1.pdf",
-     "pdf_verified": true
-    },
+     "pdf_verified": true,
+     "source": "https://web.archive.org/web/20190723111103/https://www.win.tue.nl/ieeetfpm/doku.php?id=news:2016_09_30_bpic (names both winners, no categories; category from https://web.tecnico.ulisboa.pt/diogo.ferreira/papers/lopes19survey.pdf). See command-centre/content/bpic2016.json",
+     "slug": "dadashnia-identification-of-distinct-usage-patterns-and-predicti"
+    }
+   ],
+   "other_reports": [
     {
      "authors": "Amin Jalali",
      "title": "Exploring different aspects of users behaviours in the Dutch autonomous administrative authority through process cubes",
      "pdf_url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_3.pdf",
-     "pdf_verified": true
-    },
-    {
-     "authors": "Ube van der Ham",
-     "title": "Marking up the right tree: understanding the customer process at UWV",
-     "pdf_url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_4.pdf",
      "pdf_verified": true
     },
     {
@@ -93,7 +104,7 @@
      "pdf_verified": true
     }
    ],
-   "notes": "WINNERS NOT FOUND. Challenge page (current) and workshop page only say winners announced at BPI 2016 workshop, Rio de Janeiro, 19 Sep 2016; schedule shows 'Presentation by Winner 1' and 'Winner 2' (so probably two winners) but names no one. Minit sponsored the flight for the winner. Paper numbers 2 and 6 are missing from the listing. PDF links verified by HEAD (200, application/pdf) - note same files also at www.win.tue.nl (301 to ais.win.tue.nl). Do NOT infer a winner from the report list. Possible follow-up: Springer LNBIP BPI 2016 workshop preface, Wayback copy of the 2016 challenge page around Sept 2016, Fluxicon blog."
+   "notes": "Two winners, named in the IEEE Task Force press release of 30 September 2016, which gives no categories. Dadashnia et al. as student winners comes from a 2019 survey; 'researchers and professionals' for Van der Ham is inferred from it. Corrected from command-centre/content/bpic2016.json. GRADIENT ECM (Minit) sponsored travel for both winners. Paper numbers 2 and 6 are missing from the listing. PDF links verified by HEAD (200, application/pdf) - note same files also at www.win.tue.nl (301 to ais.win.tue.nl)."
   },
   {
    "year": 2017,
@@ -683,7 +694,7 @@
     {
      "category": "BPI Challenge Award (non-student)",
      "place": "winner",
-     "team": "Hasso Plattner Institute / Univ. Potsdam et al. (affiliation not stated on source; Pufahl and Weber are known authors)",
+     "team": "Technische Universität Berlin, Germany (research staff and students)",
      "authors": [
       "Richard Hobeck",
       "Luise Pufahl",
@@ -696,23 +707,25 @@
       "Ingo Weber"
      ],
      "title": "Performance, Variant, and Conformance Analysis of an Academic Travel Reimbursement Process",
-     "pdf_url": null,
-     "pdf_verified": false,
-     "source": "https://icpmconference.org/2020/awards/ (also https://icpmconference.org/2020/?p=7233)"
+     "pdf_url": "https://icpmconference.org/2020/wp-content/uploads/sites/4/2020/10/ICPM_2020_paper_148.pdf",
+     "pdf_verified": true,
+     "source": "https://icpmconference.org/2020/awards/ (also https://icpmconference.org/2020/?p=7233); affiliation from the report's first page (command-centre/content/bpic2020.json)",
+     "slug": "hobeck-performance-variant-conformance"
     },
     {
      "category": "BPI Student Challenge Award",
      "place": "winner",
-     "team": "(affiliation not stated)",
+     "team": "Faculty of Science, Utrecht University, Netherlands",
      "authors": [
       "Stijn Kas",
       "Ruben Post",
       "Sebastiaan Wiewel"
      ],
      "title": "Automated Machine Learning in a Process Mining Context",
-     "pdf_url": null,
-     "pdf_verified": false,
-     "source": "https://icpmconference.org/2020/awards/ (also https://icpmconference.org/2020/?p=7233)"
+     "pdf_url": "https://icpmconference.org/2020/wp-content/uploads/sites/4/2020/10/ICPM_2020_paper_44.pdf",
+     "pdf_verified": true,
+     "source": "https://icpmconference.org/2020/awards/ (also https://icpmconference.org/2020/?p=7233); affiliation from the report's first page (command-centre/content/bpic2020.json)",
+     "slug": "kas-automl-process-mining"
     }
    ],
    "other_reports": [
@@ -724,7 +737,7 @@
      "note": "URL returns HTML not PDF; metadata record at https://doi.org/10.22028/D291-34120 (Saarland)"
     }
    ],
-   "notes": "No public listing of submitted reports found on the ICPM 2020 BPIC page (it lists none). Winner PDFs not found. Earlier search snippet had the award roles swapped; the awards page itself (fetched) gives BPI Challenge Award = Hobeck et al., BPI Student Challenge Award = Kas et al. Gert Janssenswillen et al. 'Best Academic Demo Tool Award' is unrelated to the BPIC. 4TU article for 'Request For Payment' also listed under old numeric id 12706886 etc. Challenge page headers inconsistent on dates (4-9 or 5-9 Oct 2020)."
+   "notes": "The ICPM 2020 BPIC page lists no reports, but the report PDFs are posted on the conference site, winners included (corrected from command-centre/content/bpic2020.json). Earlier search snippet had the award roles swapped; the awards page itself (fetched) gives BPI Challenge Award = Hobeck et al., BPI Student Challenge Award = Kas et al. Gert Janssenswillen et al. 'Best Academic Demo Tool Award' is unrelated to the BPIC. 4TU article for 'Request For Payment' also listed under old numeric id 12706886 etc. Challenge page headers inconsistent on dates (4-9 or 5-9 Oct 2020)."
   }
  ],
  "post_2020": {

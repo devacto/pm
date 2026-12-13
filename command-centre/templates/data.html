@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Data · pm command centre{% endblock %}
+{% block body_class %}data{% endblock %}
+{% block main %}
+<header class="lead">
+  <p class="crumb"><a href="/">All challenges</a></p>
+  <h1>Data we hold</h1>
+  <p class="lede">{{ totals.data_size }} of event logs across ten challenges, kept in the team's own bucket. Each log is there as published by 4TU and, where we converted it, as Parquet with pm4py column names.</p>
+</header>
+
+<div class="wide">
+{% for y in years %}
+{% if y.datasets %}
+<section class="yeardata" id="y{{ y.year }}">
+  <h2><a href="/bpic/{{ y.year }}/">{{ y.year }}</a> <span>{{ y.process }}</span></h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Dataset</th><th>File</th><th>Kind</th><th>sha256</th><th class="num">Download</th></tr></thead>
+    <tbody>
+    {% for d in y.datasets %}
+    {% for f in d.files %}
+    <tr>
+      {% if loop.first %}<th scope="rowgroup" rowspan="{{ d.files | length }}" class="ds">{{ d.name }}{% if d.doi %}<br><a class="fine" href="https://doi.org/{{ d.doi }}" rel="noreferrer noopener">{{ d.doi }}</a>{% endif %}</th>{% endif %}
+      <td class="file">{{ f.name }}</td>
+      <td>{{ f.kind }}</td>
+      <td class="hash" title="{{ f.sha256 }}">{{ f.sha256[:12] }}…</td>
+      <td class="num"><a class="btn" href="/dl/{{ f.key | urlencode }}" aria-label="Download {{ f.name }}">{{ icon('down') }}{{ f.size }}</a></td>
+    </tr>
+    {% endfor %}
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+
+<section class="howto">
+  <h2>Working from the command line</h2>
+  <p>With team AWS credentials, one command copies a whole year. Load logs from the Parquet files, not from XES.</p>
+  <pre><code>aws s3 sync s3://$PM_BUCKET/data/interim/bpic2017 data/interim/bpic2017</code></pre>
+</section>
+</div>
+{% endblock %}

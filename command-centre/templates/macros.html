@@ -1,0 +1,21 @@
+{% macro basis(kind) -%}
+<span class="basis basis-{{ kind }}">{{ basis_label.get(kind, kind) }}</span>
+{%- endmacro %}
+
+{% macro source(value) -%}
+{% if value is url %}<a class="src" href="{{ value }}" rel="noreferrer noopener">{{ value | replace('https://', '') | replace('http://', '') | truncate(58, true, '…') }}</a>{% elif value %}<span class="src">{{ value }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro icon(name) -%}
+{% if name == 'open' %}<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h6l3 3v8h-9z"/><path d="M9.5 2.5v3h3"/></svg>
+{% elif name == 'down' %}<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8"/><path d="M4.5 7.5 8 11l3.5-3.5"/><path d="M3 13.5h10"/></svg>
+{% elif name == 'go' %}<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/><path d="M9 4l4 4-4 4"/></svg>
+{% endif %}
+{%- endmacro %}
+
+{% macro file_actions(f) -%}
+<span class="actions">
+  {% if f.pdf %}<a class="btn" href="/dl/{{ f.key | urlencode }}?view=1">{{ icon('open') }}Open</a>{% endif %}
+  <a class="btn" href="/dl/{{ f.key | urlencode }}" aria-label="Download {{ f.name }}">{{ icon('down') }}{{ f.size }}</a>
+</span>
+{%- endmacro %}

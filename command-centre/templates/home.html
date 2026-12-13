@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "macros.html" import basis, icon %}
+{% block title %}pm command centre{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block main %}
+<section class="lead">
+  <h1>What ten BPI Challenges asked, and why each winner won</h1>
+  <p class="lede">Every challenge from 2011 to 2020: the process owner's questions, the winning answer, the jury's reasons where they were published, and our own copy of the data and reports.</p>
+</section>
+
+<section class="brief" aria-label="Summary">
+  <div class="wins">
+    <h2>What wins</h2>
+    {% if overview.patterns is defined and overview.patterns %}
+    <p class="note">{{ basis('our-reading') }} {{ overview.basis_note }}</p>
+    {% set first = overview.patterns[0] %}
+    <div class="first">
+      <h3>{{ first.claim }}</h3>
+      <p>{{ first.evidence }}</p>
+      {% if first.years %}<p class="seen">Seen in {% for yr in first.years %}<a href="/bpic/{{ yr }}/">{{ yr }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    </div>
+    {% if overview.pitch_rules is defined and overview.pitch_rules %}
+    <h3 class="rulesh">Carry into the pitch</h3>
+    <ul class="tight">
+      {% for r in overview.pitch_rules %}<li>{{ r }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% else %}
+    <p class="note">The cross-year reading is written once all ten years are researched.</p>
+    {% endif %}
+  </div>
+  <aside class="targets" aria-labelledby="targets-h">
+    <h2 id="targets-h">What we are preparing for</h2>
+    <dl>
+      <div>
+        <dt>ICPM 2027 Hackathon</dt>
+        <dd>Remote sprint on an industry partner's event data, <time datetime="2027-01-01">1</time>–<time datetime="2027-01-31">31 Jan 2027</time>. Final pitches at Industry Day in Rende, <time datetime="2027-02-11">Thu 11 Feb 2027</time>. In 2025 the deliverable was a PDF deck of at most 10 slides and a 3–5 minute pitch.</dd>
+      </div>
+      <div>
+        <dt>BPI Challenge 2027</dt>
+        <dd>The 11th edition, on an object-centric log of GitHub activity. The top three teams present at the BPI workshop on <time datetime="2027-02-08">8 Feb 2027</time>. No data or deadline had been published when this page was built.</dd>
+      </div>
+    </dl>
+    <p class="holdings"><a href="/data/">{{ totals.files }} files, {{ totals.size }}</a> held in our own bucket: {{ totals.data_size }} of event logs and {{ totals.reports }} reports.</p>
+  </aside>
+</section>
+
+{% if overview.patterns is defined and overview.patterns | length > 1 %}
+<section class="more-wins" aria-label="More of what wins">
+  <ol class="patterns">
+    {% for p in overview.patterns[1:] %}
+    <li>
+      <h3>{{ p.claim }}</h3>
+      <p>{{ p.evidence }}</p>
+      {% if p.years %}<p class="seen">Seen in {% for yr in p.years %}<a href="/bpic/{{ yr }}/">{{ yr }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% if overview.around is defined and overview.around %}
+  <h3 class="aroundh">Around the results</h3>
+  <ul class="tight around">
+    {% for a in overview.around %}<li>{{ a }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="ledger" aria-labelledby="ledger-h">
+  <h2 id="ledger-h">The ten challenges</h2>
+  <ol class="rows" reversed>
+    {% for y in years %}
+    <li class="row">
+      <a class="yr" href="/bpic/{{ y.year }}/" aria-label="{{ y.name }}">{{ y.year }}</a>
+      <div class="ask">
+        <h3><a href="/bpic/{{ y.year }}/">{{ y.process }}</a></h3>
+        <p class="owner">{{ y.data_owner }}{% if y.challenge.questions %} · {{ y.challenge.questions | length }} question{{ 's' if y.challenge.questions | length != 1 }}{% endif %}</p>
+        {% if y.headline %}<p>{{ y.headline }}</p>{% endif %}
+      </div>
+      <div class="won">
+        {% if y.top_winners %}
+        <p class="by">
+          {% for w in y.top_winners %}<span><b>{{ w.short }}</b>{% if y.top_winners | length > 1 %} <i>{{ w.short_category }}</i>{% endif %}</span>{% endfor %}
+        </p>
+        {% elif y.has_content %}
+        <p class="by"><b>No winner on record</b></p>
+        {% endif %}
+        {% if y.why_won_headline %}<p>{{ y.why_won_headline }}</p>{% endif %}
+        {% if y.why_won_basis and y.top_winners %}<p>{{ basis(y.why_won_basis) }}</p>{% endif %}
+      </div>
+      <a class="more" href="/bpic/{{ y.year }}/" tabindex="-1" aria-hidden="true">{{ icon('go') }}</a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

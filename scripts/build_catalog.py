@@ -57,6 +57,7 @@ def normalise_year(y):
             slug = base
             while slug in seen:
                 slug = f"{base}-{i}"
+            slug = r.get("slug") or slug  # a source may pin the file name already on disk
             seen.add(slug)
             r["slug"] = slug
     return y

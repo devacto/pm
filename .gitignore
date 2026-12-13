@@ -7,3 +7,14 @@ data/raw/
 data/interim/
 benchmarks/reports/**/*.pdf
 drafts/
+# Command centre: private content and build output stay out of this public repo
+command-centre/content/bpic*.json
+command-centre/content/overview.json
+command-centre/archive/
+command-centre/dist/
+command-centre/build/
+command-centre/inventory.json
+command-centre/.env.deploy
+command-centre/app/node_modules/
+
+command-centre/.team.lock/

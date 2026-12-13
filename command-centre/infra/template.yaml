@@ -1,0 +1,159 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  pm command centre. One private S3 bucket for data, reports and page snapshots, and one Lambda
+  behind a Function URL that serves the site after a Google sign-in. Secrets and the team list
+  live in SSM Parameter Store under SettingsPrefix and are not part of this template.
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: Globally unique name for the private bucket.
+    AllowedPattern: "^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$"
+  SettingsPrefix:
+    Type: String
+    Default: /pm-command-centre
+    Description: SSM Parameter Store path that holds allowed_emails, google_client_id, google_client_secret and session_key.
+    AllowedPattern: "^/[A-Za-z0-9_./-]+$"
+  PublicBaseUrl:
+    Type: String
+    Default: https://placeholder.invalid
+    Description: The https origin people use to reach the site. deploy.sh sets it to the Function URL after the first deploy.
+    AllowedPattern: "^https://[a-z0-9.-]+$"
+
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Ref BucketName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: drop-old-versions
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
+
+  BucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Bucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: HttpsOnly
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt Bucket.Arn
+              - !Sub "${Bucket.Arn}/*"
+            Condition:
+              Bool:
+                "aws:SecureTransport": "false"
+
+  SiteRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+      Policies:
+        - PolicyName: site
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              # The site only ever reads the files it offers for download. The content/ backup is not readable.
+              - Sid: ReadDownloads
+                Effect: Allow
+                Action: s3:GetObject
+                Resource:
+                  - !Sub "${Bucket.Arn}/data/*"
+                  - !Sub "${Bucket.Arn}/reports/*"
+                  - !Sub "${Bucket.Arn}/archive/*"
+              - Sid: ReadSettings
+                Effect: Allow
+                Action: ssm:GetParameters
+                Resource: !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SettingsPrefix}/*"
+
+  SiteFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-site"
+      Description: pm command centre website
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: index.handler
+      MemorySize: 512
+      Timeout: 15
+      Role: !GetAtt SiteRole.Arn
+      Environment:
+        Variables:
+          BUCKET: !Ref Bucket
+          SETTINGS_PREFIX: !Ref SettingsPrefix
+          PUBLIC_BASE_URL: !Ref PublicBaseUrl
+      Code:
+        # Placeholder. deploy.sh uploads the real bundle with `aws lambda update-function-code`.
+        ZipFile: |
+          exports.handler = async () => ({ statusCode: 503, body: "Not deployed yet." });
+
+  SiteLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-site"
+      RetentionInDays: 30
+
+  SiteUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt SiteFunction.Arn
+      AuthType: NONE
+      InvokeMode: BUFFERED
+
+  # A public Function URL needs both statements (AWS rule since October 2025). The second one only
+  # applies to calls that arrive through the URL, so the function cannot be invoked directly.
+  UrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref SiteFunction
+      Action: lambda:InvokeFunctionUrl
+      Principal: "*"
+      FunctionUrlAuthType: NONE
+  UrlInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref SiteFunction
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  SiteUrl:
+    Description: Address of the site.
+    Value: !GetAtt SiteUrl.FunctionUrl
+  BucketName:
+    Value: !Ref Bucket
+  FunctionName:
+    Value: !Ref SiteFunction

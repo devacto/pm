@@ -215,11 +215,11 @@
     "year": 2014
   },
   {
-    "url": "https://web.archive.org/web/20220121111722id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_15.pdf",
+    "url": "https://web.archive.org/web/20181103033648id_/http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_15.pdf",
     "path": "benchmarks/reports/bpic2014/other/hong-linking-and-analyzing-rabobank-group-ict-s-itil-subprocesse.pdf",
     "status": "downloaded",
-    "size_bytes": 1048576,
-    "sha256": "7cbb0968ce39ea8659ad4f35294dc0b6ebf3cc00ec7ce8b9c14dcf233a565e6e",
+    "size_bytes": 1692843,
+    "sha256": "b421783f950f37ac38736c7950443d23aa512efffe8f2954cc90abec8a5a65fd",
     "year": 2014
   },
   {
@@ -351,22 +351,6 @@
     "year": 2016
   },
   {
-    "url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_1.pdf",
-    "path": "benchmarks/reports/bpic2016/other/dadashnia-identification-of-distinct-usage-patterns-and-predicti.pdf",
-    "status": "cached",
-    "size_bytes": 1391142,
-    "sha256": "6954eadd8b0a2992454e31e3f0d7c19002beffc1683e375314e02c5406f5270c",
-    "year": 2016
-  },
-  {
-    "url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_4.pdf",
-    "path": "benchmarks/reports/bpic2016/other/ham-marking-up-the-right-tree-understanding-the-customer-process.pdf",
-    "status": "cached",
-    "size_bytes": 1509482,
-    "sha256": "704b9ff92f3f582fe36cfc27ad92fd09e32daaef0f4bec3adc02d82ffbdfb38d",
-    "year": 2016
-  },
-  {
     "url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_3.pdf",
     "path": "benchmarks/reports/bpic2016/other/jalali-exploring-different-aspects-of-users-behaviours-in-the-du.pdf",
     "status": "cached",
@@ -380,6 +364,22 @@
     "status": "cached",
     "size_bytes": 2103443,
     "sha256": "462d3e8c7ceb40d43bea9f09b664ddfc500dbfcc23f31e3d95a4a2d67c1c54c4",
+    "year": 2016
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_1.pdf",
+    "path": "benchmarks/reports/bpic2016/winner/dadashnia-identification-of-distinct-usage-patterns-and-predicti.pdf",
+    "status": "cached",
+    "size_bytes": 1391142,
+    "sha256": "6954eadd8b0a2992454e31e3f0d7c19002beffc1683e375314e02c5406f5270c",
+    "year": 2016
+  },
+  {
+    "url": "https://ais.win.tue.nl/bpi/2016/bpic2016_paper_4.pdf",
+    "path": "benchmarks/reports/bpic2016/winner/ham-marking-up-the-right-tree-understanding-the-customer-process.pdf",
+    "status": "cached",
+    "size_bytes": 1509482,
+    "sha256": "704b9ff92f3f582fe36cfc27ad92fd09e32daaef0f4bec3adc02d82ffbdfb38d",
     "year": 2016
   },
   {
@@ -715,6 +715,22 @@
     "path": "benchmarks/reports/bpic2020/other/klein-business-process-intelligence-challenge-2020-analysis-and.pdf",
     "status": "error",
     "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.dfki.de/fileadmin/user_upload/import/11192_ICPM_2020_paper_99.pdf",
+    "year": 2020
+  },
+  {
+    "url": "https://icpmconference.org/2020/wp-content/uploads/sites/4/2020/10/ICPM_2020_paper_148.pdf",
+    "path": "benchmarks/reports/bpic2020/winner/hobeck-performance-variant-conformance.pdf",
+    "status": "downloaded",
+    "size_bytes": 1854664,
+    "sha256": "62ac0f46717680cf63b351f76c62e47827dc97444031a64e64eec7dca49bd68b",
+    "year": 2020
+  },
+  {
+    "url": "https://icpmconference.org/2020/wp-content/uploads/sites/4/2020/10/ICPM_2020_paper_44.pdf",
+    "path": "benchmarks/reports/bpic2020/winner/kas-automl-process-mining.pdf",
+    "status": "downloaded",
+    "size_bytes": 3393153,
+    "sha256": "73e6294a3aa701d0e1d49ba3195a84b49c1c492fc634a09fce2361bee6492f3c",
     "year": 2020
   }
 ]

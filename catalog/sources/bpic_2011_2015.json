@@ -141,6 +141,19 @@
      "pdf_url": "https://web.archive.org/web/20221006201829id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:bautista.pdf",
      "pdf_verified": true,
      "source": "https://web.archive.org/web/20220811062842/https://www.win.tue.nl/bpi/doku.php?id=2012:challenge (\"The winner of this year's challenge is ... CKM Advisors\"), with jury quote"
+    },
+    {
+     "category": "single (two report categories, one winner announced)",
+     "place": "runner-up (named only in the Fluxicon recap)",
+     "team": "Eindhoven University of Technology",
+     "authors": [
+      "R.P. Jagadeesh Chandra Bose",
+      "W.M.P. van der Aalst"
+     ],
+     "title": "Process Mining Applied to the BPI Challenge 2012: Divide and Conquer While Discerning Resources",
+     "pdf_url": "https://web.archive.org/web/20221006191610id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:bose.pdf",
+     "pdf_verified": true,
+     "source": "https://fluxicon.com/blog/2012/10/recap-process-mining-at-bpm-2012/ (not on the challenge page; added from command-centre/content/bpic2012.json)"
     }
    ],
    "other_reports": [
@@ -185,7 +198,7 @@
      "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2012:verbeek.pdf"
     }
    ],
-   "notes": "Six submissions, listed alphabetically; only a winner was named. Sponsors Perceptive Software and Fluxicon. Titles of Adriansyah/Buijs, Molka et al., Verbeek could not be extracted (partial PDF download); known from memory but unverified: Adriansyah & Buijs \"Mining Process Performance from Event Logs: The BPI Challenge 2012 Case Study\". Original win.tue.nl hosts dead."
+   "notes": "Six submissions, listed alphabetically; the challenge page names only a winner. The runner-up comes from a Fluxicon recap (added from command-centre/content/bpic2012.json). Sponsors Perceptive Software and Fluxicon. Titles of Adriansyah/Buijs, Molka et al., Verbeek could not be extracted (partial PDF download); known from memory but unverified: Adriansyah & Buijs \"Mining Process Performance from Event Logs: The BPI Challenge 2012 Case Study\". Original win.tue.nl hosts dead."
   },
   {
    "year": 2013,
@@ -608,9 +621,9 @@
     {
      "authors": "Seung Won Hong, Ji Yun Hwang, Dan Bi Kim, Hyeoung Seok Choi, Seo Jin Choi, Suk Hyun Hong (Myongji University, Korea)",
      "title": "Linking and Analyzing Rabobank Group ICT's ITIL Subprocesses based on the Synergetic Capabilities of Process Mining and Data Mining",
-     "pdf_url": "https://web.archive.org/web/20220121111722id_/https://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_15.pdf",
+     "pdf_url": "https://web.archive.org/web/20181103033648id_/http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_15.pdf",
      "pdf_verified": true,
-     "verified_note": "Wayback raw copy, HTTP 206 range-GET, content-type application/pdf; original win.tue.nl host returns HTTP 500 as of 2026-12",
+     "verified_note": "Full copy from a 2018 Wayback capture. The 2022 capture is cut off at 1,048,576 bytes (command-centre/content/bpic2014.json).",
      "original_url": "http://www.win.tue.nl/bpi/lib/exe/fetch.php?media=2014:bpic2014_submission_15.pdf"
     }
    ],

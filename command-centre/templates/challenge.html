@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% from "macros.html" import basis, source, icon, file_actions %}
+{% block title %}{{ y.name }} · pm command centre{% endblock %}
+{% block body_class %}challenge{% endblock %}
+{% block main %}
+<header class="lead">
+  <p class="crumb"><a href="/">All challenges</a></p>
+  <h1>{{ y.name }}</h1>
+  <p class="sub">{{ y.process }}. {{ y.data_owner }}{% if y.venue %} · {{ y.venue }}{% endif %}</p>
+</header>
+
+<div class="frame">
+<nav class="rail" aria-label="On this page">
+  <ol>
+    <li><a href="#short">In short</a></li>
+    <li><a href="#questions">The questions</a></li>
+    {% if y.winners %}<li><a href="#answer">The winning answer</a></li>{% endif %}
+    <li><a href="#around">Around the result</a></li>
+    {% if y.lessons %}<li><a href="#lessons">What we take from it</a></li>{% endif %}
+    <li><a href="#data">Data</a></li>
+    <li><a href="#copies">Copies we hold</a></li>
+    <li><a href="#sources">Sources and gaps</a></li>
+  </ol>
+</nav>
+
+<article class="body">
+{% if not y.has_content %}
+<section id="short">
+  <p class="summary">This year has not been researched yet. The data and reports below are already in our bucket.</p>
+</section>
+{% else %}
+<section id="short" class="short">
+  <h2 class="visually-hidden">In short</h2>
+  <p class="summary">{{ y.headline }}</p>
+  {% if y.why_won_headline %}
+  <p class="summary why">{{ y.why_won_headline }}</p>
+  {% if y.why_won_basis and y.top_winners %}<p>{{ basis(y.why_won_basis) }}</p>{% endif %}
+  {% endif %}
+  {% for para in y.challenge.summary %}<p>{{ para }}</p>{% endfor %}
+</section>
+
+<section id="questions">
+  <h2>The questions</h2>
+  {% if y.challenge.questions %}
+  <ol class="questions">
+    {% for q in y.challenge.questions %}
+    <li>
+      <span class="qid">{{ q.id }}</span>
+      <div>
+        <h3>{{ q.plain or q.verbatim }}</h3>
+        {% if q.plain and q.verbatim %}<blockquote class="verbatim"><p>{{ q.verbatim }}</p></blockquote>{% endif %}
+        {% if q.note is defined and q.note %}<p class="fine">{{ q.note }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="fine">The indented text is the process owner's own wording. The line above it is our plain-words version.</p>
+  {% else %}
+  <p>No questions are recorded for this year.</p>
+  {% endif %}
+
+  {% if y.challenge.background_verbatim or y.challenge.rules %}
+  <details class="fulltext">
+    <summary>Full challenge text, as published</summary>
+    {% for para in y.challenge.background_verbatim %}<p>{{ para }}</p>{% endfor %}
+    {% if y.challenge.rules %}
+    <h3>Rules, deadlines and prizes</h3>
+    <ul>{% for r in y.challenge.rules %}<li>{{ r }}</li>{% endfor %}</ul>
+    {% endif %}
+    <p class="fine">Copied {% if y.challenge.retrieved is defined and y.challenge.retrieved %}on {{ y.challenge.retrieved }} {% endif %}from {{ source(y.challenge.source_url) }}</p>
+  </details>
+  {% endif %}
+</section>
+
+{% if y.winners %}
+<section id="answer">
+  <h2>The winning answer</h2>
+  {% for w in y.winners %}
+  <article class="winner" id="winner-{{ loop.index }}">
+    <header>
+      <h3>{{ w.title }}</h3>
+      <p class="who">{{ w.authors | join(', ') }}{% if w.affiliation %}. {{ w.affiliation }}{% endif %}</p>
+      <p class="meta"><span class="place">{% if w.category %}{{ w.category }} · {% endif %}{{ w.place }}</span>{% if w.pages %} · {{ w.pages }} pages{% endif %}</p>
+      {% if w.tools %}<p class="meta">Tools: {{ w.tools | join(', ') }}</p>{% endif %}
+      {% if w.report %}<p>{{ file_actions(w.report) }}</p>{% else %}<p class="fine">We hold no copy of this report.</p>{% endif %}
+    </header>
+
+    {% if w.why_won %}
+    <h4>{{ 'Why it won' if w.is_winner else 'How the jury placed it' }}</h4>
+    <ul class="reasons">
+      {% for r in w.why_won %}
+      <li>
+        <p>{{ r.point }}</p>
+        {% if r.quote %}<blockquote><p>{{ r.quote }}</p></blockquote>{% endif %}
+        <p class="prov">{{ basis(r.basis) }} {{ source(r.source) }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if w.show_jury %}
+    <h4>What the jury said</h4>
+    <blockquote class="jury"><p>{{ w.jury_statement.quote }}</p></blockquote>
+    <p class="prov">{{ source(w.jury_statement.source) }}</p>
+    {% endif %}
+
+    {% if w.approach %}
+    <h4>How they worked</h4>
+    <ol class="steps">{% for s in w.approach %}<li>{{ s }}</li>{% endfor %}</ol>
+    {% endif %}
+
+    {% if w.answers %}
+    <h4>What they answered</h4>
+    <dl class="answers">
+      {% for a in w.answers %}
+      <div>
+        <dt>{{ a.question }}</dt>
+        <dd>{{ a.answer }}{% if a.evidence %} <span class="ev">{{ a.evidence }}</span>{% endif %}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+
+    {% if w.key_findings %}
+    <h4>Findings to remember</h4>
+    <ul>{% for f in w.key_findings %}<li>{{ f }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    {% if w.recommendations %}
+    <h4>What they told the process owner to do</h4>
+    <ul>{% for f in w.recommendations %}<li>{{ f }}</li>{% endfor %}</ul>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+<section id="around">
+  <h2>Around the result</h2>
+  {% if not y.winners %}<p class="summary">No winner is on record for this year. What we found, and where we looked, is below.</p>{% endif %}
+  <dl class="facts">
+    {% if y.context.submissions %}<div><dt>Entries</dt><dd>{{ y.context.submissions }}</dd></div>{% endif %}
+    {% if y.context.prize %}<div><dt>Prize</dt><dd>{{ y.context.prize }}</dd></div>{% endif %}
+    {% if y.context.jury %}<div><dt>Jury</dt><dd><ul class="plain">{% for j in y.context.jury %}<li>{{ j }}</li>{% endfor %}</ul></dd></div>{% endif %}
+  </dl>
+  {% if y.context.surrounding %}
+  <ul>{% for s in y.context.surrounding %}<li>{{ s }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if y.context.other_notable %}
+  <h3>Other entries worth reading</h3>
+  <ul class="others">
+    {% for o in y.context.other_notable %}
+    <li>
+      <p><b>{{ o.title }}</b>{% if o.authors %}. {{ o.authors }}{% endif %}</p>
+      <p>{{ o.note }}</p>
+      {% if o.report %}<p>{{ file_actions(o.report) }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+{% if y.lessons %}
+<section id="lessons">
+  <h2>What we take from it</h2>
+  <p class="fine">{{ basis('our-reading') }} Written for our ICPM 2027 entries.</p>
+  <ol class="steps">{% for l in y.lessons %}<li>{{ l }}</li>{% endfor %}</ol>
+</section>
+{% endif %}
+{% endif %}
+
+<section id="data">
+  <h2>Data</h2>
+  {% if y.datasets %}
+  <p class="fine">Every file is our own copy in the team bucket. The checksum is the sha256 of the file as downloaded from 4TU.</p>
+  {% for d in y.datasets %}
+  <div class="dataset">
+    <h3>{{ d.name }}</h3>
+    <p class="fine">{% if d.doi %}DOI <a href="https://doi.org/{{ d.doi }}" rel="noreferrer noopener">{{ d.doi }}</a>{% endif %}{% if d.stats %} · {{ d.stats }}{% endif %}</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>File</th><th>Kind</th><th>sha256</th><th class="num">Download</th></tr></thead>
+      <tbody>
+      {% for f in d.files %}
+      <tr>
+        <td class="file">{{ f.name }}</td>
+        <td>{{ f.kind }}</td>
+        <td class="hash" title="{{ f.sha256 }}">{{ f.sha256[:12] }}…</td>
+        <td class="num"><a class="btn" href="/dl/{{ f.key | urlencode }}" aria-label="Download {{ f.name }}">{{ icon('down') }}{{ f.size }}</a></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+  {% endfor %}
+  {% else %}
+  <p>We hold no data files for this year.</p>
+  {% endif %}
+</section>
+
+<section id="copies">
+  <h2>Copies we hold</h2>
+  {% if y.archive %}
+  <h3>Source pages, as they were</h3>
+  <p class="fine">Saved so the page still stands if the original goes offline. Web pages are stored as HTML without their images and open as a download.</p>
+  <ul class="files">
+    {% for f in y.archive %}
+    <li>
+      <span><b>{{ f.label }}</b><br>{{ source(f.url) }}{% if f.retrieved %} <span class="fine">saved {{ f.retrieved }}</span>{% endif %}</span>
+      {{ file_actions(f) }}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <h3>Reports</h3>
+  {% if y.reports %}
+  <ul class="files">
+    {% for r in y.reports %}
+    <li>
+      <span><b>{{ r.title }}</b>{% if r.authors %}<br><span class="fine">{{ r.authors }}</span>{% endif %}{% if r.group == 'Winner' %} <span class="tag">Winner folder</span>{% endif %}</span>
+      {{ file_actions(r) }}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>We hold no report PDFs for this year.</p>
+  {% endif %}
+</section>
+
+<section id="sources">
+  <h2>Sources and gaps</h2>
+  {% if y.sources %}
+  <ul class="sources">
+    {% for s in y.sources %}
+    <li><b>{{ s.label }}</b>{% if s.used_for %}: {{ s.used_for }}{% endif %}<br>{{ source(s.url) }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if y.open_gaps %}
+  <h3>What we could not find</h3>
+  <ul>{% for g in y.open_gaps %}<li>{{ g }}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+</article>
+
+<aside class="glance" aria-label="At a glance">
+  <h2>At a glance</h2>
+  {% if y.challenge.log_facts %}
+  <h3>The log</h3>
+  <ul class="plain facts-list">{% for f in y.challenge.log_facts %}<li>{{ f }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if y.winners %}
+  <h3>Reports</h3>
+  <ul class="plain">
+    {% for w in y.winners %}
+    <li>
+      <a href="#winner-{{ loop.index }}"><b>{{ w.short }}</b></a>
+      <span class="fine">{% if w.short_category %}{{ w.short_category }} · {% endif %}{{ w.place }}</span>
+      {% if w.report %}{{ file_actions(w.report) }}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if y.datasets %}
+  <h3>Data</h3>
+  <p><a href="#data">{{ y.datasets | length }} dataset{{ 's' if y.datasets | length != 1 }}</a>, {{ (y.data_bytes / 1048576) | round(1) }} MB in all.</p>
+  {% endif %}
+</aside>
+</div>
+{% endblock %}

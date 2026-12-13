@@ -89,10 +89,11 @@ Challenge page: <https://web.archive.org/web/20220811062842/https://www.win.tue.
 | Category | Place | Team / authors | Report | Local PDF |
 |---|---|---|---|---|
 | single (two report categories, one winner announced) | winner | CKM Advisors, New York, USA (A.D. Bautista, L. Wangikar, S.M. Kumail Akbar) | Process Mining-Driven Optimization of a Consumer Loan Approvals Process: The BPIC 2012 Challenge | `benchmarks/reports/bpic2012/winner/single-two-report-categories-one-winner-announced-bautista-proce.pdf` |
+| single (two report categories, one winner announced) | runner-up (named only in the Fluxicon recap) | Eindhoven University of Technology (R.P. Jagadeesh Chandra Bose, W.M.P. van der Aalst) | Process Mining Applied to the BPI Challenge 2012: Divide and Conquer While Discerning Resources | `benchmarks/reports/bpic2012/other/bose-process-mining-applied-to-the-bpi-challenge-2012-divide-and.pdf` |
 
 Other submitted reports: 5 listed, 5 downloaded to `benchmarks/reports/bpic2012/other/`.
 
-> Six submissions, listed alphabetically; only a winner was named. Sponsors Perceptive Software and Fluxicon. Titles of Adriansyah/Buijs, Molka et al., Verbeek could not be extracted (partial PDF download); known from memory but unverified: Adriansyah & Buijs "Mining Process Performance from Event Logs: The BPI Challenge 2012 Case Study". Original win.tue.nl hosts dead.
+> Six submissions, listed alphabetically; the challenge page names only a winner. The runner-up comes from a Fluxicon recap (added from command-centre/content/bpic2012.json). Sponsors Perceptive Software and Fluxicon. Titles of Adriansyah/Buijs, Molka et al., Verbeek could not be extracted (partial PDF download); known from memory but unverified: Adriansyah & Buijs "Mining Process Performance from Event Logs: The BPI Challenge 2012 Case Study". Original win.tue.nl hosts dead.
 
 ## 2013
 
@@ -230,9 +231,16 @@ Challenge page: <https://ais.win.tue.nl/bpi/2016/challenge.html>
   - `BPI2016_Werkmap_Messages.csv` (4.7 MB) → `data/raw/bpic2016/bpi-challenge-2016-collection-5-csv-logs/BPI2016_Werkmap_Messages.csv`
   - `BPI2016_Complaints.csv` (0.1 MB) → `data/raw/bpic2016/bpi-challenge-2016-collection-5-csv-logs/BPI2016_Complaints.csv`
 
-Other submitted reports: 5 listed, 5 downloaded to `benchmarks/reports/bpic2016/other/`.
+**Winners and placed reports**
 
-> WINNERS NOT FOUND. Challenge page (current) and workshop page only say winners announced at BPI 2016 workshop, Rio de Janeiro, 19 Sep 2016; schedule shows 'Presentation by Winner 1' and 'Winner 2' (so probably two winners) but names no one. Minit sponsored the flight for the winner. Paper numbers 2 and 6 are missing from the listing. PDF links verified by HEAD (200, application/pdf) - note same files also at www.win.tue.nl (301 to ais.win.tue.nl). Do NOT infer a winner from the report list. Possible follow-up: Springer LNBIP BPI 2016 workshop preface, Wayback copy of the 2016 challenge page around Sept 2016, Fluxicon blog.
+| Category | Place | Team / authors | Report | Local PDF |
+|---|---|---|---|---|
+| Researchers and professionals | winner | Meijer & Van der Ham Management Consultants, Netherlands (Ube van der Ham) | Marking up the right tree: understanding the customer process at UWV | `benchmarks/reports/bpic2016/winner/ham-marking-up-the-right-tree-understanding-the-customer-process.pdf` |
+| Student | winner | IWi at DFKI, Saarbrücken, Germany; Memorial University of Newfoundland, Canada (Sharam Dadashnia, Tim Niesen, Philip Hake, Peter Fettke, Nijat Mehdiyev, Joerg Evermann) | Identification of Distinct Usage Patterns and Prediction of Customer Behavior | `benchmarks/reports/bpic2016/winner/dadashnia-identification-of-distinct-usage-patterns-and-predicti.pdf` |
+
+Other submitted reports: 3 listed, 3 downloaded to `benchmarks/reports/bpic2016/other/`.
+
+> Two winners, named in the IEEE Task Force press release of 30 September 2016, which gives no categories. Dadashnia et al. as student winners comes from a 2019 survey; 'researchers and professionals' for Van der Ham is inferred from it. Corrected from command-centre/content/bpic2016.json. GRADIENT ECM (Minit) sponsored travel for both winners. Paper numbers 2 and 6 are missing from the listing. PDF links verified by HEAD (200, application/pdf) - note same files also at www.win.tue.nl (301 to ais.win.tue.nl).
 
 ## 2017
 
@@ -367,10 +375,10 @@ Challenge page: <https://icpmconference.org/2020/bpi-challenge/>
 
 | Category | Place | Team / authors | Report | Local PDF |
 |---|---|---|---|---|
-| BPI Challenge Award (non-student) | winner | Hasso Plattner Institute / Univ. Potsdam et al. (affiliation not stated on source; Pufahl and Weber are known authors) (Richard Hobeck, Luise Pufahl, Paul Binetruy, Wepan Chada et al.) | Performance, Variant, and Conformance Analysis of an Academic Travel Reimbursement Process | not public |
-| BPI Student Challenge Award | winner | (affiliation not stated) (Stijn Kas, Ruben Post, Sebastiaan Wiewel) | Automated Machine Learning in a Process Mining Context | not public |
+| BPI Challenge Award (non-student) | winner | Technische Universität Berlin, Germany (research staff and students) (Richard Hobeck, Luise Pufahl, Paul Binetruy, Wepan Chada et al.) | Performance, Variant, and Conformance Analysis of an Academic Travel Reimbursement Process | `benchmarks/reports/bpic2020/winner/hobeck-performance-variant-conformance.pdf` |
+| BPI Student Challenge Award | winner | Faculty of Science, Utrecht University, Netherlands (Stijn Kas, Ruben Post, Sebastiaan Wiewel) | Automated Machine Learning in a Process Mining Context | `benchmarks/reports/bpic2020/winner/kas-automl-process-mining.pdf` |
 
 Other submitted reports: 1 listed, 0 downloaded to `benchmarks/reports/bpic2020/other/`.
 
-> No public listing of submitted reports found on the ICPM 2020 BPIC page (it lists none). Winner PDFs not found. Earlier search snippet had the award roles swapped; the awards page itself (fetched) gives BPI Challenge Award = Hobeck et al., BPI Student Challenge Award = Kas et al. Gert Janssenswillen et al. 'Best Academic Demo Tool Award' is unrelated to the BPIC. 4TU article for 'Request For Payment' also listed under old numeric id 12706886 etc. Challenge page headers inconsistent on dates (4-9 or 5-9 Oct 2020).
+> The ICPM 2020 BPIC page lists no reports, but the report PDFs are posted on the conference site, winners included (corrected from command-centre/content/bpic2020.json). Earlier search snippet had the award roles swapped; the awards page itself (fetched) gives BPI Challenge Award = Hobeck et al., BPI Student Challenge Award = Kas et al. Gert Janssenswillen et al. 'Best Academic Demo Tool Award' is unrelated to the BPIC. 4TU article for 'Request For Payment' also listed under old numeric id 12706886 etc. Challenge page headers inconsistent on dates (4-9 or 5-9 Oct 2020).
 

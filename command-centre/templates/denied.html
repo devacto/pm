@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Not on the team list · pm command centre{% endblock %}
+{% block body_class %}gate{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block main %}
+<section class="gatebox">
+  <p class="mark">pm command centre</p>
+  <h1>That account is not on the team list</h1>
+  <p>You signed in to Google as <b>__EMAIL__</b>. This site only opens for addresses the owner has added.</p>
+  <p>Ask the owner to add that address, or sign in with the account they already added.</p>
+  <a class="btn primary" href="/auth/login">Use another Google account</a>
+</section>
+{% endblock %}

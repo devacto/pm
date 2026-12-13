@@ -55,7 +55,7 @@ To benchmark agents we need every BPI Challenge log (2011–2020) and the report
 ## Prevention
 - `catalog/sources/*.json` holds the source records, and `catalog/bpic.json` is built from them and never hand-edited. Add new data (for example `catalog/sources/extras.json`, which adds the BPIC 2017 OCEL log) and rebuild with `python3 -I scripts/build_catalog.py catalog/sources/bpic_2011_2015.json catalog/sources/bpic_2016_2020.json catalog/sources/extras.json`.
 - Re-running `uv run pm-fetch` is idempotent: cached files with the right size are skipped. Use it to resume after failures.
-- Known gaps, so nobody searches again: the BPIC 2020 winning reports (Hobeck et al.; Kas, Post, Wiewel) are not public anywhere we found. The 2016 winners are not named on any page we found. The 2011 3rd-place report is a ZIP, not a PDF. The DFKI 2020 report returns 403.
+- Known gaps, so nobody searches again: the 2011 3rd-place report is a ZIP, not a PDF. Two gaps recorded here earlier were closed on 13 Dec 2026: the BPIC 2020 winning reports are on the ICPM 2020 site (`icpmconference.org/2020/wp-content/uploads/sites/4/2020/10/ICPM_2020_paper_148.pdf` and `..._paper_44.pdf`, linked from the awards page), and the 2016 winners (Van der Ham; Dadashnia et al.) are named in the IEEE Task Force press release of 30 Sep 2016, which survives only on the Wayback Machine and assigns no categories. The DFKI 2020 report returns 403.
 
 ## Related Issues
 - [pm4py XES to Parquet conversion pitfalls](../runtime-errors/pm4py-xes-to-parquet-mixed-types.md)
