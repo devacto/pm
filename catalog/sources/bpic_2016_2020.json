@@ -732,9 +732,9 @@
     {
      "authors": "Sabine Klein, Johannes Lahann, Lea Mayer, Dominic Alexander Neu, Peter Pfeiffer, Adrian Rebmann, Martin Scheid, Brian Willems, Peter Fettke (DFKI/Saarland)",
      "title": "Business Process Intelligence Challenge 2020: Analysis and evaluation of a travel process (title from search result, not verified against the paper)",
-     "pdf_url": "https://www.dfki.de/fileadmin/user_upload/import/11192_ICPM_2020_paper_99.pdf",
-     "pdf_verified": false,
-     "note": "URL returns HTML not PDF; metadata record at https://doi.org/10.22028/D291-34120 (Saarland)"
+     "pdf_url": "https://icpmconference.org/2020/wp-content/uploads/sites/4/2020/10/ICPM_2020_paper_99.pdf",
+     "pdf_verified": true,
+     "note": "PDF is on the ICPM 2020 site (checked 13 Dec 2026); the DFKI copy returns 403. Metadata record at https://doi.org/10.22028/D291-34120 (Saarland)"
     }
    ],
    "notes": "The ICPM 2020 BPIC page lists no reports, but the report PDFs are posted on the conference site, winners included (corrected from command-centre/content/bpic2020.json). Earlier search snippet had the award roles swapped; the awards page itself (fetched) gives BPI Challenge Award = Hobeck et al., BPI Student Challenge Award = Kas et al. Gert Janssenswillen et al. 'Best Academic Demo Tool Award' is unrelated to the BPIC. 4TU article for 'Request For Payment' also listed under old numeric id 12706886 etc. Challenge page headers inconsistent on dates (4-9 or 5-9 Oct 2020)."

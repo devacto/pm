@@ -2,8 +2,11 @@
 <span class="basis basis-{{ kind }}">{{ basis_label.get(kind, kind) }}</span>
 {%- endmacro %}
 
-{% macro source(value) -%}
-{% if value is url %}<a class="src" href="{{ value }}" rel="noreferrer noopener">{{ value | replace('https://', '') | replace('http://', '') | truncate(58, true, '…') }}</a>{% elif value %}<span class="src">{{ value }}</span>{% endif %}
+{# An outside address. If we hold our own copy, the link goes to the copy and the original is offered beside it. #}
+{% macro source(value, year=none, text=none) -%}
+{% if value is url %}{% set copy = copy_of(value, year) %}{% set shown = text or (value | replace('https://', '') | replace('http://', '') | truncate(58, true, '…')) %}
+{% if copy %}<a class="src" href="/dl/{{ copy.key | urlencode }}{% if copy.pdf %}?view=1{% endif %}" title="Our own copy{% if copy.retrieved %}, saved {{ copy.retrieved }}{% endif %}">{{ shown }}</a> <span class="held">our copy · <a href="{{ value }}" rel="noreferrer noopener">original</a></span>{% else %}<a class="src" href="{{ value }}" rel="noreferrer noopener">{{ shown }}</a> <span class="held">no copy held</span>{% endif %}
+{% elif value %}<span class="src">{{ value }}</span>{% endif %}
 {%- endmacro %}
 
 {% macro icon(name) -%}

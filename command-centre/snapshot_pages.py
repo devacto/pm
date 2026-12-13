@@ -3,8 +3,8 @@
     python3 -I command-centre/snapshot_pages.py            # fetch what is missing
     python3 -I command-centre/snapshot_pages.py --refresh  # fetch everything again
 
-For each year it fetches the challenge page from catalog/bpic.json and every URL listed under
-`sources` in command-centre/content/bpic<year>.json, and stores the raw response under
+For each year it fetches the challenge page and each dataset's record page from catalog/bpic.json,
+and every URL listed under `sources` in command-centre/content/bpic<year>.json, and stores the raw response under
 command-centre/archive/bpic<year>/. Pages are saved as HTML only, without their images.
 
 The URLs come from research over pages we do not control, so the fetcher only talks to public
@@ -167,6 +167,10 @@ def wanted() -> list[dict]:
                 rows.append({"year": y, "label": label, "url": url})
 
         add(REQUIRED_LABEL, year.get("challenge_page"))
+        for d in year.get("datasets", []):
+            doi = (d.get("doi_new_form") or d.get("doi") or "").split(" ")[0]
+            if doi.startswith("10."):  # the dataset's record page, so its description and licence survive too
+                add(f"Dataset record: {d.get('name') or doi}", f"https://doi.org/{doi}")
         content = HERE / "content" / f"bpic{y}.json"
         if content.exists():
             c = json.loads(content.read_text())

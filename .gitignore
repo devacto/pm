@@ -6,6 +6,7 @@ __pycache__/
 data/raw/
 data/interim/
 benchmarks/reports/**/*.pdf
+benchmarks/reports/**/*.zip
 drafts/
 # Command centre: private content and build output stay out of this public repo
 command-centre/content/bpic*.json

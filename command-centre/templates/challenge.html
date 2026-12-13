@@ -92,7 +92,7 @@
       <li>
         <p>{{ r.point }}</p>
         {% if r.quote %}<blockquote><p>{{ r.quote }}</p></blockquote>{% endif %}
-        <p class="prov">{{ basis(r.basis) }} {{ source(r.source) }}</p>
+        <p class="prov">{{ basis(r.basis) }} {{ source(r.source, y.year) }}</p>
       </li>
       {% endfor %}
     </ul>
@@ -176,7 +176,7 @@
   {% for d in y.datasets %}
   <div class="dataset">
     <h3>{{ d.name }}</h3>
-    <p class="fine">{% if d.doi %}DOI <a href="https://doi.org/{{ d.doi }}" rel="noreferrer noopener">{{ d.doi }}</a>{% endif %}{% if d.stats %} · {{ d.stats }}{% endif %}</p>
+    <p class="fine">{% if d.doi %}DOI {{ source('https://doi.org/' ~ d.doi, y.year, d.doi) }}{% endif %}{% if d.stats %} · {{ d.stats }}{% endif %}</p>
     <div class="scroll">
     <table>
       <thead><tr><th>File</th><th>Kind</th><th>sha256</th><th class="num">Download</th></tr></thead>
@@ -207,7 +207,7 @@
   <ul class="files">
     {% for f in y.archive %}
     <li>
-      <span><b>{{ f.label }}</b><br>{{ source(f.url) }}{% if f.retrieved %} <span class="fine">saved {{ f.retrieved }}</span>{% endif %}</span>
+      <span><b>{{ f.label }}</b><br>{{ source(f.url, y.year) }}{% if f.retrieved %} <span class="fine">saved {{ f.retrieved }}</span>{% endif %}</span>
       {{ file_actions(f) }}
     </li>
     {% endfor %}
@@ -233,7 +233,7 @@
   {% if y.sources %}
   <ul class="sources">
     {% for s in y.sources %}
-    <li><b>{{ s.label }}</b>{% if s.used_for %}: {{ s.used_for }}{% endif %}<br>{{ source(s.url) }}</li>
+    <li><b>{{ s.label }}</b>{% if s.used_for %}: {{ s.used_for }}{% endif %}<br>{{ source(s.url, y.year) }}</li>
     {% endfor %}
   </ul>
   {% endif %}

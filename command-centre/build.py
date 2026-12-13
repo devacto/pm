@@ -357,6 +357,23 @@ def main() -> int:
         lstrip_blocks=True,
     )
     env.tests["url"] = is_url
+
+    # Every outside address we hold our own copy of. Pages link to the copy first, so they keep
+    # working if the original disappears. A copy saved for the same year wins.
+    copies: dict[str, list[dict]] = {}
+    by_local = {f["local"]: f for f in files}
+    for row in archive_manifest:
+        f = by_local.get(row.get("file") or "")
+        if row.get("status") == "saved" and f and f["download"]:
+            copies.setdefault(row["url"], []).append(
+                {"key": f["key"], "pdf": f["type"] == "application/pdf", "year": row.get("year"),
+                 "retrieved": row.get("retrieved")})
+
+    def copy_of(url, year=None):
+        found = copies.get(url) or []
+        return next((c for c in found if c["year"] == year), found[0] if found else None)
+
+    env.globals["copy_of"] = copy_of
     env.globals.update(
         basis_label=BASIS_LABEL,
         nav_years=sorted(y["year"] for y in years),

@@ -60,7 +60,7 @@ Challenge page: <https://web.archive.org/web/20221205065217/https://www.win.tue.
 | single (two categories announced, ranking published for 3 submissions) | winner | Eindhoven University of Technology (J.C. Bose, W.M.P. van der Aalst) | Analysis of Patient Treatment Procedures | `benchmarks/reports/bpic2011/winner/single-two-categories-announced-ranking-published-for-3-submissi.pdf` |
 | single | runner-up (2nd) | KU Leuven (F. Caron, J. Vanthienen, J. De Weerdt, B. Baesens) | Beyond X-Raying a Case-Flow: Adopting Different Focuses on Care-Flow Mining | `benchmarks/reports/bpic2011/winner/single-caron-beyond-x-raying-a-case-flow-adopting-different-focu.pdf` |
 
-Other submitted reports: 1 listed, 0 downloaded to `benchmarks/reports/bpic2011/other/`.
+Other submitted reports: 1 listed, 1 downloaded to `benchmarks/reports/bpic2011/other/`.
 
 > Only 3 submissions. Original win.tue.nl hosts are dead (HTTP 500); all links are Wayback copies. Sponsors: Pallas Athena, Futura Process Intelligence, Fluxicon.
 
@@ -378,7 +378,7 @@ Challenge page: <https://icpmconference.org/2020/bpi-challenge/>
 | BPI Challenge Award (non-student) | winner | Technische Universität Berlin, Germany (research staff and students) (Richard Hobeck, Luise Pufahl, Paul Binetruy, Wepan Chada et al.) | Performance, Variant, and Conformance Analysis of an Academic Travel Reimbursement Process | `benchmarks/reports/bpic2020/winner/hobeck-performance-variant-conformance.pdf` |
 | BPI Student Challenge Award | winner | Faculty of Science, Utrecht University, Netherlands (Stijn Kas, Ruben Post, Sebastiaan Wiewel) | Automated Machine Learning in a Process Mining Context | `benchmarks/reports/bpic2020/winner/kas-automl-process-mining.pdf` |
 
-Other submitted reports: 1 listed, 0 downloaded to `benchmarks/reports/bpic2020/other/`.
+Other submitted reports: 1 listed, 1 downloaded to `benchmarks/reports/bpic2020/other/`.
 
 > The ICPM 2020 BPIC page lists no reports, but the report PDFs are posted on the conference site, winners included (corrected from command-centre/content/bpic2020.json). Earlier search snippet had the award roles swapped; the awards page itself (fetched) gives BPI Challenge Award = Hobeck et al., BPI Student Challenge Award = Kas et al. Gert Janssenswillen et al. 'Best Academic Demo Tool Award' is unrelated to the BPIC. 4TU article for 'Request For Payment' also listed under old numeric id 12706886 etc. Challenge page headers inconsistent on dates (4-9 or 5-9 Oct 2020).
 

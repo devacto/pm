@@ -22,6 +22,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -56,8 +57,15 @@ def remote_sha256(bucket: str, profile: str | None, keys: list[str]) -> dict[str
     """The sha256 we stored with each object, read back from the bucket."""
 
     def one(key: str) -> tuple[str, str | None]:
-        head = json.loads(aws(["s3api", "head-object", "--bucket", bucket, "--key", key, "--output", "json"], profile))
-        return key, (head.get("Metadata") or {}).get("sha256")
+        for attempt in range(4):  # a dropped connection should not sink the whole check
+            try:
+                head = json.loads(aws(["s3api", "head-object", "--bucket", bucket, "--key", key, "--output", "json"], profile))
+                return key, (head.get("Metadata") or {}).get("sha256")
+            except subprocess.CalledProcessError:
+                if attempt == 3:
+                    raise
+                time.sleep(2 * (attempt + 1))
+        return key, None
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         return dict(pool.map(one, keys))

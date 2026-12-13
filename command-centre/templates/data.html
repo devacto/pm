@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import icon %}
+{% from "macros.html" import icon, source %}
 {% block title %}Data · pm command centre{% endblock %}
 {% block body_class %}data{% endblock %}
 {% block main %}
@@ -21,7 +21,7 @@
     {% for d in y.datasets %}
     {% for f in d.files %}
     <tr>
-      {% if loop.first %}<th scope="rowgroup" rowspan="{{ d.files | length }}" class="ds">{{ d.name }}{% if d.doi %}<br><a class="fine" href="https://doi.org/{{ d.doi }}" rel="noreferrer noopener">{{ d.doi }}</a>{% endif %}</th>{% endif %}
+      {% if loop.first %}<th scope="rowgroup" rowspan="{{ d.files | length }}" class="ds">{{ d.name }}{% if d.doi %}<br><span class="fine">{{ source('https://doi.org/' ~ d.doi, y.year, d.doi) }}</span>{% endif %}</th>{% endif %}
       <td class="file">{{ f.name }}</td>
       <td>{{ f.kind }}</td>
       <td class="hash" title="{{ f.sha256 }}">{{ f.sha256[:12] }}…</td>

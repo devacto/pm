@@ -148,6 +148,8 @@ h4 { font: 600 15px/1.4 var(--sans); margin: 28px 0 8px; }
 .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .actions { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 .src { font: 400 12.5px/1.4 var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.held { font: 400 12.5px/1.4 var(--sans); color: var(--ink-2); white-space: nowrap; }
+.held a { color: inherit; }
 .tag { font: 500 12px/1 var(--sans); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
 
 /* Home */
