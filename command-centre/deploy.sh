@@ -41,11 +41,19 @@ echo "bundle: $(du -h "$here/build/lambda.zip" | cut -f1)"
 stack() {
   aws cloudformation deploy --stack-name "$STACK_NAME" --template-file "$here/infra/template.yaml" \
     --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset \
-    --parameter-overrides "BucketName=$BUCKET_NAME" "SettingsPrefix=$SETTINGS_PREFIX" "PublicBaseUrl=$1"
+    --parameter-overrides \
+      "BucketName=$BUCKET_NAME" \
+      "SettingsPrefix=$SETTINGS_PREFIX" \
+      "PublicBaseUrl=$1" \
+      "CustomDomain=${CUSTOM_DOMAIN:-}" \
+      "AcmCertificateArn=${ACM_CERTIFICATE_ARN:-}"
 }
 output() { aws cloudformation describe-stacks --stack-name "$STACK_NAME" --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
 
 echo "== 4/6 Create or update the AWS resources"
+if [ -n "${CUSTOM_DOMAIN:-}" ] && [ -z "${PUBLIC_BASE_URL:-}" ]; then
+  PUBLIC_BASE_URL="https://$CUSTOM_DOMAIN"
+fi
 base="${PUBLIC_BASE_URL:-}"
 if [ -z "$base" ]; then
   base="$(output SiteUrl 2>/dev/null | sed 's:/*$::' || true)"
@@ -88,6 +96,10 @@ aws lambda wait function-updated --function-name "$fn"
 
 echo
 echo "Site: $base"
+cf_domain="$(output CloudFrontDomain 2>/dev/null || true)"
+if [ -n "$cf_domain" ] && [ "$cf_domain" != "None" ]; then
+  echo "CloudFront target: $cf_domain"
+fi
 if [ "$google_ready" = no ]; then
   cat <<EOF
 Google sign-in is not set up yet, so the site answers "temporarily unavailable" for now.

@@ -6,7 +6,9 @@ AWS_REGION=ap-southeast-1
 BUCKET_NAME=pm-command-centre-CHANGE-ME
 # Optional: the first address on the team list. Leave it out and add people with team.sh instead.
 # OWNER_EMAIL=you@gmail.com
-# Optional. Only set this once the site sits behind your own domain.
+# Optional. Set these once the site sits behind your own domain via CloudFront.
+# CUSTOM_DOMAIN=pm.example.com
+# ACM_CERTIFICATE_ARN=arn:aws:acm:us-east-1:123456789012:certificate/CHANGE-ME
 # PUBLIC_BASE_URL=https://pm.example.com
 # STACK_NAME=pm-command-centre
 # SETTINGS_PREFIX=/pm-command-centre

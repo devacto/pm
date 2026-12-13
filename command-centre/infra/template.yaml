@@ -19,6 +19,21 @@ Parameters:
     Default: https://placeholder.invalid
     Description: The https origin people use to reach the site. deploy.sh sets it to the Function URL after the first deploy.
     AllowedPattern: "^https://[a-z0-9.-]+$"
+  CustomDomain:
+    Type: String
+    Default: ""
+    Description: Optional custom domain served via CloudFront in front of the Lambda Function URL.
+    AllowedPattern: "^([a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+)?$"
+  AcmCertificateArn:
+    Type: String
+    Default: ""
+    Description: Optional us-east-1 ACM certificate ARN covering CustomDomain (required when CustomDomain is set).
+    AllowedPattern: "^(arn:aws:acm:us-east-1:[0-9]{12}:certificate/[a-z0-9-]+)?$"
+
+Conditions:
+  HasCustomDomain: !And
+    - !Not [!Equals [!Ref CustomDomain, ""]]
+    - !Not [!Equals [!Ref AcmCertificateArn, ""]]
 
 Resources:
   Bucket:
@@ -149,10 +164,59 @@ Resources:
       Principal: "*"
       InvokedViaFunctionUrl: true
 
+  SiteDistribution:
+    Type: AWS::CloudFront::Distribution
+    Condition: HasCustomDomain
+    Properties:
+      DistributionConfig:
+        Comment: !Sub "${AWS::StackName} (${CustomDomain})"
+        Enabled: true
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_200
+        Aliases:
+          - !Ref CustomDomain
+        ViewerCertificate:
+          AcmCertificateArn: !Ref AcmCertificateArn
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
+        Origins:
+          - Id: lambda-url
+            DomainName: !Select [2, !Split ["/", !GetAtt SiteUrl.FunctionUrl]]
+            CustomOriginConfig:
+              HTTPSPort: 443
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols:
+                - TLSv1.2
+        DefaultCacheBehavior:
+          TargetOriginId: lambda-url
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+            - PUT
+            - POST
+            - PATCH
+            - DELETE
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          # Managed-CachingDisabled: never cache private HTML, redirects or auth cookies.
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          # Managed-AllViewerExceptHostHeader: forwards Cookie, Origin, Referer and query string
+          # while letting CloudFront send the Lambda Function URL as Host.
+          OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+
 Outputs:
   SiteUrl:
     Description: Address of the site.
     Value: !GetAtt SiteUrl.FunctionUrl
+  CloudFrontDomain:
+    Condition: HasCustomDomain
+    Description: CloudFront target for the custom domain CNAME record.
+    Value: !GetAtt SiteDistribution.DomainName
   BucketName:
     Value: !Ref Bucket
   FunctionName:
