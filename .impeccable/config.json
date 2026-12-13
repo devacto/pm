@@ -22,6 +22,15 @@
         "value": "geist mono",
         "createdAt": "2026-12-13T10:31:13.988Z",
         "reason": "project house type, pinned in .claude/skills/pm-paper/SKILL.md (Type row) and required by CLAUDE.md for reports and pages; not confirmed by the user in this session"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "command-centre/templates/base.html"
+        ],
+        "createdAt": "2026-12-13T10:59:39.863Z",
+        "reason": "false positive: line 12 is the skip link, #f5f5f5 on #2d3142 = 12.2:1 in both colour schemes; the checker cannot resolve the CSS variables from the template. Rendered pages are still checked. Not confirmed by the user."
       }
     ]
   }
