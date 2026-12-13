@@ -15,7 +15,7 @@ set +x  # never echo commands here: some of them handle secrets
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck disable=SC1091
-source "$here/.env.deploy"
+source "$here/deploy.conf"
 # shellcheck disable=SC1091
 source "$here/lib.sh"
 SETTINGS_PREFIX="${SETTINGS_PREFIX:-/pm-command-centre}"
@@ -26,9 +26,15 @@ clean() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]'; }
 tidy() { tr ',' '\n' | tr '[:upper:]' '[:lower:]' | tr -d ' \t\r' | sed '/^$/d' | sort -u; }
 
 # Read the list and its version number. Stops the script if AWS cannot be read.
+# A list that does not exist yet counts as empty, version 0.
 load() {
-  local state
-  state="$(aws ssm get-parameter --name "$param" --query '[Parameter.Version,Parameter.Value]' --output text)"
+  local state err
+  err="$(mktemp)"
+  if ! state="$(aws ssm get-parameter --name "$param" --query '[Parameter.Version,Parameter.Value]' --output text 2>"$err")"; then
+    if grep -q ParameterNotFound "$err"; then rm -f "$err"; version=0; list=""; return 0; fi
+    cat "$err" >&2; rm -f "$err"; exit 1
+  fi
+  rm -f "$err"
   version="${state%%$'\t'*}"
   list="$(printf '%s' "${state#*$'\t'}" | tidy)"
 }

@@ -14,7 +14,7 @@ command-centre/archive/
 command-centre/dist/
 command-centre/build/
 command-centre/inventory.json
-command-centre/.env.deploy
+command-centre/deploy.conf
 command-centre/app/node_modules/
 
 command-centre/.team.lock/

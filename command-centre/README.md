@@ -19,7 +19,7 @@ The research files, the saved pages and the built site are **not in git**. This 
 ## First-time setup
 
 1. Create an AWS profile that may create CloudFormation stacks, IAM roles, Lambda functions, S3 buckets and SSM parameters.
-2. `cp command-centre/.env.deploy.example command-centre/.env.deploy` and fill in the four values.
+2. `cp command-centre/deploy.conf.example command-centre/deploy.conf` and fill in the profile, region and bucket name.
 3. `python3 -I command-centre/snapshot_pages.py` to save our copies of the source pages. `deploy.sh` stops if a year has no saved challenge page.
 4. `command-centre/deploy.sh`. It prints the site address. Until step 6 is done the site answers "temporarily unavailable".
 5. In Google Cloud Console, under APIs & Services → Credentials, create an OAuth client ID of type "Web application". Add the address from step 4 plus `/auth/callback` as an authorised redirect URI. If your Google Workspace owns the project, set the consent screen's user type to "Internal" so only your organisation's accounts can even start a sign-in.

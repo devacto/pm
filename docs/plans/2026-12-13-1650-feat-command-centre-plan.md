@@ -147,7 +147,7 @@ Build flow: `catalog/bpic.json` + `command-centre/content/bpic<year>.json` + the
 
 - Goal: one command creates or updates everything.
 - Requirements: R1, R3, R10.
-- Files: `command-centre/infra/template.yaml`, `command-centre/deploy.sh`, `command-centre/team.sh`, `command-centre/.env.deploy.example`, `.gitignore`.
+- Files: `command-centre/infra/template.yaml`, `command-centre/deploy.sh`, `command-centre/team.sh`, `command-centre/deploy.conf.example`, `.gitignore`.
 - Approach: CloudFormation for bucket, role, function and URL (KTD8). `deploy.sh` builds, zips and updates the function. `team.sh add|remove|list` edits the allowlist parameter.
 - Verification: `aws cloudformation validate-template`; after deploy, `curl` to the URL returns the sign-in redirect and a direct S3 object URL returns 403.
 

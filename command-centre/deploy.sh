@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the site and put it on AWS. Safe to run again; each run replaces the pages and the code.
 #
-#   cp command-centre/.env.deploy.example command-centre/.env.deploy   # once, then fill it in
+#   cp command-centre/deploy.conf.example command-centre/deploy.conf   # once, then fill it in
 #   command-centre/deploy.sh
 #
 # It creates (or updates) one CloudFormation stack: a private bucket, a Lambda and its URL.
@@ -13,10 +13,10 @@ set +x  # never echo commands here: some of them handle secrets
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(dirname "$here")"
 # shellcheck disable=SC1091
-source "$here/.env.deploy"
+source "$here/deploy.conf"
 # shellcheck disable=SC1091
 source "$here/lib.sh"
-: "${AWS_PROFILE:?set AWS_PROFILE in .env.deploy}" "${AWS_REGION:?set AWS_REGION}" "${BUCKET_NAME:?set BUCKET_NAME}" "${OWNER_EMAIL:?set OWNER_EMAIL}"
+: "${AWS_PROFILE:?set AWS_PROFILE in deploy.conf}" "${AWS_REGION:?set AWS_REGION}" "${BUCKET_NAME:?set BUCKET_NAME}"
 STACK_NAME="${STACK_NAME:-pm-command-centre}"
 SETTINGS_PREFIX="${SETTINGS_PREFIX:-/pm-command-centre}"
 export AWS_PROFILE AWS_REGION AWS_DEFAULT_REGION="$AWS_REGION" AWS_PAGER=""
@@ -64,9 +64,14 @@ if ! have session_key; then
   openssl rand -hex 32 | tr -d '\n' | put_value "$SETTINGS_PREFIX/session_key" SecureString >/dev/null
   echo "created a new session key"
 fi
+team_ready=yes
 if ! have allowed_emails; then
-  printf '%s' "$OWNER_EMAIL" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]' | put_value "$SETTINGS_PREFIX/allowed_emails" String >/dev/null
-  echo "team list started with the owner's address"
+  if [ -n "${OWNER_EMAIL:-}" ]; then
+    printf '%s' "$OWNER_EMAIL" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]' | put_value "$SETTINGS_PREFIX/allowed_emails" String >/dev/null
+    echo "team list started with the owner's address"
+  else
+    team_ready=no
+  fi
 fi
 google_ready=yes
 for name in google_client_id google_client_secret; do
@@ -93,5 +98,8 @@ In Google Cloud Console create an OAuth client of type
 
 Then run:  command-centre/team.sh google
 EOF
+fi
+if [ "$team_ready" = no ]; then
+  echo "Nobody is on the team list yet, so the site stays closed. Run:  command-centre/team.sh add <address>"
 fi
 echo "Copy the files:  python3 -I command-centre/sync_s3.py --bucket $BUCKET_NAME --profile $AWS_PROFILE"
