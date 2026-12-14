@@ -164,6 +164,7 @@ def main() -> int:
         models.append({
             **{k: run[k] for k in ("id", "name", "short", "company", "app", "effort", "minutes", "rules")},
             "sitting": run.get("sitting", 1),
+            "letter": next((letter for letter, run_id in letters.items() if run_id == run["id"]), None),
             "right": {k: marks[k] for k in ("right", "total", "share_right", "wrong", "missing")},
             "useful": useful,
             "by_judge": by_judge,

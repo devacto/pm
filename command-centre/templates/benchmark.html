@@ -109,7 +109,7 @@
   <article class="winner" id="{{ e.exam }}-{{ m.id }}">
     <header>
       <h3>{{ m.name }}</h3>
-      <p class="meta"><span class="place">{{ m.company }}</span> · ran in {{ m.app }} at {{ m.effort }} effort{% if m.words %} · report of {{ '{:,}'.format(m.words) }} words{% endif %}</p>
+      <p class="meta"><span class="place">{{ m.company }}</span> · ran in {{ m.app }} at {{ m.effort }} effort{% if m.words %} · report of {{ '{:,}'.format(m.words) }} words{% endif %}{% if m.letter %} · the judges knew it as report {{ m.letter }}{% endif %}</p>
       {% if m.verdict %}<p class="who">{{ m.verdict }}</p><p>{{ basis('our-reading') }}</p>{% endif %}
       {% if m.report %}<p>{{ file_actions(m.report) }}</p>{% endif %}
     </header>
@@ -159,6 +159,7 @@
 
   {% if e.rankings %}
   <h3>How each judge ranked them</h3>
+  {% if e.models | selectattr('letter') | list %}<p class="fine">The judges write about the reports by letter: {% for m in e.models | selectattr('letter') | sort(attribute='letter') %}{{ m.letter }} is {{ m.name }}{{ ', ' if not loop.last else '.' }}{% endfor %}</p>{% endif %}
   <dl class="facts ranks">
     {% for r in e.rankings %}
     <div><dt>{{ r.judge_name }}</dt><dd>{{ r.order_names | join(', then ') }}.{% if r.why %} <span class="fine">{{ r.why }}</span>{% endif %}</dd></div>
