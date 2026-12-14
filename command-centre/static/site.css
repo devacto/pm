@@ -325,6 +325,7 @@ blockquote p, .body blockquote p { font: italic 400 20px/1.42 var(--serif); colo
 .glance li.handed .actions { margin-top: 0; flex: none; }
 .board tbody td .fine, .sits td .fine { display: block; font: 400 12.5px/1.4 var(--sans); margin-top: 6px; }
 .sits td .fine { margin-top: 2px; }
+.sits thead th .fine { display: block; margin-top: 2px; font: 400 12px/1.4 var(--sans); text-transform: none; letter-spacing: 0; }
 .crit tr.total th, .crit tr.total td { border-top: 1px solid var(--rule-strong); font-weight: 600; }
 .crit.order td { font-size: 14px; color: var(--ink-2); min-width: 190px; padding-left: 20px; }
 .fulltext.sitting summary .fine { font-weight: 400; }

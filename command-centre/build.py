@@ -208,6 +208,16 @@ def benchmark_view(files: list[dict], years: list[dict]) -> dict | None:
     if not exams:
         return None
     view["exams"] = exams
+    # One row per model across the exams, best mean first.
+    board: dict[str, dict] = {}
+    for e in exams:
+        for m in e["models"]:
+            row = board.setdefault(m["id"], {"id": m["id"], "name": m["name"], "app": m["app"], "cells": {}})
+            row["cells"][e["exam"]] = {"useful": m["useful"]["mean"], "minutes": m["minutes"]["mean"]}
+    for row in board.values():
+        scores = [c["useful"] for c in row["cells"].values() if c["useful"] is not None]
+        row["mean"] = sum(scores) / len(scores) if scores else None
+    view["overall"] = sorted(board.values(), key=lambda r: -(r["mean"] or 0))
     return view
 
 

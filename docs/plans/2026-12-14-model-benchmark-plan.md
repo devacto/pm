@@ -25,7 +25,7 @@ It is a school exam. Every model sits the same past challenge, and we mark each 
 |---|---|
 | Exams | Pilot on 2017. Then 2012 and 2019. |
 | Models | Claude Fable 5.2, Claude Opus 5.5, GPT-6.3 Astra, Gemini 4 Neon. Grok 4.7 and Sonnet 5.5 can be added. |
-| Repeats | Pilot: one sitting per model. Full round: three sittings each, because the same model has good and bad days. BPIC 2017 has had its three. |
+| Repeats | Pilot: one sitting per model. Full round: three sittings each, because the same model has good and bad days. BPIC 2017 has had its three. BPIC 2012 and 2019 have had one each. |
 | Room | Our own, built on T3 Code threads and the subscriptions we already have. |
 | Spending | None. |
 
@@ -69,3 +69,14 @@ Two more sittings per model ran on 14 Dec 2026, so BPIC 2017 now has three. Thes
 6. **One rule check for all three apps.** `audit.py` finds a run's transcript from its worktree and lists web tools, subagents, package installs and paths outside the room, with the run's time and tokens. A flag is a line to read, not a verdict.
 7. **Keep model names away from the judges' folder.** A build of the command centre or a results file in the same checkout names every model. Remove them before a judge starts.
 8. **A second run of the same model finds different things.** In January, run the analyst more than once and pool the findings.
+
+## What the 2012 and 2019 exams taught us about the method
+
+One sitting of each ran on 14 Dec 2026, with thirteen harder key numbers per paper. These lessons are about the method. The scores are on the command centre.
+
+1. **Harder key numbers still did not separate the models.** Every model matched all thirteen on both papers. With a precise definition, a careful model gets the number. The judging is what tells the models apart.
+2. **A precise definition can still measure the wrong thing.** Two of our key numbers were right by their definition and misleading in practice. In 2012, about half of the hours between a work item's start and its release are sessions left open overnight. In 2019, 234 of the 3,693 vendor invoices dated before their order carry dates before 2018. The entrants and the judges found both. Have a checker test our own definitions, not only the reports.
+3. **Compute every key number twice.** Each one was computed with pandas and again with SQL before the paper went out. That caught the edge cases, such as ties and an amount exactly on a threshold, so the definitions could name them.
+4. **A bigger log changes the times.** On the 1.6 million events of 2019 the runs took from 11 to 61 minutes, against 10 to 18 on 2012. A fast report skipped the process models. Compare time next to what was handed in.
+5. **Do not collect cached data.** A run left 229 MB of pickled results in its `code/` folder. `collect.py` now skips pickles as well as Parquet files: they can be rebuilt from the code, and a pickle is not safe to open.
+6. **One room, one branch per exam.** Each exam is a branch of the exam room with no shared history, so a model cannot see another exam's paper or data. Labels for the key numbers live with the exam in `labels.json`.

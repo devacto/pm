@@ -14,7 +14,8 @@ from pathlib import Path
 
 FILES = ("report.md", "answers.json", "run_log.json")
 FOLDERS = ("code", "figures")
-SKIP = shutil.ignore_patterns("__pycache__", "*.pyc", ".venv", ".DS_Store", "*.parquet")
+# Cached data is left behind: it can be rebuilt from the code, and a pickle is not safe to open.
+SKIP = shutil.ignore_patterns("__pycache__", "*.pyc", ".venv", ".DS_Store", "*.parquet", "*.pkl", "*.pickle", "*.joblib")
 
 
 def main() -> int:
