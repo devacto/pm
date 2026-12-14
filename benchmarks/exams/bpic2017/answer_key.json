@@ -1,0 +1,104 @@
+{
+ "exam": "bpic2017",
+ "key": {
+  "n_applications": {
+   "value": 31509,
+   "tolerance": 0
+  },
+  "n_offers": {
+   "value": 42995,
+   "tolerance": 0
+  },
+  "q1_median_application_duration_days": {
+   "value": 19.09,
+   "tolerance": 0.5
+  },
+  "q1_mean_application_duration_days": {
+   "value": 21.9,
+   "tolerance": 0.5
+  },
+  "q2_n_applications_with_completion_request": {
+   "value": 15003,
+   "tolerance": 0,
+   "accept": [
+    15003
+   ]
+  },
+  "q2_acceptance_rate_no_completion_request": {
+   "value": 0.2775,
+   "tolerance": 0.01
+  },
+  "q2_acceptance_rate_with_completion_request": {
+   "value": 0.843,
+   "tolerance": 0.01
+  },
+  "q2_hypothesis_supported": {
+   "value": "no",
+   "accept": [
+    "no"
+   ]
+  },
+  "q3_n_applications_with_multiple_offers": {
+   "value": 8559,
+   "tolerance": 0
+  },
+  "q3_share_applications_with_multiple_offers": {
+   "value": 0.2716,
+   "tolerance": 0.01
+  },
+  "q3_acceptance_rate_single_offer": {
+   "value": 0.5306,
+   "tolerance": 0.01
+  },
+  "q3_acceptance_rate_multiple_offers": {
+   "value": 0.59,
+   "tolerance": 0.01
+  }
+ },
+ "context": {
+  "events": 1202267,
+  "accepted_applications": 17228,
+  "accepted_share_overall": 0.5468,
+  "acceptance_by_completion_requests": {
+   "0": {
+    "applications": 16506,
+    "accepted_share": 0.2775
+   },
+   "1": {
+    "applications": 9317,
+    "accepted_share": 0.8228
+   },
+   "2": {
+    "applications": 3970,
+    "accepted_share": 0.8743
+   },
+   "3": {
+    "applications": 1234,
+    "accepted_share": 0.8817
+   },
+   "4+": {
+    "applications": 482,
+    "accepted_share": 0.8755
+   }
+  },
+  "applications_with_call_incomplete_files_item": 15003,
+  "acceptance_by_number_of_offers": {
+   "0": {
+    "applications": 0,
+    "accepted_share": null
+   },
+   "1": {
+    "applications": 22950,
+    "accepted_share": 0.5306
+   },
+   "2": {
+    "applications": 6578,
+    "accepted_share": 0.5739
+   },
+   "3+": {
+    "applications": 1981,
+    "accepted_share": 0.6436
+   }
+  }
+ }
+}

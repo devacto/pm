@@ -16,6 +16,7 @@ We practise on past BPI Challenges and benchmark against the reports that won.
 | `data/raw/bpic<year>/<dataset>/` | Downloaded logs (git-ignored). `data/MANIFEST.json` has their sha256 |
 | `data/interim/…parquet` | Logs normalised to pm4py columns (git-ignored) |
 | `benchmarks/reports/bpic<year>/{winner,other}/` | Benchmark report PDFs (git-ignored). `MANIFEST.json` is committed |
+| `benchmarks/exams/` | Model exams: one paper, answer key and judge rubric per challenge, plus the marking scripts. Run outputs in `runs/` are git-ignored. See its README |
 | `src/pm/` | Python package: `fetch.py` (`uv run pm-fetch`), `profile.py` (`uv run pm-profile`) |
 | `scripts/` | Catalog build and render helpers (stdlib only) |
 | `command-centre/` | Private team website: research per challenge (`content/`, git-ignored), page builder, Google sign-in Lambda, AWS template. See its README |

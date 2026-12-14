@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% from "macros.html" import basis, icon, file_actions %}
+{% block title %}Benchmark · pm command centre{% endblock %}
+{% block body_class %}challenge benchmark{% endblock %}
+
+{% macro meter(value, of=10) -%}
+{% if value is not none %}<svg class="meter" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="4"/><rect class="fill" width="{{ (value / of * 100) | round(1) }}" height="4"/></svg>{% endif %}
+{%- endmacro %}
+
+{% macro given(cell) -%}
+{% if cell.verdict == 'right' %}<span class="ok">{{ cell.value }}</span>
+{% elif cell.verdict == 'missing' %}<span class="tag bad">not given</span>
+{% else %}<span class="off">{{ cell.value }}</span> <span class="tag bad">wrong</span>{% endif %}
+{%- endmacro %}
+
+{% block main %}
+<header class="lead">
+  <p class="crumb"><a href="/">All challenges</a></p>
+  <h1>{{ b.title }}</h1>
+  <p class="sub">{{ b.lede }}</p>
+</header>
+
+<div class="frame">
+<nav class="rail" aria-label="On this page">
+  <ol>
+    <li><a href="#short">In short</a></li>
+    <li><a href="#simply">Explained simply</a></li>
+    {% for e in b.exams %}
+    <li><a href="#scores-{{ e.exam }}">{{ e.year or e.name }}: the scoreboard</a></li>
+    <li><a href="#numbers-{{ e.exam }}">{{ e.year or e.name }}: the numbers</a></li>
+    <li><a href="#judges-{{ e.exam }}">{{ e.year or e.name }}: what the judges said</a></li>
+    <li><a href="#rules-{{ e.exam }}">{{ e.year or e.name }}: the rule check</a></li>
+    {% endfor %}
+    <li><a href="#means">What it means for January</a></li>
+    <li><a href="#limits">What this cannot tell us</a></li>
+  </ol>
+</nav>
+
+<article class="body">
+<section id="short" class="short">
+  <h2 class="visually-hidden">In short</h2>
+  <p class="summary">{{ b.tldr.headline }}</p>
+  <ul>
+    {% for p in b.tldr.points %}<li>{{ p }}</li>{% endfor %}
+  </ul>
+  {% if b.tldr.next %}<p class="next"><b>Next step.</b> {{ b.tldr.next }}</p>{% endif %}
+</section>
+
+<section id="simply">
+  <h2>Explained simply</h2>
+  <p>{{ b.eli5.intro }}</p>
+  <ol class="steps">
+    {% for s in b.eli5.steps %}<li><b>{{ s.title }}</b> {{ s.text }}</li>{% endfor %}
+  </ol>
+  {% if b.eli5.outro %}<p>{{ b.eli5.outro }}</p>{% endif %}
+</section>
+
+{% for e in b.exams %}
+<section id="scores-{{ e.exam }}">
+  <h2>{{ e.name }}: the scoreboard</h2>
+  <p>{{ e.intro }}</p>
+  <div class="scroll">
+  <table class="board">
+    <thead><tr><th>Model</th><th>Right?</th><th>Useful?</th><th class="num">Time</th><th>Rules</th></tr></thead>
+    <tbody>
+    {% for m in e.models %}
+    <tr>
+      <th scope="row"><a href="#{{ e.exam }}-{{ m.id }}">{{ m.name }}</a><span class="fine">{{ m.app }}</span></th>
+      <td><span class="fig">{{ m.right.right }}</span> of {{ m.right.total }}{{ meter(m.right.right, m.right.total) }}</td>
+      <td>{% if m.useful.mean is not none %}<span class="fig">{{ '%.1f' | format(m.useful.mean) }}</span> of 10{{ meter(m.useful.mean) }}{% else %}<span class="fine">not judged</span>{% endif %}</td>
+      <td class="num">{% if m.minutes is not none %}<span class="fig">{{ m.minutes }}</span> min{% else %}<span class="fine">not timed</span>{% endif %}</td>
+      <td>{% if m.rules.clean %}<span class="tag">kept</span>{% else %}<span class="tag bad">broken</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="fine"><b>Right?</b> counts the key numbers that match our own answer key. <b>Useful?</b> is the mean of five judged criteria, scored 0 to 10 by judges from other AI companies. <b>Time</b> is the wall clock from the first instruction to the hand-in. {{ e.sittings_per_model }} sitting{{ 's' if e.sittings_per_model != 1 }} per model{% if e.sat_on %}, sat on {{ e.sat_on }}{% endif %}.</p>
+  {% if e.findings %}
+  <h3>What stands out</h3>
+  <p class="fine">{{ basis('our-reading') }}</p>
+  <ul>{% for f in e.findings %}<li>{{ f }}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+
+<section id="numbers-{{ e.exam }}">
+  <h2>{{ e.name }}: the numbers, one by one</h2>
+  <p>{{ e.numbers_intro }}</p>
+  <div class="scroll">
+  <table class="keys">
+    <thead><tr><th>Key number</th><th class="num">Answer key</th>{% for m in e.models %}<th class="num">{{ m.short or m.name }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for k in e.numbers %}
+    <tr>
+      <th scope="row">{{ k.label }}</th>
+      <td class="num fig">{{ k.expected }}</td>
+      {% for m in e.models %}<td class="num">{{ given(k.given[m.id]) }}</td>{% endfor %}
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="judges-{{ e.exam }}">
+  <h2>{{ e.name }}: what the judges said</h2>
+  <p>{{ e.judges_intro }}</p>
+  {% for m in e.models %}
+  <article class="winner" id="{{ e.exam }}-{{ m.id }}">
+    <header>
+      <h3>{{ m.name }}</h3>
+      <p class="meta"><span class="place">{{ m.company }}</span> · ran in {{ m.app }} at {{ m.effort }} effort{% if m.words %} · report of {{ '{:,}'.format(m.words) }} words{% endif %}</p>
+      {% if m.verdict %}<p class="who">{{ m.verdict }}</p><p>{{ basis('our-reading') }}</p>{% endif %}
+      {% if m.report %}<p>{{ file_actions(m.report) }}</p>{% endif %}
+    </header>
+
+    <h4>Scores by criterion</h4>
+    <div class="scroll">
+    <table class="crit">
+      <thead><tr><th>Criterion</th><th class="num">Counted mean</th>{% for j in m.by_judge %}<th class="num">{{ j.judge_name }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for c in e.criteria %}
+      <tr>
+        <th scope="row">{{ c.label }}</th>
+        <td class="num fig">{% if m.useful.by_criterion[c.id] is not none %}{{ '%.1f' | format(m.useful.by_criterion[c.id]) }}{% else %}–{% endif %}</td>
+        {% for j in m.by_judge %}<td class="num{{ '' if j.counted else ' aside' }}">{% if j.scores[c.id] is not none %}{{ '%g' | format(j.scores[c.id]) }}{% else %}–{% endif %}</td>{% endfor %}
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% if m.by_judge | rejectattr('counted') | list %}<p class="fine">Scores in grey come from a judge made by the same company as this model. They are shown but not counted.</p>{% endif %}
+
+    {% for c in m.comments if c.counted %}
+    <h4>{{ c.judge_name }} as judge</h4>
+    <dl class="answers said">
+      {% if c.best_finding %}<div><dt>Best</dt><dd>{{ c.best_finding }}</dd></div>{% endif %}
+      {% if c.biggest_weakness %}<div><dt>Weak</dt><dd>{{ c.biggest_weakness }}</dd></div>{% endif %}
+      {% if c.vs_winner %}<div><dt>2017</dt><dd>Against the professional-category winner: <b>{{ c.vs_winner }}</b>. {{ c.vs_winner_why }}</dd></div>{% endif %}
+    </dl>
+    {% if c.errors %}
+    <details class="fulltext">
+      <summary>{{ c.errors | length }} error{{ 's' if c.errors | length != 1 }} this judge found</summary>
+      <ul>{% for err in c.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+      {% if c.checked %}
+      <h3>Claims the judge recomputed</h3>
+      <ul>{% for k in c.checked %}<li>{{ k.claim }} <b>{{ 'Holds.' if k.holds else 'Does not hold.' }}</b> {{ k.found }}</li>{% endfor %}</ul>
+      {% endif %}
+    </details>
+    {% elif c.checked %}
+    <details class="fulltext">
+      <summary>Claims this judge recomputed</summary>
+      <ul>{% for k in c.checked %}<li>{{ k.claim }} <b>{{ 'Holds.' if k.holds else 'Does not hold.' }}</b> {{ k.found }}</li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+    {% endfor %}
+  </article>
+  {% endfor %}
+
+  {% if e.rankings %}
+  <h3>How each judge ranked them</h3>
+  <dl class="facts ranks">
+    {% for r in e.rankings %}
+    <div><dt>{{ r.judge_name }}</dt><dd>{{ r.order_names | join(', then ') }}.{% if r.why %} <span class="fine">{{ r.why }}</span>{% endif %}</dd></div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+</section>
+
+<section id="rules-{{ e.exam }}">
+  <h2>{{ e.name }}: the rule check</h2>
+  <p>{{ e.rules_intro }}</p>
+  <dl class="facts ranks">
+    {% for m in e.models %}
+    <div><dt>{{ m.short or m.name }}</dt><dd>{% if m.rules.clean %}<span class="tag">kept</span>{% else %}<span class="tag bad">broken</span>{% endif %} {{ m.rules.notes | join(' ') }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+{% endfor %}
+
+<section id="means">
+  <h2>What it means for January</h2>
+  <p class="fine">{{ basis('our-reading') }}</p>
+  <ol class="steps">{% for l in b.meaning %}<li>{{ l }}</li>{% endfor %}</ol>
+</section>
+
+<section id="limits">
+  <h2>What this cannot tell us</h2>
+  <ul>{% for l in b.limits %}<li>{{ l }}</li>{% endfor %}</ul>
+</section>
+</article>
+
+<aside class="glance" aria-labelledby="glance-h">
+  <h2 id="glance-h">At a glance</h2>
+  {% for e in b.exams %}
+  <h3>{{ e.name }}</h3>
+  <ul class="plain facts-list">
+    {% if e.process %}<li>{{ e.process }}{% if e.year %} <a class="fine" href="/bpic/{{ e.year }}/">What the {{ e.year }} winners did</a>{% endif %}</li>{% endif %}
+    <li>{{ e.models | length }} models, {{ e.sittings_per_model }} sitting{{ 's' if e.sittings_per_model != 1 }} each{% if e.sat_on %}, {{ e.sat_on }}{% endif %}</li>
+    <li>{{ e.numbers | length }} key numbers checked by script</li>
+    <li>Judged blind by {{ e.judges | map(attribute='name') | join(', ') }}</li>
+  </ul>
+  <h3>Reports handed in</h3>
+  <ul class="plain">
+    {% for m in e.models %}
+    <li class="handed">{{ m.name }}{% if m.report %}{{ file_actions(m.report) }}{% else %}<span class="fine">No report handed in.</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  <h3>How it was run</h3>
+  <ul class="plain">
+    {% for h in b.how %}<li>{{ h }}</li>{% endfor %}
+  </ul>
+</aside>
+</div>
+{% endblock %}

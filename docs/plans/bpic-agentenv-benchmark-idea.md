@@ -1,5 +1,7 @@
 # Future Idea: Benchmark AI Agents on BPI Challenges (2011–2020) with AgentEnv
 
+> Superseded on 14 Dec 2026 by `2026-12-14-model-benchmark-plan.md`, which says why AgentEnv was set aside. Kept for the record.
+
 Saved from our 2026-12-13/14 discussion to pick up in a separate thread once the command centre is finished.
 
 ## Goal

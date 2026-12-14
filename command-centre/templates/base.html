@@ -19,6 +19,7 @@
     {% endfor %}
   </nav>
   <div class="util">
+    {% if has_benchmark %}<a href="/benchmark/"{% if current == 'benchmark' %} aria-current="page"{% endif %}>Benchmark</a>{% endif %}
     <a href="/data/"{% if current == 'data' %} aria-current="page"{% endif %}>Data</a>
     <span class="who" title="Signed in">__USER_EMAIL__</span>
     <form method="post" action="/auth/logout"><button type="submit" class="quiet">Sign out</button></form>

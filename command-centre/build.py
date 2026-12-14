@@ -42,6 +42,7 @@ SOURCES = [
     (REPO / "data" / "interim", "data/interim", True),
     (REPO / "benchmarks" / "reports", "reports", True),
     (HERE / "archive", "archive", True),
+    (REPO / "benchmarks" / "exams" / "runs", "exams", True),  # what each model handed in, and its marks
     (CONTENT, "content", False),  # backup only: not offered as a download
 ]
 SKIP_NAMES = {".DS_Store", "MANIFEST.json", "SCHEMA.md", "RESEARCH_BRIEF.md"}
@@ -159,6 +160,51 @@ def check_content(content: dict[int, dict], catalog_years: list[int]) -> list[st
             if path and not (REPO / path).is_file():
                 problems.append(f"{where}: other_notable report_path does not exist: {path}")
     return problems
+
+
+# ---------------------------------------------------------------- benchmark
+
+def benchmark_view(files: list[dict], years: list[dict]) -> dict | None:
+    """The model exam page: our own write-up (benchmark.json) joined with each exam's marks.
+
+    The marks files are written by benchmarks/exams/summarise.py. Reports and judge comments
+    in them were written by models, so they are shown as escaped text like everything else.
+    """
+    path = CONTENT / "benchmark.json"
+    if not path.exists():
+        return None
+    view = json.loads(path.read_text())
+    by_local = {f["local"]: f for f in files}
+    year_names = {f"bpic{y['year']}": y for y in years}
+    exams = []
+    for note in view.get("exams", []):
+        marks_path = CONTENT / f"benchmark-{note['id']}.json"
+        if not marks_path.exists():
+            continue
+        marks = json.loads(marks_path.read_text())
+        judges = {j["id"]: j for j in marks["judges"]}
+        about = note.get("models", {})
+        for m in marks["models"]:
+            f = by_local.get(m.get("report_path") or "")
+            m["report"] = {"key": f["key"], "size": human_size(f["size"]), "name": Path(f["local"]).name,
+                           "pdf": False} if f else None
+            m["verdict"] = about.get(m["id"], {}).get("verdict")
+            m["note"] = about.get(m["id"], {}).get("note")
+            for row in m["by_judge"] + m["comments"]:
+                row["judge_name"] = judges[row["judge"]]["name"]
+        for r in marks.get("rankings", []):
+            r["judge_name"] = judges[r["judge"]]["name"]
+            names = {m["id"]: m["name"] for m in marks["models"]}
+            r["order_names"] = [names[i] for i in r["order"] if i in names]
+        year = year_names.get(note["id"])
+        exams.append({**marks, **{k: v for k, v in note.items() if k != "models"},
+                      "year": year["year"] if year else None,
+                      "name": year["name"] if year else note["id"],
+                      "process": year["process"] if year else None})
+    if not exams:
+        return None
+    view["exams"] = exams
+    return view
 
 
 # ---------------------------------------------------------------- view models
@@ -373,8 +419,11 @@ def main() -> int:
         found = copies.get(url) or []
         return next((c for c in found if c["year"] == year), found[0] if found else None)
 
+    benchmark = benchmark_view(files, years)
+
     env.globals["copy_of"] = copy_of
     env.globals.update(
+        has_benchmark=benchmark is not None,
         basis_label=BASIS_LABEL,
         nav_years=sorted(y["year"] for y in years),
         built=date.today().strftime("%-d %b %Y"),
@@ -416,6 +465,8 @@ def main() -> int:
     write("pages/data/index.html", "data.html", years=sorted(years, key=lambda y: y["year"]), totals=totals, current="data")
     for y in years:
         write(f"pages/bpic/{y['year']}/index.html", "challenge.html", y=y, current=y["year"])
+    if benchmark:
+        write("pages/benchmark/index.html", "benchmark.html", b=benchmark, current="benchmark")
     for name in ("signin", "denied", "error", "404"):
         write(f"templates/{name}.html", f"{name}.html", current=None)
 

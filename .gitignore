@@ -21,3 +21,7 @@ command-centre/app/node_modules/
 command-centre/.team.lock/
 .impeccable/hook.cache.json
 .impeccable/config.local.json
+
+# Exam runs: what each model handed in and how it was marked. Private, like the research files.
+benchmarks/exams/runs/
+command-centre/content/benchmark*.json
