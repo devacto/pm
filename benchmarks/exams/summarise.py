@@ -3,11 +3,15 @@
     python3 -I benchmarks/exams/summarise.py bpic2017 --runs <runs dir> --out <content dir>
 
 Reads, under <runs dir>/<exam>/:
-    runs.json                  who sat the exam, when, and what the rule check found (written by hand)
+    runs.json                  who sat the exam, when, and what the rule check found (written by hand).
+                               Each run names its model and its sitting
     <run id>/answers.json      the run's key numbers
     <run id>/report.md         the run's report
-    judging/letters.json       which blind letter was which run
-    judging/scores-<judge>.json  one file per judge, in the shape RUBRIC.md asks for
+    judging/s<n>/letters.json  which blind letter was which run, for sitting n
+    judging/s<n>/scores-<judge>.json  one file per judge, in the shape RUBRIC.md asks for
+
+A sitting is one full round: every model sits once and the judges score that round's reports.
+A model's score is the mean over its sittings, shown with the lowest and highest sitting.
 
 Writes <content dir>/benchmark-<exam>.json. Stdlib only. Everything a model wrote is read as
 data: nothing from a run folder is executed here.
@@ -84,6 +88,13 @@ def text(value, limit: int = 600) -> str:
     return cut[:stop + 1].rstrip(";") if stop > limit // 2 else cut.rstrip() + "…"
 
 
+def spread(values: list) -> dict:
+    """Mean, lowest and highest of the sittings that have a value."""
+    values = [v for v in values if v is not None]
+    return {"mean": mean(values), "low": min(values) if values else None,
+            "high": max(values) if values else None, "n": len(values)}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("exam")
@@ -94,33 +105,40 @@ def main() -> int:
     exam_dir = args.runs / args.exam
     key = json.loads((HERE / args.exam / "answer_key.json").read_text())
     manifest = json.loads((exam_dir / "runs.json").read_text())
-    letters = json.loads((exam_dir / "judging" / "letters.json").read_text())  # letter -> run id
-    run_of = {letter: run_id for letter, run_id in letters.items()}
     judges = {j["id"]: j for j in manifest["judges"]}
+    sittings = sorted({run.get("sitting", 1) for run in manifest["runs"]})
 
-    # judge id -> run id -> that judge's entry for the run
-    verdicts: dict[str, dict[str, dict]] = {}
+    letter_of: dict[str, str] = {}             # run id -> blind letter in its sitting
+    verdicts: dict[str, dict[str, dict]] = {}  # judge id -> run id -> that judge's entry for the run
     rankings = []
-    for judge_id in judges:
-        path = exam_dir / "judging" / f"scores-{judge_id}.json"
-        if not path.exists():
-            print(f"warn: no scores from judge {judge_id}", file=sys.stderr)
+    for sitting in sittings:
+        folder = exam_dir / "judging" / f"s{sitting}"
+        if not (folder / "letters.json").exists():
+            print(f"warn: sitting {sitting} is not judged", file=sys.stderr)
             continue
-        data = json.loads(path.read_text())
-        verdicts[judge_id] = {}
-        for entry in data.get("reports", []):
-            run_id = run_of.get(str(entry.get("report", "")).strip().upper())
-            if run_id:
-                verdicts[judge_id][run_id] = entry
-        rankings.append({
-            "judge": judge_id,
-            "order": [run_of[x] for x in map(str, data.get("ranking", [])) if x in run_of],
-            "why": text(data.get("ranking_why")),
-        })
+        run_of = json.loads((folder / "letters.json").read_text())  # letter -> run id
+        letter_of.update({run_id: letter for letter, run_id in run_of.items()})
+        for judge_id in judges:
+            path = folder / f"scores-{judge_id}.json"
+            if not path.exists():
+                print(f"warn: sitting {sitting} has no scores from judge {judge_id}", file=sys.stderr)
+                continue
+            data = json.loads(path.read_text())
+            for entry in data.get("reports", []):
+                run_id = run_of.get(str(entry.get("report", "")).strip().upper())
+                if run_id:
+                    verdicts.setdefault(judge_id, {})[run_id] = entry
+            rankings.append({
+                "sitting": sitting, "judge": judge_id,
+                "order": [run_of[x] for x in map(str, data.get("ranking", [])) if x in run_of],
+                "why": text(data.get("ranking_why")),
+            })
 
-    models, key_rows = [], {name: {} for name in key["key"]}
+    by_model: dict[str, list[dict]] = {}
+    key_rows = {name: {} for name in key["key"]}  # key -> model id -> one cell per sitting
     for run in manifest["runs"]:
         run_dir = exam_dir / run["id"]
+        model_id = run.get("model", run["id"])
         try:
             answers = json.loads((run_dir / "answers.json").read_text())
         except (OSError, ValueError):
@@ -128,7 +146,8 @@ def main() -> int:
         marks = grade(key, answers)
         for row in marks["rows"]:
             kind = KEY_LABELS[row["key"]][1]
-            key_rows[row["key"]][run["id"]] = {"value": show(row["given"], kind), "verdict": row["verdict"]}
+            key_rows[row["key"]].setdefault(model_id, []).append(
+                {"sitting": run.get("sitting", 1), "value": show(row["given"], kind), "verdict": row["verdict"]})
 
         report = run_dir / "report.md"
         words = len(report.read_text(errors="replace").split()) if report.exists() else 0
@@ -156,17 +175,16 @@ def main() -> int:
                 "why": {c: text((entry.get("why") or {}).get(c), 400) for c, _ in CRITERIA},
             })
         counted = [j for j in by_judge if j["counted"]]
-        useful = {
-            "mean": mean([j["mean"] for j in counted]),
-            "judges_counted": len(counted),
-            "by_criterion": {c: mean([j["scores"][c] for j in counted]) for c, _ in CRITERIA},
-        }
-        models.append({
+        by_model.setdefault(model_id, []).append({
             **{k: run[k] for k in ("id", "name", "short", "company", "app", "effort", "minutes", "rules")},
             "sitting": run.get("sitting", 1),
-            "letter": next((letter for letter, run_id in letters.items() if run_id == run["id"]), None),
+            "letter": letter_of.get(run["id"]),
             "right": {k: marks[k] for k in ("right", "total", "share_right", "wrong", "missing")},
-            "useful": useful,
+            "useful": {
+                "mean": mean([j["mean"] for j in counted]),
+                "judges_counted": len(counted),
+                "by_criterion": {c: mean([j["scores"][c] for j in counted]) for c, _ in CRITERIA},
+            },
             "by_judge": by_judge,
             "comments": comments,
             "words": words,
@@ -174,23 +192,77 @@ def main() -> int:
             if report.exists() else None,
         })
 
+    models = []
+    for model_id, sat in by_model.items():
+        sat.sort(key=lambda s: s["sitting"])
+        first = sat[0]
+        models.append({
+            "id": model_id,
+            **{k: first[k] for k in ("name", "short", "company", "app", "effort")},
+            "sittings": sat,
+            "right": {"right": sum(s["right"]["right"] for s in sat),
+                      "total": sum(s["right"]["total"] for s in sat),
+                      "by_sitting": [s["right"]["right"] for s in sat]},
+            "useful": {**spread([s["useful"]["mean"] for s in sat]),
+                       "by_criterion": {c: mean([s["useful"]["by_criterion"][c] for s in sat])
+                                        for c, _ in CRITERIA}},
+            "minutes": spread([s["minutes"] for s in sat]),
+            "words": spread([s["words"] or None for s in sat]),
+            "rules": {"clean": all(s["rules"]["clean"] for s in sat)},
+        })
+    for m in models:
+        m["words"]["mean"] = round(m["words"]["mean"]) if m["words"]["mean"] else None
     models.sort(key=lambda m: (-(m["useful"]["mean"] or 0), -m["right"]["right"]))
+
+    # Head to head: for each pair of models, only the judges made by neither company, and how
+    # often they ranked the first model's report above the second's in the same sitting.
+    duels = []
+    for i, first in enumerate(models):
+        for second in models[i + 1:]:
+            above, total, neutral = 0, 0, []
+            for ranking in rankings:
+                judge = judges[ranking["judge"]]
+                if judge["company"] in (first["company"], second["company"]):
+                    continue
+                place = {run_id: n for n, run_id in enumerate(ranking["order"])}
+                a = next((place[s["id"]] for s in first["sittings"] if s["id"] in place), None)
+                b = next((place[s["id"]] for s in second["sittings"] if s["id"] in place), None)
+                if a is None or b is None:
+                    continue
+                total += 1
+                above += a < b
+                if judge["name"] not in neutral:
+                    neutral.append(judge["name"])
+            duels.append({"first": first["id"], "second": second["id"], "first_above": above,
+                          "of": total, "judges": neutral})
+
+    numbers = []
+    for name, spec in key["key"].items():
+        given = {}
+        for model_id, cells in key_rows[name].items():
+            given[model_id] = {"right": sum(c["verdict"] == "right" for c in cells), "of": len(cells),
+                               "value": next((c["value"] for c in cells if c["verdict"] == "right"), None),
+                               "off": [c for c in cells if c["verdict"] != "right"]}
+        numbers.append({"key": name, "label": KEY_LABELS[name][0],
+                        "expected": show(spec["value"], KEY_LABELS[name][1]), "given": given})
+
     out = {
         "exam": args.exam,
         "criteria": [{"id": c, "label": label} for c, label in CRITERIA],
         "judges": manifest["judges"],
         "sat_on": manifest.get("sat_on"),
-        "sittings_per_model": manifest.get("sittings_per_model", 1),
+        "sittings": sittings,
+        "sittings_per_model": len(sittings),
         "models": models,
-        "numbers": [{"key": name, "label": KEY_LABELS[name][0],
-                  "expected": show(spec["value"], KEY_LABELS[name][1]), "given": key_rows[name]}
-                 for name, spec in key["key"].items()],
+        "numbers": numbers,
         "rankings": rankings,
+        "duels": duels,
     }
     args.out.mkdir(parents=True, exist_ok=True)
     target = args.out / f"benchmark-{args.exam}.json"
     target.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-    print(f"wrote {target}: {len(models)} runs, {len(verdicts)} judges")
+    print(f"wrote {target}: {len(models)} models, {sum(len(m['sittings']) for m in models)} runs, "
+          f"{len(rankings)} judge rankings")
     return 0
 
 

@@ -25,7 +25,7 @@ It is a school exam. Every model sits the same past challenge, and we mark each 
 |---|---|
 | Exams | Pilot on 2017. Then 2012 and 2019. |
 | Models | Claude Fable 5.2, Claude Opus 5.5, GPT-6.3 Astra, Gemini 4 Neon. Grok 4.7 and Sonnet 5.5 can be added. |
-| Repeats | Pilot: one sitting per model. Full round: three sittings each, because the same model has good and bad days. |
+| Repeats | Pilot: one sitting per model. Full round: three sittings each, because the same model has good and bad days. BPIC 2017 has had its three. |
 | Room | Our own, built on T3 Code threads and the subscriptions we already have. |
 | Spending | None. |
 
@@ -56,3 +56,16 @@ The pilot ran on 14 Dec 2026: four models, one sitting each, BPIC 2017. The resu
 4. **Judges are not equally strict.** With same-company scores left out, each report is scored by a different pair of judges. Read the rankings beside the means. A fourth judge from a company with no entrant would fix this.
 5. **One pack per judge.** Each judge works in its own copy of the blind pack, away from the run folders, so it can see neither the names nor another judge's scores. `blind_pack.py` builds the packs.
 6. **A run is short.** Each model handed in within 10 to 17 minutes of a two-hour limit. Three sittings per model is cheap in time.
+
+## What the repeat sittings taught us about the method
+
+Two more sittings per model ran on 14 Dec 2026, so BPIC 2017 now has three. These lessons are about the method. The scores are on the command centre.
+
+1. **Three sittings were enough here.** No model's score moved more than 0.5 of 10 between sittings, and the order of the models barely changed. One sitting would have given the same order. Three showed it was not luck.
+2. **Run one sitting at a time.** All models sit side by side, and nothing else runs until they hand in. The judges start only after the last exam ends. Then every sitting has the same load on the machine and the times can be compared.
+3. **Judge each sitting on its own.** Fresh judges get that sitting's reports under new letters. `blind_pack.py --sitting <n>` builds the packs and refuses to overwrite letters that already have scores.
+4. **Compare pairs with neutral judges.** For two models, use only the judges made by neither company. `summarise.py` builds this head-to-head table. It avoids the problem that each report has a different pair of counted judges.
+5. **The judges' bias is stable too.** Each judge favoured its own company in every sitting. It is a property of the judge, not noise.
+6. **One rule check for all three apps.** `audit.py` finds a run's transcript from its worktree and lists web tools, subagents, package installs and paths outside the room, with the run's time and tokens. A flag is a line to read, not a verdict.
+7. **Keep model names away from the judges' folder.** A build of the command centre or a results file in the same checkout names every model. Remove them before a judge starts.
+8. **A second run of the same model finds different things.** In January, run the analyst more than once and pool the findings.

@@ -1,11 +1,12 @@
 """Build the folder one judge model works in: the reports under blind letters, and nothing else.
 
-    python3 -I benchmarks/exams/blind_pack.py bpic2017 --runs <runs dir> --room <exam room> \
+    python3 -I benchmarks/exams/blind_pack.py bpic2017 --sitting 2 --runs <runs dir> --room <exam room> \
         --winners <folder of winning PDFs> --out <packs dir> --judges claude gpt gemini
 
-Writes <packs dir>/pack-<judge>/ for each judge, all with the same letters, and
-<runs dir>/<exam>/judging/letters.json (letter -> run id). Keep <packs dir> away from the run
-folders: a judge that can see `opus-r1/report.md` next to `report-A.md` is not blind.
+Packs the reports of one sitting. Writes <packs dir>/pack-<judge>/ for each judge, all with the
+same letters, and <runs dir>/<exam>/judging/s<sitting>/letters.json (letter -> run id). It stops
+if that file exists: new letters would detach the scores already given. Keep <packs dir> away
+from the run folders: a judge that can see `opus-r1/report.md` next to `report-A.md` is not blind.
 
 Stdlib only. Run folders are read as data. Symlinks are skipped.
 """
@@ -51,6 +52,7 @@ def giveaways(folder: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("exam")
+    parser.add_argument("--sitting", type=int, required=True)
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--room", type=Path, required=True, help="exam room: data/, pyproject.toml, uv.lock")
     parser.add_argument("--winners", type=Path, required=True)
@@ -59,7 +61,15 @@ def main() -> int:
     args = parser.parse_args()
 
     exam_dir = args.runs / args.exam
-    run_ids = [r["id"] for r in json.loads((exam_dir / "runs.json").read_text())["runs"]]
+    judging = exam_dir / "judging" / f"s{args.sitting}"
+    if (judging / "letters.json").exists():
+        print(f"{judging / 'letters.json'} exists: sitting {args.sitting} is already packed", file=sys.stderr)
+        return 2
+    run_ids = [r["id"] for r in json.loads((exam_dir / "runs.json").read_text())["runs"]
+               if r.get("sitting", 1) == args.sitting]
+    if not run_ids:
+        print(f"no runs for sitting {args.sitting} in runs.json", file=sys.stderr)
+        return 2
     letters = [chr(ord("A") + i) for i in range(len(run_ids))]
     random.SystemRandom().shuffle(run_ids)
     mapping = dict(zip(letters, run_ids))
@@ -98,8 +108,8 @@ def main() -> int:
         shutil.copytree(master, pack)
     shutil.rmtree(master)
 
-    (exam_dir / "judging").mkdir(exist_ok=True)
-    (exam_dir / "judging" / "letters.json").write_text(json.dumps(mapping, indent=1) + "\n")
+    judging.mkdir(parents=True, exist_ok=True)
+    (judging / "letters.json").write_text(json.dumps(mapping, indent=1) + "\n")
     print(f"packs for {len(args.judges)} judges in {args.out}; {len(hits)} giveaway lines to remove by hand")
     return 1 if hits else 0
 

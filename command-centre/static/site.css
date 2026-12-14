@@ -323,6 +323,16 @@ blockquote p, .body blockquote p { font: italic 400 20px/1.42 var(--serif); colo
 .glance .facts-list a.fine { text-decoration: underline; text-decoration-color: var(--accent); }
 .glance li.handed { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .glance li.handed .actions { margin-top: 0; flex: none; }
+.board tbody td .fine, .sits td .fine { display: block; font: 400 12.5px/1.4 var(--sans); margin-top: 6px; }
+.sits td .fine { margin-top: 2px; }
+.crit tr.total th, .crit tr.total td { border-top: 1px solid var(--rule-strong); font-weight: 600; }
+.crit.order td { font-size: 14px; color: var(--ink-2); min-width: 190px; padding-left: 20px; }
+.fulltext.sitting summary .fine { font-weight: 400; }
+.fulltext.sitting h4 { margin-top: 22px; }
+.said dd ul { display: grid; gap: 6px; padding-left: 1.15em; }
+.ranks dd ul.plain { display: grid; gap: 6px; margin-top: 8px; font-size: 15.5px; }
+.glance h3 + .fine { margin-bottom: 8px; font-size: 13px; }
+.glance li.handed .btn { min-width: 44px; justify-content: center; }
 
 /* Tables */
 .scroll { overflow-x: auto; }

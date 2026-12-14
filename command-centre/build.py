@@ -184,18 +184,22 @@ def benchmark_view(files: list[dict], years: list[dict]) -> dict | None:
         marks = json.loads(marks_path.read_text())
         judges = {j["id"]: j for j in marks["judges"]}
         about = note.get("models", {})
+        run_names = {}
         for m in marks["models"]:
-            f = by_local.get(m.get("report_path") or "")
-            m["report"] = {"key": f["key"], "size": human_size(f["size"]), "name": Path(f["local"]).name,
-                           "pdf": False} if f else None
             m["verdict"] = about.get(m["id"], {}).get("verdict")
-            m["note"] = about.get(m["id"], {}).get("note")
-            for row in m["by_judge"] + m["comments"]:
-                row["judge_name"] = judges[row["judge"]]["name"]
+            for sat in m["sittings"]:
+                f = by_local.get(sat.get("report_path") or "")
+                sat["report"] = {"key": f["key"], "size": human_size(f["size"]), "name": Path(f["local"]).name,
+                                 "pdf": False} if f else None
+                run_names[sat["id"]] = m["short"] or m["name"]
+                for row in sat["by_judge"] + sat["comments"]:
+                    row["judge_name"] = judges[row["judge"]]["name"]
+        shorts = {m["id"]: m["short"] or m["name"] for m in marks["models"]}
+        for d in marks.get("duels", []):
+            d["first_name"], d["second_name"] = shorts[d["first"]], shorts[d["second"]]
         for r in marks.get("rankings", []):
             r["judge_name"] = judges[r["judge"]]["name"]
-            names = {m["id"]: m["name"] for m in marks["models"]}
-            r["order_names"] = [names[i] for i in r["order"] if i in names]
+            r["order_names"] = [run_names[i] for i in r["order"] if i in run_names]
         year = year_names.get(note["id"])
         exams.append({**marks, **{k: v for k, v in note.items() if k != "models"},
                       "year": year["year"] if year else None,
