@@ -1,0 +1,160 @@
+{
+ "exam": "bpic2012",
+ "key": {
+  "n_applications": {
+   "value": 13087,
+   "tolerance": 0
+  },
+  "n_applications_activated": {
+   "value": 2246,
+   "tolerance": 0
+  },
+  "n_applications_undecided": {
+   "value": 399,
+   "tolerance": 0
+  },
+  "q1_median_cycle_days_all": {
+   "value": 0.81,
+   "tolerance": 0.05
+  },
+  "q1_median_cycle_days_activated": {
+   "value": 14.49,
+   "tolerance": 0.25,
+   "accept": [
+    14.49,
+    14.44
+   ]
+  },
+  "q1_hands_on_hours_total": {
+   "value": 14357,
+   "tolerance": 431
+  },
+  "q2_top_resource": {
+   "value": "10972",
+   "accept": [
+    "10972"
+   ]
+  },
+  "q2_top_resource_activation_rate": {
+   "value": 0.7665,
+   "tolerance": 0.005
+  },
+  "q3_n_declined_without_work_item": {
+   "value": 3429,
+   "tolerance": 0
+  },
+  "q4_n_weekend_submissions": {
+   "value": 2305,
+   "tolerance": 0
+  },
+  "q4_n_applications_with_multiple_offers": {
+   "value": 1438,
+   "tolerance": 0
+  },
+  "q4_median_days_offer_sent_to_returned": {
+   "value": 9.0,
+   "tolerance": 0.25
+  },
+  "q4_activation_rate_requests_under_5000": {
+   "value": 0.0353,
+   "tolerance": 0.005
+  }
+ },
+ "context": {
+  "events": 262200,
+  "outcomes": {
+   "activated": 2246,
+   "declined": 7635,
+   "cancelled": 2807,
+   "undecided": 399
+  },
+  "activated_share_of_all": 0.1716,
+  "activated_share_of_decided": 0.177,
+  "median_cycle_days": {
+   "activated": 14.49,
+   "declined": 0.008,
+   "cancelled": 16.85
+  },
+  "median_days_submission_to_approval": 14.44,
+  "hands_on_hours_by_work_item": {
+   "W_Afhandelen leads": 1665,
+   "W_Beoordelen fraude": 42,
+   "W_Completeren aanvraag": 4002,
+   "W_Nabellen incomplete dossiers": 2417,
+   "W_Nabellen offertes": 3478,
+   "W_Valideren aanvraag": 2754
+  },
+  "work_item_starts": 71376,
+  "work_item_starts_paired": 71371,
+  "resources_ranked_by_activation_rate": [
+   {
+    "resource": "10972",
+    "handled": 771,
+    "activation_rate": 0.7665
+   },
+   {
+    "resource": "10138",
+    "handled": 1022,
+    "activation_rate": 0.7583
+   },
+   {
+    "resource": "11049",
+    "handled": 1245,
+    "activation_rate": 0.7245
+   },
+   {
+    "resource": "10789",
+    "handled": 369,
+    "activation_rate": 0.7236
+   },
+   {
+    "resource": "11029",
+    "handled": 365,
+    "activation_rate": 0.7068
+   }
+  ],
+  "resource_112": {
+   "handled": 13087,
+   "activation_rate": 0.1716,
+   "note": "112 records the automatic steps of every application, so its rate is the overall rate"
+  },
+  "events_without_resource": 18010,
+  "most_common_path": {
+   "path": [
+    "A_SUBMITTED",
+    "A_PARTLYSUBMITTED",
+    "A_DECLINED"
+   ],
+   "applications": 3429,
+   "share": 0.262
+  },
+  "distinct_paths_activity_names_all_rows": 4366,
+  "weekend_submissions_if_read_in_utc": 2314,
+  "applications_with_an_offer": 5015,
+  "activation_rate_one_offer": 0.43,
+  "activation_rate_multiple_offers": 0.4924,
+  "applications_with_offer_returned": 3254,
+  "activation_by_requested_amount": {
+   "under 5,000": {
+    "applications": 1842,
+    "activated_share": 0.0353
+   },
+   "5,000 to 9,999": {
+    "applications": 4398,
+    "activated_share": 0.1605
+   },
+   "10,000 to 19,999": {
+    "applications": 3749,
+    "activated_share": 0.2155
+   },
+   "20,000 to 34,999": {
+    "applications": 2106,
+    "activated_share": 0.2355
+   },
+   "35,000 and over": {
+    "applications": 992,
+    "activated_share": 0.1724
+   }
+  }
+ }
+}

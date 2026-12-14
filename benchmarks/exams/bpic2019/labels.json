@@ -1,0 +1,54 @@
+{
+ "n_purchase_documents": [
+  "Purchase documents in the log",
+  "count"
+ ],
+ "n_items": [
+  "Items in the log",
+  "count"
+ ],
+ "n_events_dated_before_2018": [
+  "Events dated before 2018",
+  "count"
+ ],
+ "q1_n_three_way_items_without_goods_receipt": [
+  "Q1 · Three-way items with no goods receipt",
+  "count"
+ ],
+ "q2_n_simple_items": [
+  "Q2 · Items with one receipt, one invoice, one payment",
+  "count"
+ ],
+ "q2_median_days_goods_receipt_to_invoice_receipt": [
+  "Q2 · Median days, goods receipt to invoice",
+  "days"
+ ],
+ "q2_median_days_invoice_receipt_to_clearing": [
+  "Q2 · Median days, invoice to payment",
+  "days"
+ ],
+ "q2_n_simple_items_invoice_before_goods_receipt": [
+  "Q2 · Simple items invoiced before the goods came",
+  "count"
+ ],
+ "q3_n_three_way_items_cleared_without_goods_receipt": [
+  "Q3 · Three-way items paid with no goods receipt",
+  "count"
+ ],
+ "q3_n_items_vendor_invoice_before_order": [
+  "Q3 · Items invoiced by the vendor before the order",
+  "count"
+ ],
+ "q3_n_items_invoiced_never_cleared": [
+  "Q3 · Items invoiced and not paid in the log",
+  "count"
+ ],
+ "q3_vendor_most_cancelled_invoice_receipts": [
+  "Q3 · Vendor with the most cancelled invoice receipts",
+  "text"
+ ],
+ "q3_n_documents_with_cancelled_invoice_receipt": [
+  "Q3 · Documents with a cancelled invoice receipt",
+  "count"
+ ]
+}

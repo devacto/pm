@@ -36,20 +36,6 @@ CRITERIA = [
     ("soundness", "Sound method"),
     ("clarity", "Clear to a manager"),
 ]
-KEY_LABELS = {
-    "n_applications": ("Applications in the log", "count"),
-    "n_offers": ("Offers in the log", "count"),
-    "q1_median_application_duration_days": ("Q1 · Median days per application", "days"),
-    "q1_mean_application_duration_days": ("Q1 · Mean days per application", "days"),
-    "q2_n_applications_with_completion_request": ("Q2 · Applications asked to complete", "count"),
-    "q2_acceptance_rate_no_completion_request": ("Q2 · Accepted, never asked", "share"),
-    "q2_acceptance_rate_with_completion_request": ("Q2 · Accepted, asked at least once", "share"),
-    "q2_hypothesis_supported": ("Q2 · Is the company's hypothesis supported?", "text"),
-    "q3_n_applications_with_multiple_offers": ("Q3 · Applications with two or more offers", "count"),
-    "q3_share_applications_with_multiple_offers": ("Q3 · Share with two or more offers", "share"),
-    "q3_acceptance_rate_single_offer": ("Q3 · Accepted, one offer", "share"),
-    "q3_acceptance_rate_multiple_offers": ("Q3 · Accepted, two or more offers", "share"),
-}
 
 
 def show(value, kind: str) -> str:
@@ -64,6 +50,8 @@ def show(value, kind: str) -> str:
         return f"{value * 100:.1f}%"
     if kind == "days":
         return f"{value:.1f}"
+    if kind == "days2":
+        return f"{value:.2f}"
     return str(value)
 
 
@@ -104,6 +92,8 @@ def main() -> int:
 
     exam_dir = args.runs / args.exam
     key = json.loads((HERE / args.exam / "answer_key.json").read_text())
+    # Label and kind (count, share, days, days2, text) of each key number, in the order of the answer key.
+    labels = json.loads((HERE / args.exam / "labels.json").read_text())
     manifest = json.loads((exam_dir / "runs.json").read_text())
     judges = {j["id"]: j for j in manifest["judges"]}
     sittings = sorted({run.get("sitting", 1) for run in manifest["runs"]})
@@ -145,7 +135,7 @@ def main() -> int:
             answers = {}
         marks = grade(key, answers)
         for row in marks["rows"]:
-            kind = KEY_LABELS[row["key"]][1]
+            kind = labels[row["key"]][1]
             key_rows[row["key"]].setdefault(model_id, []).append(
                 {"sitting": run.get("sitting", 1), "value": show(row["given"], kind), "verdict": row["verdict"]})
 
@@ -243,8 +233,8 @@ def main() -> int:
             given[model_id] = {"right": sum(c["verdict"] == "right" for c in cells), "of": len(cells),
                                "value": next((c["value"] for c in cells if c["verdict"] == "right"), None),
                                "off": [c for c in cells if c["verdict"] != "right"]}
-        numbers.append({"key": name, "label": KEY_LABELS[name][0],
-                        "expected": show(spec["value"], KEY_LABELS[name][1]), "given": given})
+        numbers.append({"key": name, "label": labels[name][0],
+                        "expected": show(spec["value"], labels[name][1]), "given": given})
 
     out = {
         "exam": args.exam,

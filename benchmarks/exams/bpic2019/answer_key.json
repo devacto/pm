@@ -1,0 +1,138 @@
+{
+ "exam": "bpic2019",
+ "key": {
+  "n_purchase_documents": {
+   "value": 76349,
+   "tolerance": 0
+  },
+  "n_items": {
+   "value": 251734,
+   "tolerance": 0
+  },
+  "n_events_dated_before_2018": {
+   "value": 318,
+   "tolerance": 0,
+   "accept": [
+    318
+   ]
+  },
+  "q1_n_three_way_items_without_goods_receipt": {
+   "value": 15179,
+   "tolerance": 0
+  },
+  "q2_n_simple_items": {
+   "value": 168895,
+   "tolerance": 0
+  },
+  "q2_median_days_goods_receipt_to_invoice_receipt": {
+   "value": 8.8,
+   "tolerance": 0.25
+  },
+  "q2_median_days_invoice_receipt_to_clearing": {
+   "value": 42.29,
+   "tolerance": 0.5
+  },
+  "q2_n_simple_items_invoice_before_goods_receipt": {
+   "value": 13647,
+   "tolerance": 0
+  },
+  "q3_n_three_way_items_cleared_without_goods_receipt": {
+   "value": 566,
+   "tolerance": 0
+  },
+  "q3_n_items_vendor_invoice_before_order": {
+   "value": 3693,
+   "tolerance": 0
+  },
+  "q3_n_items_invoiced_never_cleared": {
+   "value": 28086,
+   "tolerance": 0
+  },
+  "q3_vendor_most_cancelled_invoice_receipts": {
+   "value": "vendorID_0118",
+   "accept": [
+    "vendorID_0118"
+   ]
+  },
+  "q3_n_documents_with_cancelled_invoice_receipt": {
+   "value": 2989,
+   "tolerance": 0
+  }
+ },
+ "context": {
+  "events": 1595923,
+  "activities": 42,
+  "events_dated_before_2018": 318,
+  "events_dated_after_28_jan_2019": 9,
+  "earliest_timestamp": "1948-01-26 22:59:00+00:00",
+  "latest_timestamp": "2020-04-09 21:59:00+00:00",
+  "out_of_period_events_by_activity": {
+   "Vendor creates invoice": 292,
+   "Vendor creates debit memo": 28,
+   "Create Purchase Requisition Item": 7
+  },
+  "by_item_category": {
+   "3-way match, invoice before GR": {
+    "items": 221010,
+    "with_goods_receipt": 206474,
+    "with_invoice_receipt": 199564,
+    "with_clearing": 173698,
+    "simple_items": 161647,
+    "median_days_goods_receipt_to_invoice_receipt": 8.17,
+    "median_days_invoice_receipt_to_clearing": 43.0
+   },
+   "3-way match, invoice after GR": {
+    "items": 15182,
+    "with_goods_receipt": 14539,
+    "with_invoice_receipt": 11128,
+    "with_clearing": 9676,
+    "simple_items": 7248,
+    "median_days_goods_receipt_to_invoice_receipt": 23.23,
+    "median_days_invoice_receipt_to_clearing": 27.25
+   },
+   "Consignment": {
+    "items": 14498,
+    "with_goods_receipt": 13466,
+    "with_invoice_receipt": 0,
+    "with_clearing": 0,
+    "simple_items": 0,
+    "median_days_goods_receipt_to_invoice_receipt": null,
+    "median_days_invoice_receipt_to_clearing": null
+   },
+   "2-way match": {
+    "items": 1044,
+    "with_goods_receipt": 0,
+    "with_invoice_receipt": 687,
+    "with_clearing": 303,
+    "simple_items": 0,
+    "median_days_goods_receipt_to_invoice_receipt": null,
+    "median_days_invoice_receipt_to_clearing": null
+   }
+  },
+  "simple_items_mean_days": {
+   "goods_receipt_to_invoice_receipt": 17.2,
+   "invoice_receipt_to_clearing": 48.6
+  },
+  "simple_items_median_days_order_to_clearing": 76.92,
+  "three_way_items_first_clearing_before_first_goods_receipt": 89,
+  "share_of_events_by_batch_users": 0.0979,
+  "share_of_events_with_no_user": 0.2501,
+  "cancelled_invoice_receipts": {
+   "events": 7096,
+   "items": 6471
+  },
+  "vendors_by_cancelled_invoice_receipts": {
+   "vendorID_0118": 430,
+   "vendorID_0246": 266,
+   "vendorID_0136": 261,
+   "vendorID_0236": 250,
+   "vendorID_0119": 185
+  },
+  "items_invoiced_never_cleared_with_first_invoice_receipt_from_nov_2018": 24253,
+  "last_clear_invoice": "2019-01-18 13:31:00+00:00",
+  "items_with_price_change": 11224,
+  "items_with_quantity_change": 17590,
+  "items_with_payment_block_removed": 55839,
+  "items_deleted": 8839
+ }
+}

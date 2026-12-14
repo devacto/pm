@@ -1,0 +1,54 @@
+{
+ "n_applications": [
+  "Applications in the log",
+  "count"
+ ],
+ "n_applications_activated": [
+  "Applications activated",
+  "count"
+ ],
+ "n_applications_undecided": [
+  "Applications still undecided when the log ends",
+  "count"
+ ],
+ "q1_median_cycle_days_all": [
+  "Q1 · Median days, all applications",
+  "days2"
+ ],
+ "q1_median_cycle_days_activated": [
+  "Q1 · Median days, activated applications",
+  "days"
+ ],
+ "q1_hands_on_hours_total": [
+  "Q1 · Hours staff spent on work items",
+  "count"
+ ],
+ "q2_top_resource": [
+  "Q2 · Resource with the highest activation rate",
+  "text"
+ ],
+ "q2_top_resource_activation_rate": [
+  "Q2 · That resource's activation rate",
+  "share"
+ ],
+ "q3_n_declined_without_work_item": [
+  "Q3 · Declined with no human work",
+  "count"
+ ],
+ "q4_n_weekend_submissions": [
+  "Q4 · Submitted on a weekend, Dutch time",
+  "count"
+ ],
+ "q4_n_applications_with_multiple_offers": [
+  "Q4 · Applications with two or more offers",
+  "count"
+ ],
+ "q4_median_days_offer_sent_to_returned": [
+  "Q4 · Median days from offer sent to offer returned",
+  "days"
+ ],
+ "q4_activation_rate_requests_under_5000": [
+  "Q4 · Activated, requests under 5,000",
+  "share"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "n_applications": [
+  "Applications in the log",
+  "count"
+ ],
+ "n_offers": [
+  "Offers in the log",
+  "count"
+ ],
+ "q1_median_application_duration_days": [
+  "Q1 · Median days per application",
+  "days"
+ ],
+ "q1_mean_application_duration_days": [
+  "Q1 · Mean days per application",
+  "days"
+ ],
+ "q2_n_applications_with_completion_request": [
+  "Q2 · Applications asked to complete",
+  "count"
+ ],
+ "q2_acceptance_rate_no_completion_request": [
+  "Q2 · Accepted, never asked",
+  "share"
+ ],
+ "q2_acceptance_rate_with_completion_request": [
+  "Q2 · Accepted, asked at least once",
+  "share"
+ ],
+ "q2_hypothesis_supported": [
+  "Q2 · Is the company's hypothesis supported?",
+  "text"
+ ],
+ "q3_n_applications_with_multiple_offers": [
+  "Q3 · Applications with two or more offers",
+  "count"
+ ],
+ "q3_share_applications_with_multiple_offers": [
+  "Q3 · Share with two or more offers",
+  "share"
+ ],
+ "q3_acceptance_rate_single_offer": [
+  "Q3 · Accepted, one offer",
+  "share"
+ ],
+ "q3_acceptance_rate_multiple_offers": [
+  "Q3 · Accepted, two or more offers",
+  "share"
+ ]
+}
