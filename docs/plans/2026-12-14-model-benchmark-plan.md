@@ -35,7 +35,7 @@ We planned a one-day trial of Scale AI's AgentEnv. A read of its docs on 14 Dec 
 
 - Its agents reach their models through a LiteLLM proxy with pay-per-use keys. The docs do not describe signing in with a Claude, ChatGPT or Google subscription, and this machine has no API keys.
 - Its local Docker sandbox has no outbound allowlist, so it would not make the room any stricter than ours.
-- The framework itself is free (Apache-2.0). The cost would be model usage, which we cannot size until the pilot has run.
+- The framework itself is free (Apache-2.0). The cost would be model usage. Estimate from the pilot's measured tokens and list prices on 14 Dec 2026: about $2 to $7 per exam run, depending on the model.
 
 Revisit it if we want pay-per-use runs with a hard network block, which needs a remote sandbox provider.
 
@@ -45,3 +45,14 @@ Revisit it if we want pay-per-use runs with a hard network block, which needs a 
 - **The no-web rule is an instruction, checked afterwards.** It is not a technical block.
 - **We compare each model inside its own app.** That is what we would use in January, but it means the app is part of the result.
 - **One sitting is one sample.** The pilot can show large gaps, not small ones.
+
+## What the pilot taught us about the method
+
+The pilot ran on 14 Dec 2026: four models, one sitting each, BPIC 2017. The results are on the command centre under Benchmark. These are the lessons for the next exams.
+
+1. **Make the key numbers harder.** Every model matched all twelve, so the script told us nothing. The 2012 and 2019 papers need numbers with a trap in them, such as a rate that changes once censored cases or lifecycle rows are handled.
+2. **Judges that recompute claims are worth it.** The rubric asks each judge to recompute two claims per report from the log. That step found the errors that mattered, and three judges found the same one independently.
+3. **Judges favour their own company's report.** Each judge ranked its own company's reports higher than the other judges did. Keep the rule that such scores are shown but not counted.
+4. **Judges are not equally strict.** With same-company scores left out, each report is scored by a different pair of judges. Read the rankings beside the means. A fourth judge from a company with no entrant would fix this.
+5. **One pack per judge.** Each judge works in its own copy of the blind pack, away from the run folders, so it can see neither the names nor another judge's scores. `blind_pack.py` builds the packs.
+6. **A run is short.** Each model handed in within 10 to 17 minutes of a two-hour limit. Three sittings per model is cheap in time.
