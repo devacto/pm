@@ -200,6 +200,14 @@ def benchmark_view(files: list[dict], years: list[dict]) -> dict | None:
         for r in marks.get("rankings", []):
             r["judge_name"] = judges[r["judge"]]["name"]
             r["order_names"] = [run_names[i] for i in r["order"] if i in run_names]
+        # A model can have sat fewer times than the others, and a sitting can have fewer judges.
+        full = marks["sittings_per_model"]
+        marks["sat_fewer"] = [{"name": m["name"], "n": len(m["sittings"])}
+                              for m in marks["models"] if len(m["sittings"]) < full]
+        marks["judges_by_sitting"] = {
+            n: [j["name"] for j in marks["judges"]
+                if any(r["judge"] == j["id"] and r["sitting"] == n for r in marks.get("rankings", []))]
+            for n in marks["sittings"]}
         year = year_names.get(note["id"])
         exams.append({**marks, **{k: v for k, v in note.items() if k != "models"},
                       "year": year["year"] if year else None,
@@ -213,7 +221,8 @@ def benchmark_view(files: list[dict], years: list[dict]) -> dict | None:
     for e in exams:
         for m in e["models"]:
             row = board.setdefault(m["id"], {"id": m["id"], "name": m["name"], "app": m["app"], "cells": {}})
-            row["cells"][e["exam"]] = {"useful": m["useful"]["mean"], "minutes": m["minutes"]["mean"]}
+            row["cells"][e["exam"]] = {"useful": m["useful"]["mean"], "minutes": m["minutes"]["mean"],
+                                       "sat": len(m["sittings"]), "of": e["sittings_per_model"]}
     for row in board.values():
         scores = [c["useful"] for c in row["cells"].values() if c["useful"] is not None]
         row["mean"] = sum(scores) / len(scores) if scores else None

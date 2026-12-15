@@ -25,7 +25,7 @@ It is a school exam. Every model sits the same past challenge, and we mark each 
 |---|---|
 | Exams | Pilot on 2017. Then 2012 and 2019. |
 | Models | Claude Fable 5.2, Claude Opus 5.5, GPT-6.3 Astra, Gemini 4 Neon. Grok 4.7 and Sonnet 5.5 can be added. |
-| Repeats | Pilot: one sitting per model. Full round: three sittings each, because the same model has good and bad days. BPIC 2017 has had its three. BPIC 2012 and 2019 have had one each. |
+| Repeats | Pilot: one sitting per model. Full round: three sittings each, because the same model has good and bad days. All three exams have had their three. Sittings 2 and 3 of 2012 and 2019 ran on 15 Dec 2026 without Gemini 4 Neon, as entrant or as judge, because its credit had run out. |
 | Room | Our own, built on T3 Code threads and the subscriptions we already have. |
 | Spending | None. |
 
@@ -80,3 +80,17 @@ One sitting of each ran on 14 Dec 2026, with thirteen harder key numbers per pap
 4. **A bigger log changes the times.** On the 1.6 million events of 2019 the runs took from 11 to 61 minutes, against 10 to 18 on 2012. A fast report skipped the process models. Compare time next to what was handed in.
 5. **Do not collect cached data.** A run left 229 MB of pickled results in its `code/` folder. `collect.py` now skips pickles as well as Parquet files: they can be rebuilt from the code, and a pickle is not safe to open.
 6. **One room, one branch per exam.** Each exam is a branch of the exam room with no shared history, so a model cannot see another exam's paper or data. Labels for the key numbers live with the exam in `labels.json`.
+
+## What the 2012 and 2019 repeats taught us about the method
+
+Two more sittings of each exam ran on 15 Dec 2026, with three models and two judges. These lessons are about the method. The scores are on the command centre.
+
+1. **One sitting is not a result.** Lesson 1 of the 2017 repeats said one sitting would have given the same order. That held for 2017 only. On 2012 and 2019 the model that was first in sitting 1 was last in both later sittings, with the same judges. Three sittings is the least we should trust.
+2. **How much a model swings depends on the process.** The same model was steady on one log and moved by 3 points of 10 on another. Do not carry a model's spread from one exam to the next.
+3. **A panel needs a third company.** With two judges, each report has one counted judge, and no judge is neutral between the two companies. The head-to-head table then rests on sitting 1 alone for those pairs. Mark such sittings as provisional and add a third judge when one is free.
+4. **Packs can be rebuilt.** `blind_pack.py --sitting <n> --reuse-letters` rebuilds a sitting's packs with the saved letters, byte for byte. So a judge can be added later without sitting the exam again, and spare packs need not be kept.
+5. **Plan the judges around the usage window.** Four judges started together ran into the Codex five-hour limit and all failed. One judge used about 8% of a window and one 2019 exam run about 28%. Read the window from the Codex logs first, and start one judge alone before the rest.
+6. **Clean up after a failed judge.** A failed judge leaves half-written notes in its pack. Compare the pack with a fresh build before the next judge starts, so the new judge sees nothing from the old one.
+7. **The rule check counted some calls twice.** Claude Code can log one tool call twice. `audit.py` now counts each call once by its id. The earlier counts for the Claude Code runs were corrected. No finding changed.
+8. **Keep the judging folders small.** A judge left a 670 MB Python environment in its notes. Everything under `runs/` is uploaded with the command centre, so remove environments and caches before the build.
+9. **A fast, confident report can be wrong up front.** The reports that lost most had a wrong number in the summary, and a judge found it by recomputing. Both judges found it, the one from the author's own company included. Keep the recompute step, and in January have a second model recompute every headline number before a report goes out.

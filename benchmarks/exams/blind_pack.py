@@ -5,8 +5,10 @@
 
 Packs the reports of one sitting. Writes <packs dir>/pack-<judge>/ for each judge, all with the
 same letters, and <runs dir>/<exam>/judging/s<sitting>/letters.json (letter -> run id). It stops
-if that file exists: new letters would detach the scores already given. Keep <packs dir> away
-from the run folders: a judge that can see `opus-r1/report.md` next to `report-A.md` is not blind.
+if that file exists: new letters would detach the scores already given. To add a judge to a
+sitting that is already packed, pass --reuse-letters: the packs are built again with the saved
+letters. Keep <packs dir> away from the run folders: a judge that can see `opus-r1/report.md`
+next to `report-A.md` is not blind.
 
 Stdlib only. Run folders are read as data. Symlinks are skipped.
 """
@@ -58,21 +60,28 @@ def main() -> int:
     parser.add_argument("--winners", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--judges", nargs="+", required=True)
+    parser.add_argument("--reuse-letters", action="store_true",
+                        help="build the packs again with the letters already saved for this sitting")
     args = parser.parse_args()
 
     exam_dir = args.runs / args.exam
     judging = exam_dir / "judging" / f"s{args.sitting}"
-    if (judging / "letters.json").exists():
-        print(f"{judging / 'letters.json'} exists: sitting {args.sitting} is already packed", file=sys.stderr)
+    saved = judging / "letters.json"
+    if saved.exists() != args.reuse_letters:
+        print(f"{saved} exists: sitting {args.sitting} is already packed" if saved.exists()
+              else f"{saved} is missing: nothing to reuse", file=sys.stderr)
         return 2
-    run_ids = [r["id"] for r in json.loads((exam_dir / "runs.json").read_text())["runs"]
-               if r.get("sitting", 1) == args.sitting]
-    if not run_ids:
-        print(f"no runs for sitting {args.sitting} in runs.json", file=sys.stderr)
-        return 2
-    letters = [chr(ord("A") + i) for i in range(len(run_ids))]
-    random.SystemRandom().shuffle(run_ids)
-    mapping = dict(zip(letters, run_ids))
+    if args.reuse_letters:
+        mapping = json.loads(saved.read_text())
+    else:
+        run_ids = [r["id"] for r in json.loads((exam_dir / "runs.json").read_text())["runs"]
+                   if r.get("sitting", 1) == args.sitting]
+        if not run_ids:
+            print(f"no runs for sitting {args.sitting} in runs.json", file=sys.stderr)
+            return 2
+        letters = [chr(ord("A") + i) for i in range(len(run_ids))]
+        random.SystemRandom().shuffle(run_ids)
+        mapping = dict(zip(letters, run_ids))
 
     master = args.out / "_master"
     if master.exists():
@@ -108,8 +117,9 @@ def main() -> int:
         shutil.copytree(master, pack)
     shutil.rmtree(master)
 
-    judging.mkdir(parents=True, exist_ok=True)
-    (judging / "letters.json").write_text(json.dumps(mapping, indent=1) + "\n")
+    if not args.reuse_letters:
+        judging.mkdir(parents=True, exist_ok=True)
+        saved.write_text(json.dumps(mapping, indent=1) + "\n")
     print(f"packs for {len(args.judges)} judges in {args.out}; {len(hits)} giveaway lines to remove by hand")
     return 1 if hits else 0
 

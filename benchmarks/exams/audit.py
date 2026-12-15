@@ -104,7 +104,7 @@ class Audit:
     # One reader per app. Each records tools, flags, timestamps and tokens.
 
     def claude(self, path: Path) -> None:
-        usage = {}
+        usage, seen = {}, set()
         for row in rows(path):
             if (stamp := when(row.get("timestamp"))):
                 self.times.append(stamp)
@@ -115,6 +115,10 @@ class Audit:
             for part in content if isinstance(content, list) else []:
                 if not isinstance(part, dict) or part.get("type") != "tool_use":
                     continue
+                # The app can log one call twice, the second time with a `cd <room> &&` in front.
+                if part.get("id") in seen:
+                    continue
+                seen.add(part.get("id"))
                 name, args = part.get("name", "?"), part.get("input") or {}
                 self.tool(name)
                 for field in ("file_path", "path", "notebook_path"):
