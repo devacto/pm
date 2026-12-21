@@ -54,7 +54,7 @@
 {% if k.not_judged %}
 <section class="howto">
   <h2>Not ranked</h2>
-  <p>These tools gave us no real screen to judge, or have no interface of their own.</p>
+  <p>These tools gave us no real screen to judge, have no interface of their own, or joined the list after the judging.</p>
   <ul>{% for n in k.not_judged %}<li><a href="/tools/{{ n.tool.slug }}/">{{ n.tool.name }}</a>{% if n.why %}: {{ n.why }}{% endif %}</li>{% endfor %}</ul>
 </section>
 {% endif %}
