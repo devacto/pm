@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "macros.html" import basis %}
+{% from "tool_macros.html" import grade, src, figure, section_nav %}
+{% block title %}Best looking · Tools · pm command centre{% endblock %}
+{% block body_class %}tools looks{% endblock %}
+{% block main %}
+<header class="lead">
+  <p class="crumb"><a href="/tools/">All tools</a></p>
+  <h1>The best-looking process-mining tools</h1>
+  <p class="lede">{{ k.ranking | length }} tools ranked on their real screens alone. Taste is a judgement, so every score names its judges and their reasons.</p>
+  {{ section_nav(s, 'looks') }}
+</header>
+
+<section class="ledger" id="ranked" aria-labelledby="ranked-h">
+  <h2 id="ranked-h">Ranked on the screens, best first</h2>
+  {% if k.method %}<p class="note wide-note">{{ basis('our-reading') }} {{ k.method }}</p>{% endif %}
+  {% if k.criteria %}
+  <dl class="criteria">
+    {% for c in k.criteria %}<div><dt>{{ c.name }}</dt><dd>{{ c.what }}</dd></div>{% endfor %}
+  </dl>
+  {% endif %}
+  <ol class="looklist">
+    {% for r in k.ranking %}
+    <li class="look">
+      <div class="lookhead">
+        <span class="yr" aria-hidden="true">{{ r.rank }}</span>
+        <div>
+          <h3><a href="/tools/{{ r.tool.slug }}/">{{ r.tool.name }}</a></h3>
+          <p class="owner"><span class="fig">{{ '%.0f' | format(r.score) }}</span> out of 100 · {{ grade(r.tool) }}</p>
+          {% if r.verdict %}<p>{{ r.verdict }}</p>{% endif %}
+          {% if r.basis %}<p class="fine">Judged on {{ r.basis | lower }}</p>{% endif %}
+          {% if r.strengths %}<p class="fine"><b>Works:</b> {{ r.strengths | join('; ') }}.</p>{% endif %}
+          {% if r.flaws %}<p class="fine"><b>Does not:</b> {{ r.flaws | join('; ') }}.</p>{% endif %}
+          {% if r.judges %}
+          <ul class="plain judges">
+            {% for j in r.judges %}<li><span class="tag">{{ j.name }}</span> <span class="fig">{{ j.score }}</span>{% if j.note %} <span class="fine">{{ j.note }}</span>{% endif %}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </div>
+      {% if r.screen %}{{ figure(r.screen, lazy=loop.index > 1) }}{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% if k.lessons %}
+<section class="howto">
+  <h2>What the good ones share</h2>
+  <ul>{% for l in k.lessons %}<li>{{ l }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if k.not_judged %}
+<section class="howto">
+  <h2>Not ranked</h2>
+  <p>These tools gave us no real screen to judge, or have no interface of their own.</p>
+  <ul>{% for n in k.not_judged %}<li><a href="/tools/{{ n.tool.slug }}/">{{ n.tool.name }}</a>{% if n.why %}: {{ n.why }}{% endif %}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

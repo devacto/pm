@@ -1,8 +1,11 @@
 import { test, before } from "node:test";
 import assert from "node:assert/strict";
 import { SignJWT, generateKeyPair, exportJWK, createLocalJWKSet } from "jose";
+import { mkdtempSync, mkdirSync, writeFileSync, truncateSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { createApp, safeNext } from "../src/app.mjs";
-import { settingsLoader } from "../src/lambda.mjs";
+import { settingsLoader, loadSite } from "../src/lambda.mjs";
 
 const BASE = "https://centre.example";
 const CLIENT_ID = "client-123.apps.googleusercontent.com";
@@ -26,6 +29,10 @@ const site = {
     ["reports/bpic2012/winner/a.pdf", { type: "application/pdf", name: "a.pdf" }],
     ["data/raw/bpic2012/log.xes.gz", { type: "application/gzip", name: "log.xes.gz" }],
   ]),
+  shots: new Map([
+    ["/shots/celonis/overview.webp", { file: "/site/shots/celonis/overview.webp", type: "image/webp" }],
+    ["/shots/celonis/gone.png", { file: "/site/shots/celonis/gone.png", type: "image/png" }],
+  ]),
   templates: {
     signin: Buffer.from("signin next=__NEXT__"),
     denied: Buffer.from("denied __EMAIL__"),
@@ -33,6 +40,10 @@ const site = {
     notFound: Buffer.from("not found"),
   },
 };
+
+// What the fake disk holds. gone.png is listed in the site but is not here.
+const SHOT_BYTES = Buffer.from([0x52, 0x49, 0x46, 0x46, 0x00, 0xff, 0x80, 0x57, 0x45, 0x42, 0x50]);
+const disk = new Map([["/site/shots/celonis/overview.webp", SHOT_BYTES]]);
 
 function harness(overrides = {}) {
   const state = {
@@ -44,6 +55,7 @@ function harness(overrides = {}) {
     presigned: [],
     settingsFail: false,
     settingsCalls: [],
+    shotReads: [],
   };
   const app = createApp({
     baseUrl: BASE,
@@ -62,6 +74,11 @@ function harness(overrides = {}) {
     presign: async (key, opts) => {
       state.presigned.push({ key, ...opts });
       return `https://bucket.s3.example/${key}?sig=1`;
+    },
+    readFile: async (file) => {
+      state.shotReads.push(file);
+      if (!disk.has(file)) throw new Error(`ENOENT: ${file}`);
+      return disk.get(file);
     },
     ...overrides,
   });
@@ -409,6 +426,165 @@ test("pages: known paths render, unknown paths are 404, missing slash redirects"
   for (const path of ["/bpic/2099/", "/../etc/passwd", "/downloads.json", "/templates/signin.html"]) {
     assert.equal((await h.call(path, { cookies })).statusCode, 404, path);
   }
+});
+
+test("a signed-out request for a screenshot is sent to sign-in and learns nothing", async () => {
+  const h = harness();
+  const there = await h.call("/shots/celonis/overview.webp");
+  assert.equal(there.statusCode, 302);
+  assert.equal(there.headers.location, "/signin?next=%2Fshots%2Fcelonis%2Foverview.webp");
+  assert.equal(there.body, "");
+  assert.equal(there.isBase64Encoded, undefined);
+  assert.equal(there.headers["cache-control"], "no-store");
+  // A screenshot that does not exist gets the same answer, so the two cannot be told apart.
+  const missing = await h.call("/shots/celonis/missing.webp");
+  assert.equal(missing.statusCode, 302);
+  assert.equal(missing.headers.location, "/signin?next=%2Fshots%2Fcelonis%2Fmissing.webp");
+  assert.deepEqual(h.state.shotReads, [], "nothing is read from disk for a stranger");
+});
+
+test("a signed-in request gets the screenshot, cached only in that person's browser", async () => {
+  const h = harness();
+  const { cookies } = await signIn(h);
+  const res = await h.call("/shots/celonis/overview.webp", { cookies });
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.headers["content-type"], "image/webp");
+  assert.equal(res.headers["cache-control"], "private, max-age=3600");
+  assert.equal(res.isBase64Encoded, true);
+  assert.deepEqual(Buffer.from(res.body, "base64"), SHOT_BYTES);
+  assert.equal(res.headers["x-content-type-options"], "nosniff");
+  assert.match(res.headers["content-security-policy"], /img-src 'self' data:/);
+  assert.ok(res.headers["strict-transport-security"]);
+  assert.deepEqual(h.state.shotReads, ["/site/shots/celonis/overview.webp"]);
+});
+
+test("an unknown screenshot is a 404", async () => {
+  const h = harness();
+  const { cookies } = await signIn(h);
+  for (const path of ["/shots/celonis/missing.webp", "/shots/celonis/", "/shots/", "/shots", "/shots/celonis/overview.webp/", "/shots/celonis/OVERVIEW.webp"]) {
+    const res = await h.call(path, { cookies });
+    assert.equal(res.statusCode, 404, path);
+    assert.equal(res.body, "not found", path);
+    assert.equal(res.headers["cache-control"], "no-store", path);
+  }
+  assert.deepEqual(h.state.shotReads, []);
+});
+
+test("a screenshot path with .. or encoded traversal is a 404 and never reaches the disk", async () => {
+  const h = harness();
+  const { cookies } = await signIn(h);
+  const paths = [
+    "/shots/../downloads.json",
+    "/shots/celonis/../celonis/overview.webp",
+    "/shots/celonis/../../templates/signin.html",
+    "/shots/%2e%2e/downloads.json",
+    "/shots/..%2f..%2fdownloads.json",
+    "/shots/celonis%2f..%2fcelonis%2foverview.webp",
+    "/shots/celonis/%2e%2e/%2e%2e/templates/signin.html",
+    "/shots/%252e%252e/downloads.json",
+    "/shots/..\\..\\downloads.json",
+    "/shots//site/shots/celonis/overview.webp",
+    "/shots/celonis/overview.webp%00",
+    "/shots/%E0%A4%A",
+  ];
+  for (const path of paths) {
+    const res = await h.call(path, { cookies });
+    assert.equal(res.statusCode, 404, path);
+    assert.equal(res.isBase64Encoded, undefined, path);
+  }
+  assert.deepEqual(h.state.shotReads, [], "only a path in the list is ever read");
+});
+
+test("a listed screenshot that cannot be read is a 404", async () => {
+  const h = harness();
+  const { cookies } = await signIn(h);
+  const res = await h.call("/shots/celonis/gone.png", { cookies });
+  assert.equal(res.statusCode, 404);
+  assert.equal(res.body, "not found");
+  assert.equal(res.headers["cache-control"], "no-store");
+});
+
+test("someone removed from the list gets no more screenshots", async () => {
+  const h = harness();
+  const { cookies } = await signIn(h);
+  assert.equal((await h.call("/shots/celonis/overview.webp", { cookies })).statusCode, 200);
+  h.state.allowed = new Set(["someone-else@example.com"]);
+  const res = await h.call("/shots/celonis/overview.webp", { cookies });
+  assert.equal(res.statusCode, 302);
+  assert.equal(res.headers.location, "/signin?next=%2Fshots%2Fcelonis%2Foverview.webp");
+  assert.equal(res.body, "");
+  assert.equal(h.state.shotReads.length, 1, "the second request reads nothing");
+});
+
+test("a screenshot can only be fetched with GET", async () => {
+  const h = harness();
+  const { cookies } = await signIn(h);
+  for (const method of ["POST", "PUT", "DELETE", "HEAD"]) {
+    const res = await h.call("/shots/celonis/overview.webp", { method, cookies });
+    assert.equal(res.statusCode, 405, method);
+    assert.equal(res.isBase64Encoded, undefined, method);
+  }
+  assert.equal((await h.call("/shots/celonis/overview.webp", { method: "POST" })).statusCode, 405);
+  assert.deepEqual(h.state.shotReads, []);
+});
+
+/** Write the smallest site loadSite accepts into a new temporary folder. */
+function siteOnDisk(t) {
+  const root = mkdtempSync(join(tmpdir(), "pm-site-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  mkdirSync(join(root, "pages"));
+  writeFileSync(join(root, "pages", "index.html"), "<h1>home</h1>");
+  mkdirSync(join(root, "static"));
+  writeFileSync(join(root, "static", "site.css"), "body{}");
+  writeFileSync(join(root, "downloads.json"), "{}");
+  mkdirSync(join(root, "templates"));
+  for (const name of ["signin.html", "denied.html", "error.html", "404.html"]) writeFileSync(join(root, "templates", name), name);
+  return root;
+}
+
+test("the site loads with no screenshots when there is no shots folder", (t) => {
+  const root = siteOnDisk(t);
+  const loaded = loadSite(root);
+  assert.ok(loaded.shots instanceof Map);
+  assert.equal(loaded.shots.size, 0);
+  assert.equal(loaded.pages.size, 1);
+});
+
+test("the site lists screenshots by path, leaves out other files and anything over 4 MB", (t) => {
+  const root = siteOnDisk(t);
+  const dir = join(root, "shots", "celonis");
+  mkdirSync(dir, { recursive: true });
+  for (const name of ["overview.webp", "detail.png", "photo.jpg", "scan.jpeg", "notes.html", "vector.svg", "script.js", "noextension"]) {
+    writeFileSync(join(dir, name), "x");
+  }
+  // Sparse files: the size is what counts, and nothing this large needs to be written.
+  writeFileSync(join(dir, "limit.webp"), "");
+  truncateSync(join(dir, "limit.webp"), 4 * 1024 * 1024);
+  writeFileSync(join(dir, "huge.webp"), "");
+  truncateSync(join(dir, "huge.webp"), 4 * 1024 * 1024 + 1);
+
+  const warnings = [];
+  t.mock.method(console, "warn", (...args) => warnings.push(args.join(" ")));
+  const { shots, assets } = loadSite(root);
+
+  assert.deepEqual([...shots.keys()].sort(), [
+    "/shots/celonis/detail.png",
+    "/shots/celonis/limit.webp",
+    "/shots/celonis/overview.webp",
+    "/shots/celonis/photo.jpg",
+    "/shots/celonis/scan.jpeg",
+  ]);
+  assert.deepEqual(shots.get("/shots/celonis/overview.webp"), { file: join(dir, "overview.webp"), type: "image/webp" });
+  assert.equal(shots.get("/shots/celonis/detail.png").type, "image/png");
+  assert.equal(shots.get("/shots/celonis/photo.jpg").type, "image/jpeg");
+  assert.equal(shots.get("/shots/celonis/scan.jpeg").type, "image/jpeg");
+  // The bytes stay on disk until someone asks for them.
+  for (const entry of shots.values()) assert.deepEqual(Object.keys(entry).sort(), ["file", "type"]);
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /huge\.webp/);
+  assert.match(warnings[0], /4 MB/);
+  // Screenshots are private: none of them becomes a public /static/ file.
+  assert.deepEqual([...assets.keys()], ["/static/site.css"]);
 });
 
 test("sign-out needs a POST from this site", async () => {

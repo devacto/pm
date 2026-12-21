@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% from "macros.html" import basis, icon %}
+{% from "tool_macros.html" import grade, src, thumb, section_nav %}
+{% block title %}Process-mining tools · pm command centre{% endblock %}
+{% block body_class %}tools{% endblock %}
+{% block main %}
+<header class="lead">
+  <h1>{{ s.headline }}</h1>
+  {% if s.lede %}<p class="lede">{{ s.lede }}</p>{% endif %}
+  <p class="tally">
+    <span><b>{{ s.counts.tools }}</b> tools</span>
+    <span><b>{{ s.counts.screens }}</b> screenshots, <b>{{ s.counts.real }}</b> of them real screens</span>
+    <span><b>{{ s.counts.ran }}</b> run on our own machine</span>
+    <span><b>{{ s.counts.none }}</b> with no real screen to be had</span>
+  </p>
+  {{ section_nav(s, 'index') }}
+</header>
+
+{% if s.summary or s.findings %}
+<section class="brief toolbrief" aria-label="Summary">
+  <div class="wins">
+    <h2>What the landscape looks like</h2>
+    <p class="note">{{ basis('our-reading') }} Drawn from the tool pages below{% if s.researched %}, researched {{ s.researched }}{% endif %}. Each tool page gives its sources.</p>
+    {% for p in s.summary %}<p class="para">{{ p }}</p>{% endfor %}
+  </div>
+  {% if s.for_us %}
+  <aside class="targets" aria-labelledby="forus-h">
+    <h2 id="forus-h">What it means for the tool we build</h2>
+    <ol class="forus">
+      {% for c in s.for_us %}
+      <li><b>{{ c.claim }}</b>{% if c.detail %} <span>{{ c.detail }}</span>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </aside>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if s.findings %}
+<section class="more-wins" aria-label="Findings">
+  <ol class="patterns">
+    {% for c in s.findings %}
+    <li>
+      <h3>{{ c.claim }}</h3>
+      {% if c.detail %}<p>{{ c.detail }}</p>{% endif %}
+      {% if c.tools %}<p class="seen">See {% for t in c.tools %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+<section class="ledger" id="open" aria-labelledby="open-h">
+  <h2 id="open-h">Who shows their product, and who hides it</h2>
+  <p class="note wide-note">We tried to get real screens of every tool without talking to anyone in sales. The grade says how far we got. A tool's page says exactly what we tried.</p>
+  <div class="grades">
+    {% for g in s.grades %}
+    <div class="gradecol">
+      <h3><span class="grade grade-{{ g.grade | lower }}"><b>{{ g.grade }}</b>{{ g.label }}</span> <span class="count">{{ g.tools | length }}</span></h3>
+      <p class="fine">{{ g.meaning }}</p>
+      <ul class="plain names">
+        {% for t in g.tools %}<li><a href="/tools/{{ t.slug }}/">{{ t.name }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% for g in s.groups %}
+<section class="ledger group" id="{{ g.key }}" aria-labelledby="{{ g.key }}-h">
+  <h2 id="{{ g.key }}-h">{{ g.label }} <span class="count">{{ g.tools | length }}</span></h2>
+  <p class="note wide-note">{{ g.blurb }}</p>
+  <ul class="plates">
+    {% for t in g.tools %}
+    <li class="plate">
+      {{ thumb(t) }}
+      <h3><a href="/tools/{{ t.slug }}/">{{ t.name }}</a></h3>
+      <p class="where">{% if t.maker.place %}{{ t.maker.place | truncate(44, true, '…') }}{% endif %}{% if t.maker.founded %}{% if t.maker.place %} · {% endif %}{{ t.maker.founded | truncate(12, true, '') }}{% endif %}</p>
+      {% if t.one_line %}<p class="line">{{ t.one_line }}</p>{% endif %}
+      <p class="marks">{{ grade(t) }} <span class="tier tier-{{ t.tier }}">{{ t.tier_label }}</span></p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<section class="ledger" id="compare" aria-labelledby="compare-h">
+  <h2 id="compare-h">Side by side</h2>
+  <p class="note wide-note">Raw numbers, as read on the day shown on each tool's page. A blank means we found no figure, not that it is zero. Reddit counts posts in the last year that name the tool; Hacker News counts stories ever.</p>
+  <div class="scroll">
+  <table class="compare">
+    <thead>
+      <tr><th>Tool</th><th>Since</th><th>Where</th><th>Openness</th><th>Screens</th><th class="num">GitHub stars</th><th class="num">Downloads / month</th><th class="num">LinkedIn</th><th class="num">X</th><th class="num">Reddit</th><th class="num">HN</th><th>Reviews</th></tr>
+    </thead>
+    <tbody>
+      {% for t in s.tools %}
+      <tr>
+        <th><a href="/tools/{{ t.slug }}/">{{ t.name }}</a><span class="fine">{{ t.tier_label }}</span></th>
+        <td class="fig">{{ (t.maker.founded or '') | truncate(10, true, '') }}</td>
+        <td>{{ (t.maker.place or '') | truncate(34, true, '…') }}</td>
+        <td>{{ grade(t) }}</td>
+        <td class="fig">{{ t.real_screens }}<span class="fine"> of {{ t.screens | length }} real</span></td>
+        <td class="num">{{ (t.col.stars or '') | truncate(18, true, '…') }}</td>
+        <td class="num">{{ (t.col.downloads or '') | truncate(18, true, '…') }}</td>
+        <td class="num">{{ (t.col.linkedin or '') | truncate(18, true, '…') }}</td>
+        <td class="num">{{ (t.col.x or '') | truncate(18, true, '…') }}</td>
+        <td class="num">{{ t.col.reddit if t.col.reddit is not none else '' }}</td>
+        <td class="num">{{ t.col.hn if t.col.hn is not none else '' }}</td>
+        <td class="rev">{{ (t.col.reviews or t.col.gartner or '') | truncate(46, true, '…') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if s.field and s.field.read %}
+  <p class="aside-read"><b>What practitioners talk about.</b> {{ s.field.read }}{% if s.field.subreddit and s.field.subscribers %} <span class="fine">{{ s.field.subreddit }} has {{ s.field.subscribers }} subscribers.</span>{% endif %}</p>
+  {% endif %}
+</section>
+
+{% if s.left_out %}
+<section class="ledger" id="left-out" aria-labelledby="left-h">
+  <h2 id="left-h">Left out, and why</h2>
+  <ul class="leftout">
+    {% for x in s.left_out %}
+    <li><b>{% if x.url %}<a href="{{ x.url }}" rel="noreferrer noopener">{{ x.name }}</a>{% else %}{{ x.name }}{% endif %}</b> <span>{{ x.why }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if s.method %}
+<section class="howto" id="method">
+  <h2>How this was put together</h2>
+  {% for p in s.method %}<p>{{ p }}</p>{% endfor %}
+</section>
+{% endif %}
+{% endblock %}

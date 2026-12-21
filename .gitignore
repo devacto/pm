@@ -25,3 +25,7 @@ command-centre/.team.lock/
 # Exam runs: what each model handed in and how it was marked. Private, like the research files.
 benchmarks/exams/runs/
 command-centre/content/benchmark*.json
+# Tools section: research text and screenshots are private, like the challenge research
+command-centre/content/tools*.json
+command-centre/content/tools/
+command-centre/shots/

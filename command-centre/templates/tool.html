@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+{% from "macros.html" import basis, icon %}
+{% from "tool_macros.html" import grade, src, figure, kind %}
+{% block title %}{{ t.name }} · Tools · pm command centre{% endblock %}
+{% block body_class %}tool{% endblock %}
+{% block main %}
+<header class="lead">
+  <p class="crumb"><a href="/tools/">All tools</a></p>
+  <h1>{{ t.name }}</h1>
+  {% if t.one_line %}<p class="sub">{{ t.one_line }}</p>{% endif %}
+  <p class="marks">{{ grade(t) }} <span class="tier tier-{{ t.tier }}">{{ t.tier_label }}</span> <span class="tag">{{ t.group_label }}</span>{% if t.website %} <a class="btn" href="{{ t.website }}" rel="noreferrer noopener">{{ icon('go') }}{{ t.website | host }}</a>{% endif %}</p>
+</header>
+
+<section class="gallery" id="screens" aria-labelledby="screens-h">
+  <h2 id="screens-h">What it looks like</h2>
+  {% if t.screens %}
+  <p class="note wide-note">
+    {{ t.screens | length }} screen{{ 's' if t.screens | length != 1 }}: {% for label, n in t.screen_kinds %}{{ n }} {{ label }}{% if not loop.last %}, {% endif %}{% endfor %}.
+    {% if t.real_screens == 0 %}<b>None of these is a real screen of the product.</b>{% endif %}
+    Select a picture to open it full size.
+  </p>
+  <div class="shots">
+    {% for sc in t.screens %}{{ figure(sc, lazy=loop.index > 2) }}{% endfor %}
+  </div>
+  {% else %}
+  <p class="noshot">We could not obtain a single screen of this product. {{ t.grade_reason or '' }}</p>
+  {% endif %}
+</section>
+
+<div class="frame">
+<nav class="rail" aria-label="On this page">
+  <ol>
+    <li><a href="#screens">What it looks like</a></li>
+    <li><a href="#open">How open it is</a></li>
+    {% if t.run %}<li><a href="#run">Our own run</a></li>{% endif %}
+    <li><a href="#apart">What sets it apart</a></li>
+    <li><a href="#who">Who builds it</a></li>
+    <li><a href="#backing">Who backs it</a></li>
+    <li><a href="#known">How well known it is</a></li>
+    <li><a href="#customers">Customers and events</a></li>
+    <li><a href="#tech">How it works</a></li>
+    {% if t.lessons %}<li><a href="#lessons">What we take from it</a></li>{% endif %}
+    <li><a href="#sources">Sources and gaps</a></li>
+  </ol>
+</nav>
+
+<article class="body">
+<section id="open">
+  <h2>How open it is</h2>
+  <p class="summary">{{ t.grade }}: {{ t.grade_label | lower }}.</p>
+  {% if t.grade_reason %}<p>{{ t.grade_reason }}</p>{% endif %}
+  <dl class="facts openfacts">
+    <div><dt>Source code</dt><dd>{% if t.source_code %}{{ src(t.source_code, t.source_code | replace('https://', '')) }}{% else %}Not public{% endif %}</dd></div>
+    <div><dt>Try it</dt><dd>{% if t.try_it.how %}{{ t.try_it.how }}{% if t.try_it.needs_sales %} <span class="tag bad">needs sales</span>{% endif %} {{ src(t.try_it.url) }}{% else %}No way found{% endif %}</dd></div>
+    <div><dt>Documentation</dt><dd>{% if t.docs_public is none %}Not established{% elif t.docs_public %}Public{% else %}Not public{% endif %}</dd></div>
+    <div><dt>Pricing</dt><dd>{% if t.pricing.summary %}{{ t.pricing.summary }} {{ src(t.pricing.source) }}{% elif t.pricing_public is none %}Not established{% elif t.pricing_public %}Public{% else %}Not public{% endif %}</dd></div>
+  </dl>
+</section>
+
+{% if t.run %}
+<section id="run">
+  <h2>{% if t.run.ran %}We ran it ourselves{% else %}We tried to run it{% endif %}</h2>
+  {% if t.run.summary %}<p>{{ t.run.summary }}</p>{% endif %}
+  <dl class="facts">
+    {% if t.run.version %}<div><dt>Version</dt><dd>{{ t.run.version }}</dd></div>{% endif %}
+    {% if t.run.log_used %}<div><dt>Data</dt><dd>{{ t.run.log_used }}</dd></div>{% endif %}
+    <div><dt>Screens</dt><dd>{{ t.run.screens }} of our own, shown first above</dd></div>
+  </dl>
+  {% if t.run.blockers %}
+  <h3>What got in the way</h3>
+  <ul>{% for b in t.run.blockers %}<li>{{ b }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if t.run.steps %}
+  <details class="fulltext">
+    <summary>The steps we took</summary>
+    <ol class="steps cmds">{% for st in t.run.steps %}<li><code>{{ st }}</code></li>{% endfor %}</ol>
+  </details>
+  {% endif %}
+</section>
+{% endif %}
+
+<section id="apart">
+  <h2>What sets it apart</h2>
+  {% if t.apart %}
+  <ul class="reasons">
+    {% for p in t.apart %}<li><p>{{ p.point }}</p>{% if p.source %}<p class="prov">{{ src(p.source) }}</p>{% endif %}</li>{% endfor %}
+  </ul>
+  {% else %}<p>Nothing recorded.</p>{% endif %}
+  {% if t.weak %}
+  <h3>Where it is weak</h3>
+  <ul class="reasons">
+    {% for p in t.weak %}<li><p>{{ p.point }}</p>{% if p.source %}<p class="prov">{{ src(p.source) }}</p>{% endif %}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+<section id="who">
+  <h2>Who builds it</h2>
+  {% if t.maker.status %}<p>{{ t.maker.status }}</p>{% endif %}
+  {% if t.people %}
+  <ul class="people">
+    {% for p in t.people %}
+    <li>
+      <p><b>{{ p.name }}</b>{% if p.role %}, {{ p.role }}{% endif %}</p>
+      {% if p.from %}<p class="fine">{{ p.from }}</p>{% endif %}
+      <p class="links">
+        {% if p.x %}<a class="btn" href="{{ p.x }}" rel="noreferrer noopener">X {{ p.x_handle or '' }}</a>{% else %}<span class="held">No X account found</span>{% endif %}
+        {% if p.linkedin %}<a class="btn" href="{{ p.linkedin }}" rel="noreferrer noopener">LinkedIn</a>{% endif %}
+        {{ src(p.source) }}
+      </p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p>No named people were found.</p>{% endif %}
+</section>
+
+<section id="backing">
+  <h2>Who backs it</h2>
+  {% if t.backing.summary %}<p>{{ t.backing.summary }}</p>{% else %}<p>Nothing was found on who funds it.</p>{% endif %}
+  {% if t.backing.total_raised or t.backing.last_valuation or t.backing.investors %}
+  <dl class="facts">
+    {% if t.backing.total_raised %}<div><dt>Raised</dt><dd>{{ t.backing.total_raised }}</dd></div>{% endif %}
+    {% if t.backing.last_valuation %}<div><dt>Valuation</dt><dd>{{ t.backing.last_valuation }}</dd></div>{% endif %}
+    {% if t.backing.investors %}<div><dt>Investors</dt><dd>{{ t.backing.investors | join(', ') }}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+  {% if t.backing.rounds %}
+  <dl class="answers rounds">
+    {% for r in t.backing.rounds %}
+    <div><dt>{{ r.date or '' }}</dt><dd>{{ r.what }}{% if r.led_by %}, led by {{ r.led_by }}{% endif %} {{ src(r.source) }}</dd></div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+  {% if t.backing.source %}<p class="prov">{{ src(t.backing.source) }}</p>{% endif %}
+</section>
+
+<section id="known">
+  <h2>How well known it is</h2>
+  <p><b>{{ t.tier_label }}.</b> {{ t.tier_reason or '' }} {{ basis('our-reading') }}</p>
+  {% if t.signals %}
+  <div class="scroll">
+  <table class="signals">
+    <thead><tr><th>Signal</th><th>Figure</th><th>Read on</th><th>Where</th></tr></thead>
+    <tbody>
+      {% for g in t.signals %}
+      <tr><th>{{ g.metric }}{% if g.note %}<span class="fine">{{ g.note }}</span>{% endif %}</th><td class="fig">{{ g.value }}</td><td class="hash">{{ g.as_of or '' }}</td><td>{{ src(g.source) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+  {% if t.social %}
+  <h3>What people say</h3>
+  <dl class="facts social">
+    <div><dt>Reddit</dt><dd>{% if t.social.reddit_posts is not none %}{{ t.social.reddit_posts }} post{{ 's' if t.social.reddit_posts != 1 }} naming it in the last year.{% else %}Not measured.{% endif %} {{ t.social.reddit_read or '' }}
+      {% if t.social.reddit_top %}<ul class="plain">{% for r in t.social.reddit_top %}<li>{% if r.url %}<a href="{{ r.url }}" rel="noreferrer noopener">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %} <span class="fine">{% if r.where %}r/{{ r.where | replace('r/', '') }} · {% endif %}{% if r.score %}{{ r.score }} points{% endif %}</span></li>{% endfor %}</ul>{% endif %}</dd></div>
+    <div><dt>Hacker News</dt><dd>{% if t.social.hn_stories is not none %}{{ t.social.hn_stories }} stor{{ 'ies' if t.social.hn_stories != 1 else 'y' }}.{% else %}Not measured.{% endif %}
+      {% if t.social.hn_top %}<ul class="plain">{% for r in t.social.hn_top %}<li>{% if r.url %}<a href="{{ r.url }}" rel="noreferrer noopener">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %} <span class="fine">{% if r.score %}{{ r.score }} points{% endif %}</span></li>{% endfor %}</ul>{% endif %}</dd></div>
+    <div><dt>X</dt><dd>{% if t.social.x_handle %}{{ t.social.x_handle }}{% if t.social.x_followers is not none %}, {{ '{:,}'.format(t.social.x_followers) }} followers{% endif %}{% elif t.col.x %}See the X row in the signals above.{% else %}No account confirmed.{% endif %}</dd></div>
+    {% if t.social.last30 %}<div><dt>Last 30 days</dt><dd>{{ t.social.last30 }} {% for u in t.social.last30_sources[:3] %}{{ src(u) }} {% endfor %}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+  {% if t.analysts %}
+  <h3>Analysts</h3>
+  <ul class="reasons">
+    {% for a in t.analysts %}<li><p><b>{{ a.placement or 'Named' }}</b> in {{ a.report }}</p><p class="prov">{% if a.basis %}<span class="held">Basis: {{ a.basis }}</span>{% endif %} {{ src(a.source) }}</p></li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+<section id="customers">
+  <h2>Customers and events</h2>
+  {% if t.users %}<p><b>The maker's own figure:</b> {{ t.users.value }}{% if t.users.as_of %} <span class="fine">({{ t.users.as_of }})</span>{% endif %} {{ src(t.users.source) }}</p>{% else %}<p>The maker publishes no number of users or customers that we could find.</p>{% endif %}
+  {% if t.customers %}
+  <h3>Named customers</h3>
+  <ul class="chips">{% for c in t.customers %}<li>{% if c.source %}<a href="{{ c.source }}" rel="noreferrer noopener">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+  <h3>Conferences</h3>
+  {% if t.conferences %}
+  <ul class="reasons">
+    {% for c in t.conferences %}<li><p><b>{{ c.name }}</b>{% if c.where %}, {{ c.where }}{% endif %}</p>{% if c.when %}<p class="fine">{{ c.when }}</p>{% endif %}{% if c.source %}<p class="prov">{{ src(c.source) }}</p>{% endif %}</li>{% endfor %}
+  </ul>
+  {% else %}<p>No conference or user event was found.</p>{% endif %}
+</section>
+
+<section id="tech">
+  <h2>How it works</h2>
+  {% if t.technology.summary %}<p>{{ t.technology.summary }}</p>{% endif %}
+  <dl class="facts">
+    <div><dt>Object-centric</dt><dd>{{ t.technology.object_centric or 'Nothing found' }}</dd></div>
+    <div><dt>AI</dt><dd>{{ t.technology.ai or 'Nothing found' }}</dd></div>
+    <div><dt>Runs</dt><dd>{{ t.technology.deployment or 'Not stated' }}</dd></div>
+  </dl>
+  {% if t.technology.source %}<p class="prov">{{ src(t.technology.source) }}</p>{% endif %}
+</section>
+
+{% if t.lessons %}
+<section id="lessons">
+  <h2>What we take from it</h2>
+  <ul>{% for l in t.lessons %}<li>{{ l }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<section id="sources">
+  <h2>Sources and gaps</h2>
+  {% if t.sources %}
+  <ul class="sources">
+    {% for so in t.sources %}<li><b>{{ so.label }}</b><br>{{ src(so.url, so.url | replace('https://', '') | replace('http://', '') | truncate(64, true, '…')) }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if t.gaps %}
+  <h3>What we could not find</h3>
+  <ul>{% for g in t.gaps %}<li>{{ g }}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+</article>
+
+<aside class="glance" aria-label="At a glance">
+  <h2>At a glance</h2>
+  <ul class="plain facts-list">
+    {% if t.product %}<li><span class="fine">Product</span>{{ t.product }}</li>{% endif %}
+    {% if t.maker.company %}<li><span class="fine">Maker</span>{{ t.maker.company }}</li>{% endif %}
+    {% if t.maker.hq %}<li><span class="fine">Where</span>{{ t.maker.hq }}</li>{% endif %}
+    {% if t.maker.founded %}<li><span class="fine">Since</span>{{ t.maker.founded }}</li>{% endif %}
+    {% if t.maker.employees %}<li><span class="fine">People</span>{{ t.maker.employees.value }}{% if t.maker.employees.as_of %} ({{ t.maker.employees.as_of }}){% endif %}</li>{% endif %}
+    {% if t.licence %}<li><span class="fine">Licence</span>{{ t.licence }}</li>{% endif %}
+    {% if t.backing.total_raised %}<li><span class="fine">Raised</span>{{ t.backing.total_raised }}</li>{% endif %}
+    {% if t.users %}<li><span class="fine">Users, by its own count</span>{{ t.users.value }}</li>{% endif %}
+  </ul>
+  <h3>Screens</h3>
+  <p>{{ t.real_screens }} real, {{ (t.screens | length) - t.real_screens }} mock-up or web page.{% if t.run and t.run.ran %} {{ t.run.screens }} are from our own run.{% endif %}</p>
+  {% if t.website or t.source_code %}
+  <h3>Go to</h3>
+  <ul class="plain">
+    {% if t.website %}<li>{{ src(t.website) }}</li>{% endif %}
+    {% if t.source_code %}<li>{{ src(t.source_code, t.source_code | replace('https://', '')) }}</li>{% endif %}
+  </ul>
+  {% endif %}
+</aside>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% from "macros.html" import basis %}
+{% from "tool_macros.html" import src, figure, section_nav %}
+{% block title %}What users value · Tools · pm command centre{% endblock %}
+{% block body_class %}tools features{% endblock %}
+{% block main %}
+<header class="lead">
+  <p class="crumb"><a href="/tools/">All tools</a></p>
+  <h1>What users of process-mining tools value most</h1>
+  <p class="lede">Ranked by how often users praise each capability in their own reviews and forum posts{% if f.reviews_read %}: {{ f.reviews_read }} reviews read{% if f.threads %}, plus {{ f.threads }} forum threads{% endif %}{% endif %}. Each one comes with the screens that show it done well.</p>
+  {{ section_nav(s, 'features') }}
+</header>
+
+{% if f.order %}
+<section class="more-wins buildorder" id="order" aria-labelledby="order-h">
+  <h2 id="order-h">What to build, in this order</h2>
+  <p class="note wide-note">{{ basis('our-reading') }} Our own order for the tool we are building. It weighs what users praise, what they complain about and what the open tools lack. The evidence for each line is in the ranking below.</p>
+  <ol class="patterns">
+    {% for o in f.order %}
+    <li>
+      <h3>{{ o.name }}</h3>
+      {% if o.why %}<p>{{ o.why }}</p>{% endif %}
+      {% if o.features %}<p class="seen">Evidence: {% for x in o.features %}<a href="#{{ x.id }}">{{ x.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+<section class="ledger" id="ranked" aria-labelledby="ranked-h">
+  <h2 id="ranked-h">The features, most valued first</h2>
+  {% if f.method %}<p class="note wide-note">{{ basis('our-reading') }} {{ f.method }}</p>{% endif %}
+  <ol class="feats">
+    {% for x in f.features %}
+    <li class="feat" id="{{ x.id }}">
+      <span class="yr" aria-hidden="true">{{ x.rank }}</span>
+      <div class="ask">
+        <h3>{{ x.name }}</h3>
+        <p class="owner">
+          {% if x.status %}<span class="tag{% if x.status == 'table-stakes' %} need{% endif %}">{{ {'table-stakes': 'Must have', 'differentiator': 'Sets a tool apart', 'emerging': 'Coming up'}.get(x.status, x.status) }}</span>{% endif %}
+          {% if x.praise is not none %}<span class="fig">{{ x.praise }}</span> praise{% endif %}{% if x.complaints is not none %} · <span class="fig">{{ x.complaints }}</span> complaint{{ 's' if x.complaints != 1 }}{% endif %}
+        </p>
+        {% if x.praise is not none %}
+        <svg class="meter" viewBox="0 0 100 4" preserveAspectRatio="none" role="img" aria-label="{{ x.share }} percent of the most-praised feature"><rect class="track" width="100" height="4"/><rect class="fill" width="{{ x.share }}" height="4"/></svg>
+        {% endif %}
+        {% if x.what %}<p>{{ x.what }}</p>{% endif %}
+        {% if x.why %}<p>{{ x.why }}</p>{% endif %}
+        {% if x.survey %}<p class="fine">The review site's own summary: {{ x.survey }}</p>{% endif %}
+        {% if x.advice %}<p class="forus-line"><b>For our tool.</b> {{ x.advice }}</p>{% endif %}
+      </div>
+      <div class="won">
+        {% for q in x.quotes[:3] %}
+        <blockquote><p>{{ q.text }}</p><footer class="fine">{% if q.tool %}<a href="/tools/{{ q.tool.slug }}/">{{ q.tool.name }}</a> user{% if q.site %}, {{ q.site }}{% endif %}{% elif q.site %}{{ q.site }} user{% else %}A user{% endif %}{% if q.date %}, {{ q.date }}{% endif %} {{ src(q.url) }}</footer></blockquote>
+        {% endfor %}
+        {% if x.best %}
+        <p class="best"><b>Who does it best, by users' account</b></p>
+        <ul class="plain bestlist">
+          {% for b in x.best %}<li>{% if b.tool %}<a href="/tools/{{ b.tool.slug }}/">{{ b.tool.name }}</a>{% else %}{{ b.name }}{% endif %}{% if b.why %}: {{ b.why }}{% endif %} {{ src(b.source) }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% if x.screens %}
+      <div class="featshots">
+        {% for sc in x.screens %}{{ figure(sc, tool=sc.tool) }}{% endfor %}
+      </div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% if f.complaints %}
+<section class="ledger" id="complaints" aria-labelledby="complaints-h">
+  <h2 id="complaints-h">What users complain about most</h2>
+  <p class="note wide-note">Each complaint is an opening for a new tool.</p>
+  <ol class="feats complaints">
+    {% for c in f.complaints %}
+    <li class="feat">
+      <span class="yr" aria-hidden="true">{{ c.rank }}</span>
+      <div class="ask">
+        <h3>{{ c.name }}</h3>
+        <p class="owner">{% if c.mentions is not none %}<span class="fig">{{ c.mentions }}</span> mention{{ 's' if c.mentions != 1 }}{% endif %}{% if c.tools %} · {% for t in c.tools %}<a href="/tools/{{ t.slug }}/">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+        {% if c.say %}<p>{{ c.say }}</p>{% endif %}
+        {% if c.opening %}<p class="forus-line"><b>Our opening.</b> {{ c.opening }}</p>{% endif %}
+      </div>
+      <div class="won">
+        {% for q in c.quotes[:2] %}
+        <blockquote><p>{{ q.text }}</p><footer class="fine">{% if q.tool %}<a href="/tools/{{ q.tool.slug }}/">{{ q.tool.name }}</a> user{% if q.site %}, {{ q.site }}{% endif %}{% elif q.site %}{{ q.site }} user{% else %}A user{% endif %} {{ src(q.url) }}</footer></blockquote>
+        {% endfor %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+<section class="howto" id="method">
+  <h2>What this rests on</h2>
+  {% if f.by_site %}<p>Items coded after the relevance filter, by source: {% for site, n in f.by_site %}{{ site }} {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+  {% if f.surveys %}
+  <ul>{% for sv in f.surveys %}<li>{{ sv.name }}{% if sv.year %} ({{ sv.year }}){% endif %}{% if sv.n %}, {{ sv.n }} respondents{% endif %} {{ src(sv.url) }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if f.unreached %}
+  <h3>What we could not reach</h3>
+  <ul>{% for u in f.unreached %}<li>{{ u }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if f.sources %}
+  <h3>Sources</h3>
+  <ul class="sources">{% for so in f.sources %}<li><b>{{ so.label }}</b><br>{{ src(so.url, so.url | replace('https://', '') | truncate(64, true, '…')) }}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+{% endblock %}

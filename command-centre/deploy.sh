@@ -35,6 +35,8 @@ rm -rf "$here/build/lambda" && mkdir -p "$here/build/lambda"
   --banner:js="import{createRequire}from'node:module';const require=createRequire(import.meta.url);")
 mkdir -p "$here/build/lambda/site"
 cp -R "$here/dist/pages" "$here/dist/static" "$here/dist/templates" "$here/dist/downloads.json" "$here/build/lambda/site/"
+# Screenshots for the Tools section. The app serves them only to signed-in people.
+if [ -d "$here/dist/shots" ]; then cp -R "$here/dist/shots" "$here/build/lambda/site/"; fi
 (cd "$here/build/lambda" && rm -f ../lambda.zip && zip -qr ../lambda.zip .)
 echo "bundle: $(du -h "$here/build/lambda.zip" | cut -f1)"
 

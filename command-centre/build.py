@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["jinja2>=3.1"]
+# dependencies = ["jinja2>=3.1", "pillow>=11"]
 # ///
 """Build the command centre site.
 
@@ -8,7 +8,8 @@
     uv run command-centre/build.py --check    # validate the content files only
     uv run command-centre/build.py --release  # as the first, but stop if a challenge page copy is missing
 
-Inputs: catalog/bpic.json, command-centre/content/*.json, the two manifests, and the files on disk.
+Inputs: catalog/bpic.json, command-centre/content/*.json, the two manifests, the screenshots in
+command-centre/shots/, and the files on disk.
 Outputs: command-centre/inventory.json (every file that goes to S3) and command-centre/dist/.
 
 Researched text comes from PDFs and web pages we do not control, so every value is HTML-escaped
@@ -29,6 +30,8 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
+import tools_view
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 DIST = HERE / "dist"
@@ -44,8 +47,10 @@ SOURCES = [
     (HERE / "archive", "archive", True),
     (REPO / "benchmarks" / "exams" / "runs", "exams", True),  # what each model handed in, and its marks
     (CONTENT, "content", False),  # backup only: not offered as a download
+    (HERE / "shots", "shots", False),  # backup only: pages show them through the app, behind the sign-in
 ]
-SKIP_NAMES = {".DS_Store", "MANIFEST.json", "SCHEMA.md", "RESEARCH_BRIEF.md"}
+SHOTS = HERE / "shots"
+SKIP_NAMES = {".DS_Store", "MANIFEST.json", "SCHEMA.md", "RESEARCH_BRIEF.md", "TOOLS_SCHEMA.md", "TOOLS_BRIEF.md"}
 # The list that says which saved page belongs to which source. Backed up with the research so
 # the archive can be put back together from the bucket alone.
 ARCHIVE_MANIFEST = HERE / "archive" / "MANIFEST.json"
@@ -401,11 +406,16 @@ def main() -> int:
     catalog = json.loads((REPO / "catalog" / "bpic.json").read_text())
     content = load_content()
     problems = check_content(content, [y["year"] for y in catalog["years"]])
+    tools, tool_problems = tools_view.load_tools(CONTENT, SHOTS)
+    problems += tool_problems
+    # A release without the Tools section is a mistake, so a checkout that lacks the private
+    # tool files stops here, like a year without its content file.
+    problems += tools_view.check_section(CONTENT, tools) if tools else ["tools: no content file"]
     blocking = [p for p in problems if not (args.allow_missing and p.endswith("no content file"))]
     for p in problems:
         print(("warn: " if p not in blocking else "error: ") + p, file=sys.stderr)
     if args.check:
-        print(f"{len(content)} content files, {len(problems)} problems")
+        print(f"{len(content)} content files, {len(tools)} tool files, {len(problems)} problems")
         return 1 if problems else 0
     if blocking:
         return 1
@@ -426,6 +436,7 @@ def main() -> int:
         lstrip_blocks=True,
     )
     env.tests["url"] = is_url
+    env.filters["host"] = tools_view.host
 
     # Every outside address we hold our own copy of. Pages link to the copy first, so they keep
     # working if the original disappears. A copy saved for the same year wins.
@@ -443,10 +454,12 @@ def main() -> int:
         return next((c for c in found if c["year"] == year), found[0] if found else None)
 
     benchmark = benchmark_view(files, years)
+    section = tools_view.section_view(CONTENT, tools) if tools else None
 
     env.globals["copy_of"] = copy_of
     env.globals.update(
         has_benchmark=benchmark is not None,
+        has_tools=section is not None,
         basis_label=BASIS_LABEL,
         nav_years=sorted(y["year"] for y in years),
         built=date.today().strftime("%-d %b %Y"),
@@ -490,13 +503,28 @@ def main() -> int:
         write(f"pages/bpic/{y['year']}/index.html", "challenge.html", y=y, current=y["year"])
     if benchmark:
         write("pages/benchmark/index.html", "benchmark.html", b=benchmark, current="benchmark")
+    shot_bytes = 0
+    if section:
+        write("pages/tools/index.html", "tools.html", s=section, current="tools")
+        for t in tools:
+            write(f"pages/tools/{t['slug']}/index.html", "tool.html", t=t, s=section, current="tools")
+        if section["features"]:
+            write("pages/tools/features/index.html", "tool_features.html", s=section, f=section["features"], current="tools")
+        if section["looks"]:
+            write("pages/tools/looks/index.html", "tool_looks.html", s=section, k=section["looks"], current="tools")
+        shot_bytes = tools_view.copy_shots(tools, SHOTS, DIST)
+        if shot_bytes > tools_view.SHOT_BUDGET:
+            print(f"error: screenshots take {human_size(shot_bytes)}; the Lambda bundle allows {human_size(tools_view.SHOT_BUDGET)}",
+                  file=sys.stderr)
+            return 1
     for name in ("signin", "denied", "error", "404"):
         write(f"templates/{name}.html", f"{name}.html", current=None)
 
     (DIST / "downloads.json").write_text(json.dumps(
         {f["key"]: {"type": f["type"], "name": Path(f["key"]).name} for f in downloadable}, indent=0) + "\n")
 
-    print(f"built {len(years)} challenge pages, {len(downloadable)} downloadable files ({totals['size']}) -> {DIST.relative_to(REPO)}")
+    print(f"built {len(years)} challenge pages, {len(tools)} tool pages with {human_size(shot_bytes)} of screenshots, "
+          f"{len(downloadable)} downloadable files ({totals['size']}) -> {DIST.relative_to(REPO)}")
     return 0
 
 

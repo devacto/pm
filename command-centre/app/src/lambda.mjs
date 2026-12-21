@@ -2,7 +2,7 @@
 // clients into the app in app.mjs.
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { dirname, join, relative, extname } from "node:path";
+import { dirname, join, relative, resolve, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRemoteJWKSet } from "jose";
 import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
@@ -21,6 +21,16 @@ const TYPES = {
   ".png": "image/png",
   ".ico": "image/x-icon",
 };
+// Screenshots have their own list so that adding a type here never opens it under /static/.
+const SHOT_TYPES = {
+  ".webp": "image/webp",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+};
+// A Function URL answers with at most 6 MB and base64 adds a third, so a larger image could
+// never be sent. It is left out when the site loads instead of failing when someone asks for it.
+const SHOT_MAX_BYTES = 4 * 1024 * 1024;
 
 function walk(dir) {
   const out = [];
@@ -30,6 +40,27 @@ function walk(dir) {
     else out.push(full);
   }
   return out;
+}
+
+/**
+ * List the screenshots under `dir` by the path a page asks for them with. Only the list is kept:
+ * there can be 40 MB of images, so each is read from disk when it is asked for.
+ */
+function listShots(dir) {
+  const shots = new Map();
+  // A site built before there were screenshots has no such folder.
+  if (!statSync(dir, { throwIfNoEntry: false })?.isDirectory()) return shots;
+  for (const file of walk(dir)) {
+    const type = SHOT_TYPES[extname(file).toLowerCase()];
+    if (!type) continue;
+    const path = "/shots/" + relative(dir, file).split("\\").join("/");
+    if (statSync(file).size > SHOT_MAX_BYTES) {
+      console.warn(`screenshot left out, it is over 4 MB and could not be sent: ${path}`);
+      continue;
+    }
+    shots.set(path, { file: resolve(file), type });
+  }
+  return shots;
 }
 
 /** Load the built site from disk into memory. Requests are answered from these maps, never from a path built out of user input. */
@@ -50,6 +81,7 @@ export function loadSite(root) {
   return {
     pages,
     assets,
+    shots: listShots(join(root, "shots")),
     downloads,
     templates: {
       signin: template("signin.html"),

@@ -1,8 +1,9 @@
-// The whole web app: Google sign-in, session checks, page serving and download links.
-// Everything it talks to (settings, Google, S3 signing, the clock) is passed in, so the
+// The whole web app: Google sign-in, session checks, page serving, screenshots and download links.
+// Everything it talks to (settings, Google, S3 signing, the disk, the clock) is passed in, so the
 // tests run the real request handling against fakes. There is no development bypass here.
 
 import { createHmac, createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { readFile as readFromDisk } from "node:fs/promises";
 import { jwtVerify } from "jose";
 
 const SESSION_COOKIE = "__Host-pm_session";
@@ -107,13 +108,14 @@ function cookie(name, value, maxAge) {
  * @param {object} deps
  * @param {string} deps.baseUrl       Public https origin of the site. Comes from deployment settings, never from a request.
  * @param {() => Promise<{allowedEmails:Set<string>, googleClientId:string, googleClientSecret:string, sessionKey:string}>} deps.getSettings
- * @param {object} deps.site          { pages: Map<path, Buffer>, assets: Map<path, {body:Buffer,type:string}>, downloads: Map<key, {type,name}>, templates: {signin, denied, error, notFound} }
+ * @param {object} deps.site          { pages: Map<path, Buffer>, assets: Map<path, {body:Buffer,type:string}>, shots: Map<path, {file:string,type:string}>, downloads: Map<key, {type,name}>, templates: {signin, denied, error, notFound} }
  * @param {(key:string, opts:{inline:boolean,type:string,name:string}) => Promise<string>} deps.presign
  * @param {Function} deps.jwks        Key resolver for Google's signing keys (jose).
  * @param {typeof fetch} deps.fetch
+ * @param {(file:string) => Promise<Buffer>} [deps.readFile]  Reads one screenshot. Only ever given a `file` from `site.shots`.
  * @param {() => number} [deps.now]   Milliseconds.
  */
-export function createApp({ baseUrl, getSettings, site, presign, jwks, fetch: fetchFn, now = Date.now }) {
+export function createApp({ baseUrl, getSettings, site, presign, jwks, fetch: fetchFn, readFile = readFromDisk, now = Date.now }) {
   if (!/^https:\/\/[a-z0-9.-]+(:\d+)?$/.test(baseUrl)) {
     throw new Error("baseUrl must be an https origin without a path");
   }
@@ -235,6 +237,27 @@ export function createApp({ baseUrl, getSettings, site, presign, jwks, fetch: fe
     return redirect(url);
   }
 
+  async function shot(path) {
+    // The request path is only a key into the list made when the site was loaded. It is never
+    // turned into a file name, so "..", encoded or not, can only miss.
+    const entry = site.shots.get(path);
+    if (!entry) return html(404, site.templates.notFound.toString("utf8"));
+    let bytes;
+    try {
+      bytes = await readFile(entry.file);
+    } catch (err) {
+      console.error("screenshot could not be read:", path, err.message);
+      return html(404, site.templates.notFound.toString("utf8"));
+    }
+    return {
+      // private: a screenshot may be kept by the browser of the person who was allowed to see it,
+      // but never by a cache shared between people.
+      ...respond(200, { "content-type": entry.type, "cache-control": "private, max-age=3600" }),
+      body: bytes.toString("base64"),
+      isBase64Encoded: true,
+    };
+  }
+
   return async function handle(req) {
     const { method, path } = req;
 
@@ -297,6 +320,10 @@ export function createApp({ baseUrl, getSettings, site, presign, jwks, fetch: fe
       }
       return download(req, key);
     }
+
+    // Screenshots are research like the pages they sit on, so they are served down here, after
+    // the session check, and not from /static/.
+    if (path.startsWith("/shots/")) return shot(path);
 
     const page = site.pages.get(path) || site.pages.get(`${path}/`);
     if (!page) return html(404, site.templates.notFound.toString("utf8"));

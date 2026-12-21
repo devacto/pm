@@ -1,0 +1,38 @@
+{# Shared pieces of the Tools pages. #}
+
+{% macro grade(t) -%}
+<span class="grade grade-{{ t.grade | lower }}"><b>{{ t.grade }}</b>{{ t.grade_label }}</span>
+{%- endmacro %}
+
+{# A plain outside link, shown as the site it leads to. #}
+{% macro src(u, label=none) -%}
+{% if u is url %}<a class="src" href="{{ u }}" rel="noreferrer noopener">{{ label or (u | host) }}</a>{% endif %}
+{%- endmacro %}
+
+{% macro kind(s) -%}
+<span class="kind kind-{{ s.kind }}">{{ s.kind_label }}</span>
+{%- endmacro %}
+
+{# One screenshot at reading size. The picture links to itself so it can be opened full size. #}
+{% macro figure(s, lazy=true, tool=none) -%}
+<figure class="shot{% if s.tall %} tall{% endif %}">
+  <a href="{{ s.src }}" aria-label="Open this screenshot full size"><img src="{{ s.src }}" width="{{ s.w }}" height="{{ s.h }}" alt="{{ s.caption }}"{% if lazy %} loading="lazy"{% endif %} decoding="async"></a>
+  <figcaption>{{ kind(s) }}{% if tool %} <a class="of" href="/tools/{{ s.slug }}/">{{ tool }}</a>{% endif %} <span>{{ s.caption }}</span> {{ src(s.source) }}</figcaption>
+</figure>
+{%- endmacro %}
+
+{# The small picture used in lists. An empty frame says plainly that we have no real screen. #}
+{% macro thumb(t) -%}
+{% if t.lead %}<span class="thumb{% if not t.lead.real %} unreal{% endif %}"><img src="{{ t.lead.thumb }}" width="640" height="480" alt="" loading="lazy" decoding="async"></span>
+{% else %}<span class="thumb none">No screen obtained</span>{% endif %}
+{%- endmacro %}
+
+{% macro section_nav(s, here) -%}
+<nav class="jump" aria-label="Tools section">
+  <a href="/tools/"{% if here == 'index' %} aria-current="page"{% endif %}>All {{ s.counts.tools }} tools</a>
+  {% if s.features %}<a href="/tools/features/"{% if here == 'features' %} aria-current="page"{% endif %}>What users value</a>{% endif %}
+  {% if s.looks %}<a href="/tools/looks/"{% if here == 'looks' %} aria-current="page"{% endif %}>Best looking</a>{% endif %}
+  <a href="/tools/#open">Who shows their product</a>
+  <a href="/tools/#compare">Side by side</a>
+</nav>
+{%- endmacro %}
