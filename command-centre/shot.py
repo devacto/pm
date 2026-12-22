@@ -10,7 +10,9 @@
     uv run command-centre/shot.py image <url-or-file> <out.webp>
     uv run command-centre/shot.py video <url> <out.webp> --at SECONDS
 
-`page` opens the address in this machine's Chrome (headless) and saves what a visitor sees.
+`page` opens the address in a headless browser and saves what a visitor sees. It uses this
+machine's Chrome when there is one, and otherwise Playwright's own Chromium
+(`uv run --with playwright playwright install chromium`, once).
 `image` fetches a picture the vendor publishes (or reads a local file) and converts it.
 `video` saves one frame of a public video, through yt-dlp and ffmpeg.
 
@@ -62,11 +64,24 @@ def save(img: Image.Image, out: Path) -> None:
     print(f"{out}  {img.width}x{img.height}  {buf.tell() / 1000:.0f} kB  q{quality}")
 
 
+def launch(p):
+    """Chrome if it is installed, otherwise the Chromium that Playwright downloads."""
+    try:
+        return p.chromium.launch(channel="chrome", headless=True)
+    except Exception:
+        pass
+    try:
+        return p.chromium.launch(headless=True)
+    except Exception as err:
+        sys.exit("error: no browser to take the screenshot with. Install one with: "
+                 f"uv run --with playwright playwright install chromium ({type(err).__name__})")
+
+
 def page(args) -> None:
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome", headless=True)
+        browser = launch(p)
         ctx = browser.new_context(
             viewport={"width": args.width, "height": args.height}, user_agent=UA, locale="en-US",
             color_scheme="dark" if args.dark else "light", device_scale_factor=1,
