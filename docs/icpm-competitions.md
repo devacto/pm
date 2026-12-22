@@ -43,11 +43,17 @@ Method note: web search + page fetches summarized by a small model. Items marked
 - Official call for challenge PROVIDERS: opened 1 May 2026, proposals due 30 May, notification 15 Jun, dataset/brief finalised 30 Sep 2026, remote hackathon 1-31 Jan 2027, final pitches Feb 2027 at ICPM 2027 Industry Day. "Modeled on the ICPM 2025 Hackathon."
 - Data format: XES, CSV or Parquet, minimum case id/activity/timestamp; English data dictionary + 1-3 page process context + 3-8 business questions. Data may not be redistributed beyond team/hackathon period.
 - Industry chairs / contact: Asif Khaleel (Shell), Francesco Calimeri (Univ. Calabria), Paolo Ceravolo (Univ. Milan); ICPM-2027-industry@unical.it
-- NOT FOUND: which challenge(s) were selected, participant registration link, team size rules, prizes, judging criteria for 2027 (expect the 2025 criteria). Prizes: only "sponsored awards, prizes" mentioned as negotiable with chairs.
-- Checked 2026-12-09: there is still no participant call or team sign-up page. The hackathon URL redirects to the call for challenge providers.
+- Participant call, published by mid-December 2026 at the same URL that used to hold the provider call (https://icpmconference.org/2027/icpm-2027-hackathon-call-for-challengeproposals/, checked 2026-12-23). It replaces the 1-31 Jan dates and the "expect the 2025 format" guesses in this file:
+  - Challenge: sponsored by Celonis and its customer Munich Airport. Teams act as process intelligence consultants for the Munich Airport Operations Center and study the aircraft turnaround. The two aims are punctual departures and protected connections for passengers and their bags.
+  - Data: synthetic, object-centric (aircraft, passenger and baggage events), modelled on Munich Airport operations, with documentation and business questions. It may be used only for the hackathon and only during the hackathon period, and must not be shared outside the team.
+  - Dates (23:59 AoE): registration on EasyChair 15 Dec 2026 to 22 Jan 2027; kick-off and data release 4 Jan 2027; online Q&A with Celonis and Munich Airport 14 Jan; teaser video 31 Jan; six finalists announced 4 Feb; finalists' deck 9 Feb; grand finale 11 Feb at Industry Day in Rende.
+  - Registration: https://easychair.org/conferences/?conf=icpm2027, new submission, select the ICPM 2027 Hackathon, title "Hackathon – [team name]", every member as an author, a few lines about the team as the abstract. Teams registered by 4 Jan get the data link that day; later teams get it within two business days.
+  - Deliverables: a teaser video of at most 3 minutes (link added to the same EasyChair submission). Finalists only: a PDF deck of at most 10 slides in English and a live pitch of 15 to 20 minutes followed by jury questions.
+  - Judging: how fully the business questions are answered, creativity in raising further questions, actionability and impact, novelty of techniques, clarity of presentation. The committee picks six finalists; the jury (with Celonis and Munich Airport) and an audience vote pick the winner.
+  - Who and what: anyone, alone or in a team, free of charge. A finalist team needs at least one member registered for the conference (an Industry Days ticket is enough) and on site. Any tools or methods are allowed, including proprietary ones; AI is not mentioned by name.
 - Industry Days programme (https://icpmconference.org/2027/industry-track/): Wed 10 Feb, 11:45 "Hackathon" slot. Thu 11 Feb, 13:30 "Hackathon final pitches and results", then 15:00 awards and closing.
 - Conference registration (https://icpmconference.org/2027/registration/, via conferences.sparcly.ai). "Industry days only" (10–11 Feb, includes the social dinner) costs USD 445 early-bird until 10 Dec 2026, then USD 546. Full registration is USD 835 / 946. Student is USD 557 / 668. Refunds: 90% up to 30 days before the event, 50% up to 15 days before, then none.
-- Action: the hackathon starts in ~3 weeks. Email the industry chairs now to ask for registration details; check https://icpmconference.org/2027/ and the Industry Days page. Likely at least one team member must attend in Rende (as in 2024/2025; UNVERIFIED for 2027).
+- Action: register the team on EasyChair before 4 Jan 2027 so the data link arrives on kick-off day.
 
 ## 2. ICPM 2027
 - 8th ICPM, Universita della Calabria, Rende, Italy, 8-12 Feb 2027 (https://icpmconference.org/2027/). One aggregator (PaperPilot) says 1-31 Jan 2027 TBD; that conflicts and appears wrong (maybe confusing with the hackathon month).
@@ -99,6 +105,6 @@ Method note: web search + page fetches summarized by a small model. Items marked
 - Not found: any paper evaluating LLM agents specifically on BPIC logs or on ICPM hackathon data; no write-up of hackathon winners' methods.
 
 ## Practical takeaways
-1. ICPM 2027 hackathon is imminent (1-31 Jan 2027); contact ICPM-2027-industry@unical.it immediately for registration/challenge.
-2. Expect 2025-style judging: coverage of given business questions, extra questions, actionability, novelty, presentation. An agent pipeline should produce an actionable, well-presented story, not only statistics.
+1. ICPM 2027 hackathon runs 4-31 Jan 2027 on object-centric airport data; register on EasyChair before kick-off (see the hackathon section above).
+2. Judging for 2027 is published and matches 2025: coverage of given business questions, extra questions, actionability, novelty, presentation. An agent pipeline should produce an actionable, well-presented story, not only statistics.
 3. Practice: BPIC 2017/2019/2020 on 4TU with business-question prompts; 2025 hackathon had no public data (restricted to team); PDC logs for algorithm practice.
